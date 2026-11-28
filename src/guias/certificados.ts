@@ -1,5 +1,4 @@
 import type { Sistema } from '../plataforma/tipos.js';
-import { URL_DNIE } from './reparacion.js';
 
 /**
  * Guías de renovación y de copia de certificados.
@@ -53,14 +52,9 @@ export const GUIA_RENOVACION_REPRESENTANTE: GuiaTexto = {
   enlaces: [{ texto: 'Certificados de representante (FNMT)', url: URL_REPRESENTANTE_FNMT }],
 };
 
-export const GUIA_RENOVACION_DNIE: GuiaTexto = {
-  titulo: 'Renovar los certificados del DNIe',
-  pasos: [
-    'Los certificados del DNIe caducan antes que el propio documento y se renuevan aparte, en los puntos de actualización del DNIe de las oficinas de expedición, con tu DNIe.',
-    'Consulta en el portal oficial del DNIe qué necesitas llevar y si tu oficina pide cita previa.',
-  ],
-  enlaces: [{ texto: 'Portal oficial del DNIe', url: URL_DNIE }],
-};
+/** Resumen de una línea para la guía general (la guía completa está en `guias/dnie.ts`). */
+export const RESUMEN_RENOVACION_DNIE =
+  'DNIe: sus certificados duran 2 años y se renuevan en persona, gratis y sin cita previa, en los Puntos de Actualización del DNIe de las oficinas de expedición (con el PIN o, si no lo recuerdas, con tu huella).';
 
 export function guiaRenovacionOtro(emisor: string): GuiaTexto {
   return {

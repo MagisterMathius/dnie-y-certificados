@@ -1,13 +1,14 @@
 import { z } from 'zod';
 import {
   guiaExportar as crearGuiaExportar,
-  GUIA_RENOVACION_DNIE,
   GUIA_RENOVACION_REPRESENTANTE,
   type GuiaTexto,
   guiaRenovacionFnmtPersonaFisica,
   guiaRenovacionOtro,
+  RESUMEN_RENOVACION_DNIE,
   textoGuiaSimple,
 } from '../../guias/certificados.js';
+import { ENLACE_PORTAL_DNIE, guiaRenovarCertificadosDnie } from '../../guias/dnie.js';
 import { buscarCertificado, crearInventario } from '../../nucleo/inventario.js';
 import { definirHerramienta } from '../tipos.js';
 import { nombreCorto, resumir } from './comun.js';
@@ -46,16 +47,16 @@ export const guiaRenovacion = definirHerramienta({
         pasos: [
           'FNMT (persona física): se renueva por internet durante los 60 días previos a la caducidad, si no está revocado.',
           ...fnmt.pasos.slice(1),
-          ...GUIA_RENOVACION_DNIE.pasos,
+          RESUMEN_RENOVACION_DNIE,
           'Otras autoridades: la renovación se hace con la autoridad que lo emitió.',
         ],
-        enlaces: [...fnmt.enlaces, ...GUIA_RENOVACION_DNIE.enlaces],
+        enlaces: [...fnmt.enlaces, ENLACE_PORTAL_DNIE],
       };
     } else {
       const c = buscarCertificado(await crearInventario(contexto), certificado);
       const r = resumir(c, false, contexto.ahora);
       titular = nombreCorto(r);
-      if (c.info.origen === 'dnie') guia = GUIA_RENOVACION_DNIE;
+      if (c.info.origen === 'dnie') guia = guiaRenovarCertificadosDnie(r.dias_restantes);
       else if (c.info.origen === 'fnmt' && c.info.tipo === 'representante') {
         guia = GUIA_RENOVACION_REPRESENTANTE;
       } else if (c.info.origen === 'fnmt') guia = guiaRenovacionFnmtPersonaFisica(r.dias_restantes);

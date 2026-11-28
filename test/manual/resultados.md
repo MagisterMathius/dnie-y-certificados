@@ -39,3 +39,22 @@ Versión del servidor: 0.1.0 (commit posterior a `4b3e4d3`). Software: Instalabl
 - [x] `abrir_gestor_certificados`: abre «Certificados - Usuario actual».
 - [ ] `eliminar_certificado_caducado` con un certificado caducado de prueba: aparece la ventana, «No» no borra nada y «Sí» lo quita (pendiente: necesita que la persona conteste la ventana).
 - [ ] `buscar_pfx_olvidados` con carpetas permitidas configuradas y copias reales (pendiente: no hay carpetas configuradas).
+
+## 29/11/2026 · Sección 3 (DNIe) en el mismo equipo, con el DNIe en el lector
+
+- [x] `dnie_detectado`: verde; reconoce el DNIe por el ATR y ve los 2 certificados.
+- [x] `dnie_certificados`: los 2 certificados (autenticación y firma), con el DNI y los apellidos enmascarados; caducan a los 2 años de su emisión.
+- [x] `dnie_estado_ocsp`: los 2 «no revocado» en `ocsp.dnie.es`, con la firma de la respuesta verificada.
+- [x] `dnie_caducidad_documento`: sin fecha explica la diferencia; con una fecha posterior dice que basta con renovar los certificados.
+- [x] `dnie_guia_renovar_certificados` añade los días que quedan; `dnie_guia_pin` no pide nada.
+- [x] Ninguna de estas herramientas abre ventanas ni pide el PIN.
+
+### Firma de prueba (`dnie_probar_firma`), con la persona delante
+
+- [x] Se abre la ventana de AutoFirma para elegir el certificado; la persona escribe el PIN en la ventana, nunca en el chat. Firma hecha en unos 28 segundos.
+- [x] La firma CAdES se lee y se comprueba: «firma correcta», emisor «AC DNIE 004».
+- [x] La persona eligió el certificado de **autenticación**: AutoFirma lo permite, y la herramienta lo detecta y avisa de que para firmar documentos se usa el de firma.
+- [x] No queda ninguna carpeta temporal `dnie-y-certificados-prueba-…`.
+- [x] `registro-firmas.jsonl`: una línea con fecha, «prueba», «cades», «firmada», el identificador del certificado, su emisor y su uso; sin nombre ni DNI.
+- [ ] Repetir eligiendo el certificado de **firma** (pendiente).
+- [ ] Cancelar la ventana y comprobar que dice que no se ha firmado nada (pendiente).

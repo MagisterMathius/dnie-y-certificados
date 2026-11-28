@@ -24,6 +24,8 @@ Sí. Las comprobaciones que usan la red (versión de AutoFirma, hora y revocaci�
 
 Casi todas las herramientas son de solo lectura. La única que cambia algo, `eliminar_certificado_caducado`, solo quita certificados ya caducados y antes te pide confirmación en una ventana del sistema, con «No» marcado por defecto. El chat no puede contestar esa ventana por ti.
 
+`dnie_probar_firma` firma un texto de ejemplo que se borra al terminar; nunca firma tus documentos.
+
 ### Dice que hay una versión nueva de AutoFirma, pero la página de descargas tiene la mía
 
 El servidor mira las versiones publicadas en el repositorio oficial de AutoFirma en GitHub, que a veces se adelanta a la página de descargas. Si la página oficial aún no la ofrece, puedes esperar.
@@ -36,9 +38,23 @@ En Windows, muchas raíces se descargan automáticamente la primera vez que hace
 
 Se está preparando. De momento, en esos sistemas funcionan la localización de AutoFirma, la comprobación de la hora y las guías. El resto aparecen como «no comprobado».
 
-### ¿Funciona con el DNIe en el móvil (NFC)?
+### ¿Puedo usar el móvil (NFC) como lector del DNIe en el ordenador?
 
-Todavía no se sabe si se podrá usar desde el ordenador; está pendiente de estudiar.
+Sí, con **DNIeRemote**, la aplicación oficial de la Policía y la FNMT. Necesitas un DNI con NFC (el DNI 3.0 lo tiene), un móvil Android con NFC y un ordenador con Windows o Linux. Se instala una aplicación en cada uno y se vinculan por wifi o por cable. Está en el [área de descargas del portal del DNIe](https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1015).
+
+Según su manual, AutoFirma solo funciona con DNIeRemote a través de Firefox. Todavía no lo hemos probado con este servidor; si lo pruebas, cuéntanos cómo te ha ido.
+
+### ¿Qué datos del DNIe puede leer el servidor sin el PIN?
+
+Solo la parte pública de sus dos certificados, que el sistema copia a su almacén al meter el DNIe en el lector: el nombre, el DNI, el emisor y las fechas. Los datos personales que guarda el chip están protegidos por el PIN y el servidor no los lee nunca. Tampoco puede saber la fecha de caducidad del documento: por eso `dnie_caducidad_documento` te la pide.
+
+### ¿Me dice si mi PIN está bloqueado?
+
+No. Para saberlo habría que probar el PIN, y el servidor nunca lo hace. Si crees que está bloqueado, `dnie_guia_pin` te explica cómo cambiarlo en un Punto de Actualización del DNIe, sin cita y con tu huella.
+
+### ¿Qué es el registro de firmas?
+
+Un archivo de texto en tu equipo donde se anota cada firma o intento de firma: fecha, resultado y certificado usado. No guarda el contenido de los documentos ni tus datos personales. Sirve para que puedas revisar qué se ha firmado. Más detalles en la [configuración](configuracion.md#registro-de-firmas).
 
 ### ¿Por qué no ve qué hay dentro de mis archivos .pfx?
 

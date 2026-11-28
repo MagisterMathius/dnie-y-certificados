@@ -15,6 +15,12 @@ import { estadoLector } from './diagnostico/estado_lector.js';
 import { estadoNavegadores } from './diagnostico/estado_navegadores.js';
 import { estadoRaices } from './diagnostico/estado_raices.js';
 import { guiaReparacion } from './diagnostico/guia_reparacion.js';
+import { dnieCaducidadDocumento } from './dnie/dnie_caducidad_documento.js';
+import { dnieCertificados } from './dnie/dnie_certificados.js';
+import { dnieDetectado } from './dnie/dnie_detectado.js';
+import { dnieEstadoOcsp } from './dnie/dnie_estado_ocsp.js';
+import { dnieProbarFirma } from './dnie/dnie_probar_firma.js';
+import { dnieGuiaPin, dnieGuiaRenovarCertificados } from './dnie/guias.js';
 import type { Herramienta } from './tipos.js';
 
 /** Todas las herramientas del servidor, en el orden de la especificación. */
@@ -40,4 +46,12 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   guiaExportar,
   abrirGestorCertificados,
   eliminarCertificadoCaducado,
+  // Sección 3. DNIe
+  dnieDetectado,
+  dnieCertificados,
+  dnieEstadoOcsp,
+  dnieCaducidadDocumento,
+  dnieGuiaRenovarCertificados,
+  dnieGuiaPin,
+  dnieProbarFirma,
 ] as unknown as readonly Herramienta[];

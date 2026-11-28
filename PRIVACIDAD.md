@@ -1,13 +1,14 @@
 # Política de privacidad
 
-Última actualización: 28/11/2026 · Versión 0.1.0 (sección de certificados)
+Última actualización: 29/11/2026 · Versión 0.1.0 (sección del DNIe)
 
 DNIe y Certificados es un programa que se ejecuta **en tu equipo**. No tiene servidores propios, no tiene cuentas de usuario y sus autores no reciben ningún dato tuyo.
 
 ## Lo que nunca hace
 
 - **No pide, recibe, guarda ni registra tu PIN ni tus contraseñas.** Los escribes tú en la ventana de AutoFirma, del sistema o del lector.
-- No abre las claves privadas de tus certificados para comprobar nada.
+- No abre las claves privadas de tus certificados para comprobar nada. Solo se usan cuando pides una firma de prueba, y entonces el PIN lo escribes tú en la ventana de AutoFirma o del sistema.
+- No lee los datos personales que guarda el chip del DNIe (para eso hace falta el PIN).
 - No envía estadísticas de uso, informes de errores ni datos de ningún tipo a sus autores.
 - No lee el historial, las contraseñas ni otros datos de navegación de tus navegadores.
 
@@ -32,13 +33,13 @@ Solo lo necesario para cada comprobación, y siempre sin cambiar nada:
 
 Solo estas consultas, y solo cuando usas la herramienta que las hace. Cada una se puede desactivar en la [configuración](docs/configuracion.md):
 
-| Consulta                                                   | A quién                                                                                                            | Qué se envía                                                                           | Cómo desactivarla                       |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | --------------------------------------- |
-| ¿Hay una versión nueva de AutoFirma?                       | API pública de GitHub (`api.github.com`), repositorio oficial `ctt-gob-es/clienteafirma`                           | Una petición anónima de la lista de versiones                                          | `"red": { "version_autofirma": false }` |
-| ¿Está en hora el reloj?                                    | El servidor de hora que usa tu sistema (por ejemplo `time.windows.com`) u otro que configures                      | Un paquete de hora (NTP) vacío                                                         | `"red": { "hora": false }`              |
-| ¿Sigue vigente este certificado? (OCSP)                    | El servicio que indica el propio certificado, de la autoridad que lo emitió (por ejemplo `ocsp.dnie.es` o la FNMT) | El número de serie del certificado y la huella de su emisor, que el protocolo necesita | `"red": { "revocacion": false }`        |
-| ¿Sigue vigente este certificado? (lista de revocados, CRL) | La dirección que indica el propio certificado                                                                      | Nada: solo se descarga la lista pública                                                | `"red": { "revocacion": false }`        |
-| Certificado de la autoridad emisora                        | La dirección que indica el propio certificado                                                                      | Nada: solo se descarga, para poder hacer la consulta anterior                          | `"red": { "revocacion": false }`        |
+| Consulta                                                                                       | A quién                                                                                                            | Qué se envía                                                                           | Cómo desactivarla                       |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | --------------------------------------- |
+| ¿Hay una versión nueva de AutoFirma?                                                           | API pública de GitHub (`api.github.com`), repositorio oficial `ctt-gob-es/clienteafirma`                           | Una petición anónima de la lista de versiones                                          | `"red": { "version_autofirma": false }` |
+| ¿Está en hora el reloj?                                                                        | El servidor de hora que usa tu sistema (por ejemplo `time.windows.com`) u otro que configures                      | Un paquete de hora (NTP) vacío                                                         | `"red": { "hora": false }`              |
+| ¿Sigue vigente este certificado? (OCSP; herramientas `estado_revocacion` y `dnie_estado_ocsp`) | El servicio que indica el propio certificado, de la autoridad que lo emitió (por ejemplo `ocsp.dnie.es` o la FNMT) | El número de serie del certificado y la huella de su emisor, que el protocolo necesita | `"red": { "revocacion": false }`        |
+| ¿Sigue vigente este certificado? (lista de revocados, CRL)                                     | La dirección que indica el propio certificado                                                                      | Nada: solo se descarga la lista pública                                                | `"red": { "revocacion": false }`        |
+| Certificado de la autoridad emisora                                                            | La dirección que indica el propio certificado                                                                      | Nada: solo se descarga, para poder hacer la consulta anterior                          | `"red": { "revocacion": false }`        |
 
 Como en cualquier conexión, el servidor de destino ve tu dirección IP.
 
@@ -51,9 +52,20 @@ Lo que devuelve cada herramienta pasa a formar parte de tu conversación con Cla
 - El DNI o NIE, los números de serie y los datos del titular salen **enmascarados** por defecto: del DNI solo se ven las cifras 4.ª a 7.ª (`***4567**`) y de los apellidos, las iniciales.
 - Solo se muestran completos si lo pides expresamente.
 
-## Qué guarda
+## Qué escribe en tu equipo
 
-En esta versión, nada. El único archivo propio es la configuración, que escribes tú.
+| Qué                                                                              | Dónde                                                                         | Cuánto dura                    |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------ |
+| Registro de firmas (`registro-firmas.jsonl`): una línea por cada firma o intento | Junto al [archivo de configuración](docs/configuracion.md#registro-de-firmas) | Hasta que lo borres tú         |
+| Firma de prueba: un texto de ejemplo sin datos tuyos y su firma                  | Una carpeta temporal del sistema                                              | Se borra al terminar la prueba |
+
+El registro de firmas cumple el principio de que toda firma quede anotada. De cada operación guarda la fecha, el tipo (por ahora, «prueba»), el formato, el resultado y el identificador del certificado usado (los 16 primeros caracteres de su huella), con su emisor y si es el de firma o el de autenticación del DNIe. **Nunca** guarda el contenido de los documentos, el PIN, tu nombre ni tu DNI.
+
+La configuración la escribes tú; el servidor nunca la cambia.
+
+## Lo que le dices tú
+
+Algunas herramientas usan datos que escribes en la conversación. Por ejemplo, `dnie_caducidad_documento` usa la fecha de caducidad de tu DNI, si se la das, para compararla con la de sus certificados. Esos datos se usan solo para esa respuesta: el servidor no los guarda.
 
 ## Menores
 

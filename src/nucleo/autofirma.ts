@@ -1,0 +1,57 @@
+import { ejecutar, type ResultadoProceso } from './procesos.js';
+
+/**
+ * Llamadas a la línea de órdenes de AutoFirma.
+ *
+ * Norma innegociable (CLAUDE.md): nunca se usa la opción «-password» ni ninguna
+ * otra forma de pasarle el PIN o una contraseña. Los pide siempre AutoFirma, el
+ * sistema o el controlador del DNIe en su propia ventana.
+ */
+
+/** Tiempo para que la persona elija el certificado y escriba el PIN. */
+export const TIEMPO_FIRMA_MS = 5 * 60_000;
+
+const OPCIONES_PROHIBIDAS = new Set(['-password']);
+
+/**
+ * Argumentos de una firma CAdES con ventana para elegir certificado
+ * (opciones de «AutofirmaCommandLine sign -help» de AutoFirma 1.9).
+ */
+export function argumentosFirmaCades(entrada: string, salida: string): string[] {
+  return [
+    'sign',
+    '-certgui',
+    '-i',
+    entrada,
+    '-o',
+    salida,
+    '-format',
+    'cades',
+    '-algorithm',
+    'sha256',
+    '-store',
+    'auto',
+  ];
+}
+
+/** Comprueba que ninguna lista de argumentos lleva opciones de contraseña. */
+export function comprobarSinContrasena(argumentos: readonly string[]): void {
+  if (argumentos.some((a) => OPCIONES_PROHIBIDAS.has(a.toLowerCase()))) {
+    throw new Error('Prohibido pasar contraseñas a AutoFirma por argumentos.');
+  }
+}
+
+/**
+ * Ejecuta AutoFirma con sus ventanas visibles: la persona elige el certificado y,
+ * si hace falta, escribe el PIN en la ventana que corresponda.
+ */
+export function ejecutarAutofirmaConVentanas(
+  lineaComandos: string,
+  argumentos: readonly string[],
+): Promise<ResultadoProceso> {
+  comprobarSinContrasena(argumentos);
+  return ejecutar(lineaComandos, argumentos, {
+    tiempoLimiteMs: TIEMPO_FIRMA_MS,
+    ventanasVisibles: true,
+  });
+}

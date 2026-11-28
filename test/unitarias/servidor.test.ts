@@ -47,6 +47,7 @@ describe('servidor MCP', () => {
     const deRed = tools.filter((t) => t.annotations?.openWorldHint).map((t) => t.name);
     expect(deRed.sort()).toEqual([
       'diagnostico_completo',
+      'dnie_estado_ocsp',
       'estado_autofirma',
       'estado_hora',
       'estado_revocacion',

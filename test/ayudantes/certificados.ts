@@ -9,6 +9,13 @@ import * as x509 from '@peculiar/x509';
 x509.cryptoProvider.set(webcrypto as unknown as Parameters<typeof x509.cryptoProvider.set>[0]);
 
 const algoritmo = { name: 'ECDSA', namedCurve: 'P-256', hash: 'SHA-256' } as const;
+/** Como las claves del DNIe: RSA con SHA-256. */
+const algoritmoRsa = {
+  name: 'RSASSA-PKCS1-v1_5',
+  modulusLength: 2048,
+  publicExponent: new Uint8Array([1, 0, 1]),
+  hash: 'SHA-256',
+} as const;
 
 export type NombrePrueba = Record<string, string>;
 
@@ -23,6 +30,8 @@ export interface OpcionesCertificado {
   crl?: string[];
   desde?: Date;
   hasta?: Date;
+  /** Claves RSA (como el DNIe) en lugar de ECDSA. */
+  rsa?: boolean;
 }
 
 function aNombreJson(nombre: NombrePrueba): x509.JsonName {
@@ -66,7 +75,15 @@ export function codificarQcStatements(declaraciones: string[], tipos: string[] =
 }
 
 export async function crearCertificado(opciones: OpcionesCertificado): Promise<Uint8Array> {
-  const claves = (await webcrypto.subtle.generateKey(algoritmo, true, [
+  return (await crearCertificadoConClaves(opciones)).der;
+}
+
+/** Igual que «crearCertificado», pero devuelve también las claves (autofirmado). */
+export async function crearCertificadoConClaves(
+  opciones: OpcionesCertificado,
+): Promise<{ der: Uint8Array; claves: webcrypto.CryptoKeyPair }> {
+  const elegido = opciones.rsa ? algoritmoRsa : algoritmo;
+  const claves = (await webcrypto.subtle.generateKey(elegido, true, [
     'sign',
     'verify',
   ])) as webcrypto.CryptoKeyPair;
@@ -102,10 +119,10 @@ export async function crearCertificado(opciones: OpcionesCertificado): Promise<U
     issuer: new x509.Name(aNombreJson(opciones.emisor ?? opciones.titular)),
     notBefore: opciones.desde ?? new Date('2025-01-01T00:00:00Z'),
     notAfter: opciones.hasta ?? new Date('2029-01-01T00:00:00Z'),
-    signingAlgorithm: algoritmo,
+    signingAlgorithm: elegido,
     publicKey: claves.publicKey,
     signingKey: claves.privateKey,
     extensions: extensiones,
   });
-  return new Uint8Array(certificado.rawData);
+  return { der: new Uint8Array(certificado.rawData), claves };
 }

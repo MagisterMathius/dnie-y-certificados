@@ -20,6 +20,11 @@ export interface OpcionesProceso {
   directorio?: string;
   /** Variables de entorno adicionales. */
   entorno?: Record<string, string>;
+  /**
+   * Deja que el programa muestre sus ventanas (por ejemplo, la de AutoFirma para
+   * elegir certificado y la del PIN). Por defecto se ocultan.
+   */
+  ventanasVisibles?: boolean;
 }
 
 export interface ResultadoProceso {
@@ -45,7 +50,7 @@ export function ejecutar(
     try {
       hijo = spawn(programa, [...argumentos], {
         shell: false,
-        windowsHide: true,
+        windowsHide: !opciones.ventanasVisibles,
         cwd: opciones.directorio,
         env: opciones.entorno ? { ...process.env, ...opciones.entorno } : process.env,
         stdio: ['pipe', 'pipe', 'pipe'],

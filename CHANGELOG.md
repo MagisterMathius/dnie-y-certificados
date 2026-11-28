@@ -11,3 +11,7 @@
 - Sección 2, certificados: `listar_certificados`, `detalle_certificado`, `caducidades`, `estado_revocacion`, `buscar_pfx_olvidados`, `comprobar_copia_seguridad`, `guia_renovacion`, `guia_exportar`, `abrir_gestor_certificados` y `eliminar_certificado_caducado`.
 - Lectura del almacén de Firefox y de archivos .pfx/.p12 sin contraseña.
 - Revocación por OCSP y CRL con verificación de la firma de la respuesta.
+- Sección 3, DNIe: `dnie_detectado`, `dnie_certificados`, `dnie_estado_ocsp`, `dnie_caducidad_documento`, `dnie_guia_renovar_certificados`, `dnie_guia_pin` y `dnie_probar_firma`, con los datos oficiales del portal del DNIe.
+- Lectura y comprobación de firmas CAdES (quién firmó y si la firma cuadra), base de la futura verificación.
+- Registro local de firmas (`registro-firmas.jsonl`), sin contenido ni datos personales.
+- `guia_renovacion` usa la nueva guía oficial del DNIe.

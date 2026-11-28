@@ -43,6 +43,21 @@ export function primerElementoCompleto(datos: Uint8Array): Uint8Array {
   return nodo.contenido.subarray(0, siguiente);
 }
 
+/**
+ * Hijos directos de un nodo construido con sus bytes completos (etiqueta,
+ * longitud y contenido), para verificar firmas sobre los bytes originales.
+ */
+export function hijosConBytes(nodo: NodoDer): { nodo: NodoDer; bytes: Uint8Array }[] {
+  const resultado: { nodo: NodoDer; bytes: Uint8Array }[] = [];
+  let posicion = 0;
+  while (posicion < nodo.contenido.length) {
+    const { nodo: hijo, siguiente } = leerNodo(nodo.contenido, posicion);
+    resultado.push({ nodo: hijo, bytes: nodo.contenido.subarray(posicion, siguiente) });
+    posicion = siguiente;
+  }
+  return resultado;
+}
+
 /** Hijos directos de un nodo construido (SEQUENCE, SET…). */
 export function hijos(nodo: NodoDer): NodoDer[] {
   const resultado: NodoDer[] = [];
