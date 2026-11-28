@@ -22,7 +22,7 @@ Versión del servidor: 0.1.0 (commit posterior a `4b3e4d3`). Software: Instalabl
 - [x] Validez de los certificados: 2 años.
 - [x] Revocación: OCSP en `http://ocsp.dnie.es`; los certificados **no** traen punto de distribución de CRL. Certificado del emisor en `http://pki.policia.es/dnie/certs/AC004.crt`.
 - [x] `diagnostico_completo` con el DNIe dentro: lector, controladores, raíces, navegadores y hora en verde; solo avisa de AutoFirma 1.9.2.
-- [ ] Ninguna ventana de PIN durante las comprobaciones (pendiente de confirmar por la persona que hizo la prueba).
+- [x] Ninguna ventana de PIN durante las comprobaciones (confirmado por la persona que hizo la prueba).
 
 ### Fallo encontrado y corregido
 
