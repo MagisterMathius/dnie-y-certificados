@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dnie-y-certificados": {
+      "command": "npx",
+      "args": ["-y", "dnie-y-certificados@0.1.0"]
+    }
+  }
+}

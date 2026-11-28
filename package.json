@@ -1,0 +1,49 @@
+{
+  "name": "dnie-y-certificados",
+  "version": "0.1.0",
+  "description": "Servidor MCP local y libre para diagnosticar el equipo, vigilar certificados y usar el DNIe y AutoFirma sin que el PIN pase por la IA.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "dnie-y-certificados": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "PRIVACIDAD.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [
+    "mcp",
+    "dnie",
+    "autofirma",
+    "certificados",
+    "firma-electronica",
+    "fnmt"
+  ],
+  "scripts": {
+    "compilar": "tsc -p tsconfig.build.json",
+    "comprobar-tipos": "tsc --noEmit",
+    "probar": "vitest run",
+    "probar:vigilar": "vitest",
+    "revisar": "biome check .",
+    "arreglar": "biome check --write .",
+    "inspector": "npx -y @modelcontextprotocol/inspector@2.17.0 node dist/index.js",
+    "prepublishOnly": "npm run revisar && npm run comprobar-tipos && npm run probar && npm run compilar"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@peculiar/x509": "3.1.0",
+    "reflect-metadata": "0.2.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "22.20.7",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

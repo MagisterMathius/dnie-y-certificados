@@ -1,0 +1,10 @@
+{
+  "name": "dnie-y-certificados",
+  "displayName": "DNIe y Certificados",
+  "description": "Diagnóstico del equipo para la firma electrónica en España, certificados y DNIe con AutoFirma, sin que el PIN pase por la IA. Proyecto libre y no oficial.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Autores de DNIe y Certificados"
+  },
+  "license": "MIT"
+}

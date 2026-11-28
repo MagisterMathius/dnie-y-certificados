@@ -1,0 +1,36 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: ${{ matrix.sistema }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.sistema }}
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [windows-latest, macos-latest, ubuntu-latest]
+        node: ["22", "24", "26"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Revisión de estilo
+        run: npm run revisar
+      - name: Comprobación de tipos
+        run: npm run comprobar-tipos
+      - name: Pruebas
+        run: npm run probar
+      - name: Compilación
+        run: npm run compilar
+      - name: Arranque
+        run: node dist/index.js --version

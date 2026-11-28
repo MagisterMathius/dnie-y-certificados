@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+
+# Nunca se suben certificados ni almacenes de claves
+*.pfx
+*.p12
+*.key
+*.p8
+
+# Configuración local y registros del usuario
+configuracion.local.json
+registro-firmas*.jsonl
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/

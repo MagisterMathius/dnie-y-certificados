@@ -1,0 +1,59 @@
+# Política de privacidad
+
+Última actualización: 28/11/2026 · Versión 0.1.0
+
+DNIe y Certificados es un programa que se ejecuta **en tu equipo**. No tiene servidores propios, no tiene cuentas de usuario y sus autores no reciben ningún dato tuyo.
+
+## Lo que nunca hace
+
+- **No pide, recibe, guarda ni registra tu PIN ni tus contraseñas.** Los escribes tú en la ventana de AutoFirma, del sistema o del lector.
+- No abre las claves privadas de tus certificados para comprobar nada.
+- No envía estadísticas de uso, informes de errores ni datos de ningún tipo a sus autores.
+- No lee el historial, las contraseñas ni otros datos de navegación de tus navegadores.
+
+## Qué lee en tu equipo
+
+Solo lo necesario para cada comprobación, y siempre sin cambiar nada:
+
+| Qué                                                                                                                                   | Para qué                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Programas instalados relacionados con AutoFirma, el DNIe y las tarjetas (nombre, versión y fabricante)                                | Saber si están instalados                       |
+| La carpeta de instalación de AutoFirma y su Java                                                                                      | Ver la versión y si funciona                    |
+| El estado de los lectores de tarjetas (nombre, si hay tarjeta y su ATR, que identifica el tipo de tarjeta)                            | Saber si hay un DNIe dentro, sin leer sus datos |
+| Los controladores de tarjeta registrados en el sistema                                                                                | Saber si el DNIe está bien instalado            |
+| La parte pública de tus certificados personales y de los certificados raíz                                                            | Saber cuáles tienes y si son de confianza       |
+| De Firefox: la lista de perfiles (`profiles.ini`), sus módulos de seguridad (`pkcs11.txt`) y dos preferencias (`prefs.js`, `user.js`) | Saber si Firefox está preparado para el DNIe    |
+| La configuración de hora del sistema                                                                                                  | Saber si se pone en hora solo                   |
+| Su propio archivo de configuración                                                                                                    | Aplicar tus preferencias                        |
+
+## Qué envía a internet
+
+Solo estas consultas. Ninguna lleva datos personales y cada una se puede desactivar en la [configuración](docs/configuracion.md):
+
+| Consulta                             | A quién                                                                                       | Qué se envía                                  | Cómo desactivarla                       |
+| ------------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------- |
+| ¿Hay una versión nueva de AutoFirma? | API pública de GitHub (`api.github.com`), repositorio oficial `ctt-gob-es/clienteafirma`      | Una petición anónima de la lista de versiones | `"red": { "version_autofirma": false }` |
+| ¿Está en hora el reloj?              | El servidor de hora que usa tu sistema (por ejemplo `time.windows.com`) u otro que configures | Un paquete de hora (NTP) vacío                | `"red": { "hora": false }`              |
+
+Como en cualquier conexión, el servidor de destino ve tu dirección IP.
+
+En próximas versiones se añadirá la consulta de revocación de certificados (OCSP/CRL) a la autoridad que emitió cada certificado. Esta política se actualizará antes de publicarla.
+
+## Qué llega a Claude
+
+Lo que devuelve cada herramienta pasa a formar parte de tu conversación con Claude y se trata según la política de privacidad de Anthropic y la configuración de tu cuenta. Para reducir lo que se comparte:
+
+- El DNI o NIE, los números de serie y los datos del titular salen **enmascarados** por defecto: del DNI solo se ven las cifras 4.ª a 7.ª (`***4567**`) y de los apellidos, las iniciales.
+- Solo se muestran completos si lo pides expresamente.
+
+## Qué guarda
+
+En esta versión, nada. El único archivo propio es la configuración, que escribes tú.
+
+## Menores
+
+Este programa no está pensado para menores de 18 años.
+
+## Contacto
+
+Para dudas sobre privacidad, abre una incidencia en el repositorio del proyecto. Para avisar de un problema de seguridad, sigue [SEGURIDAD.md](SEGURIDAD.md).
