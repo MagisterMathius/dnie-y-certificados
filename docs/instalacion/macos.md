@@ -17,7 +17,7 @@ Para macOS con procesador Intel o Apple Silicon.
 En la aplicación Terminal:
 
 ```bash
-git clone <url-del-repositorio> ~/dnie-y-certificados
+git clone https://github.com/MagisterMathius/dnie-y-certificados.git ~/dnie-y-certificados
 cd ~/dnie-y-certificados
 npm ci
 npm run compilar

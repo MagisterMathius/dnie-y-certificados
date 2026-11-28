@@ -24,7 +24,7 @@ node --version
 Mientras no esté publicado, se instala desde el código:
 
 ```powershell
-git clone <url-del-repositorio> C:\Programas\dnie-y-certificados
+git clone https://github.com/MagisterMathius/dnie-y-certificados.git C:\Programas\dnie-y-certificados
 cd C:\Programas\dnie-y-certificados
 npm ci
 npm run compilar

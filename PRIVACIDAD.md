@@ -56,4 +56,4 @@ Este programa no está pensado para menores de 18 años.
 
 ## Contacto
 
-Para dudas sobre privacidad, abre una incidencia en el repositorio del proyecto. Para avisar de un problema de seguridad, sigue [SEGURIDAD.md](SEGURIDAD.md).
+Para dudas sobre privacidad, abre una incidencia en https://github.com/MagisterMathius/dnie-y-certificados/issues. Para avisar de un problema de seguridad, sigue [SEGURIDAD.md](SEGURIDAD.md).

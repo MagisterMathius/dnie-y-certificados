@@ -8,7 +8,7 @@ Proyecto libre (MIT) y no oficial: no tiene relación con la Policía Nacional, 
 
 ## Qué ejecuta
 
-Arranca en tu equipo el paquete de npm `dnie-y-certificados` en una versión fija (`npx -y dnie-y-certificados@0.1.0`). El código fuente está en el repositorio del proyecto.
+Arranca en tu equipo el paquete de npm `dnie-y-certificados` en una versión fija (`npx -y dnie-y-certificados@0.1.0`). El código fuente está en https://github.com/MagisterMathius/dnie-y-certificados.
 
 ## Qué lee en tu equipo
 
@@ -25,4 +25,4 @@ Solo dos consultas sin datos personales, que se pueden desactivar:
 
 No pide, recibe ni guarda el PIN ni contraseñas, no abre las claves privadas de tus certificados y no envía estadísticas de uso. Los datos personales de los certificados se devuelven enmascarados salvo que se pidan expresamente.
 
-Política de privacidad completa: `PRIVACIDAD.md` en el repositorio del proyecto.
+Política de privacidad completa: https://github.com/MagisterMathius/dnie-y-certificados/blob/main/PRIVACIDAD.md

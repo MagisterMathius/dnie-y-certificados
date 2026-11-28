@@ -44,5 +44,5 @@ export function textoDeError(error: unknown): string {
     return 'No se ha podido conectar con el servicio externo. Comprueba tu conexión a internet y vuelve a intentarlo.';
   }
   const detalle = error instanceof Error ? error.message : String(error);
-  return `Ha ocurrido un problema inesperado: ${detalle}. Si se repite, abre una incidencia en el repositorio del proyecto con este mensaje.`;
+  return `Ha ocurrido un problema inesperado: ${detalle}. Si se repite, abre una incidencia en https://github.com/MagisterMathius/dnie-y-certificados/issues con este mensaje.`;
 }

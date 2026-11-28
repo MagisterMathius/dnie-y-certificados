@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Servidor MCP local y libre para diagnosticar el equipo, vigilar certificados y usar el DNIe y AutoFirma sin que el PIN pase por la IA.",
   "license": "MIT",
+  "author": "Magister M.",
+  "homepage": "https://github.com/MagisterMathius/dnie-y-certificados#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MagisterMathius/dnie-y-certificados.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MagisterMathius/dnie-y-certificados/issues"
+  },
   "type": "module",
   "bin": {
     "dnie-y-certificados": "dist/index.js"

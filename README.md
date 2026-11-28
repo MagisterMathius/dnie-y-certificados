@@ -40,7 +40,7 @@ Necesitas [Node.js](https://nodejs.org) 22.12 o superior y, para firmar, [AutoFi
 Mientras no esté publicado, se instala desde el código:
 
 ```powershell
-git clone <url-del-repositorio> dnie-y-certificados
+git clone https://github.com/MagisterMathius/dnie-y-certificados.git dnie-y-certificados
 cd dnie-y-certificados
 npm ci
 npm run compilar
