@@ -12,7 +12,7 @@ import {
   type Name,
   X509Certificate,
 } from '@peculiar/x509';
-import { ATRIBUTO, POLITICA_AGE, POLITICA_ETSI, QC } from '../datos/oids.js';
+import { ATRIBUTO, POLITICA_AGE, POLITICA_DNIE, POLITICA_ETSI, QC } from '../datos/oids.js';
 import { ETIQUETA_OID, ETIQUETA_SECUENCIA, hijos, leerNodo, oidATexto } from './der.js';
 import {
   enmascararCorreo,
@@ -232,7 +232,10 @@ export function leerCertificado(datos: Uint8Array | string): InfoCertificado {
     urls_emisor: acceso ? urls(acceso.caIssuers.map((n) => n.toJSON())) : [],
   };
   if (origen === 'dnie' && !es_autoridad) {
-    info.uso_dnie = usos.no_repudio ? 'firma' : 'autenticacion';
+    // Primero por su política; si no la trae, por el uso de la clave.
+    if (politicas.includes(POLITICA_DNIE.firma)) info.uso_dnie = 'firma';
+    else if (politicas.includes(POLITICA_DNIE.autenticacion)) info.uso_dnie = 'autenticacion';
+    else info.uso_dnie = usos.no_repudio ? 'firma' : 'autenticacion';
   }
   return info;
 }
@@ -240,7 +243,8 @@ export function leerCertificado(datos: Uint8Array | string): InfoCertificado {
 /**
  * De qué autoridad viene. El DNIe se reconoce por el nombre de sus autoridades
  * («AC DNIE …», de la Dirección General de la Policía).
- * Pendiente de confirmar con un DNIe 3.0 y 4.0 reales (ver test/manual/).
+ * Comprobado con un DNIe real (emisor «AC DNIE 004», O=DIRECCION GENERAL DE LA
+ * POLICIA, OU=DNIE) el 28/11/2026; ver test/manual/resultados.md.
  */
 export function origenDe(emisor: Persona): OrigenCertificado {
   const nombre = `${emisor.nombre_comun} ${emisor.organizacion ?? ''}`;
@@ -283,6 +287,9 @@ export function clasificar(datos: DatosClasificacion): {
   }
   if (tiposQc.includes(QC.tipoWeb) || tienePolitica(POLITICA_ETSI.qcpWeb, POLITICA_AGE.sede)) {
     return { tipo: 'sede', tipo_segun: 'politica' };
+  }
+  if (tienePolitica(POLITICA_DNIE.firma, POLITICA_DNIE.autenticacion)) {
+    return { tipo: 'ciudadano', tipo_segun: 'politica' };
   }
 
   const textoTitular = [titular.nombre_comun, titular.unidad, titular.cargo].join(' ');
@@ -336,7 +343,7 @@ export function estadoValidez(
 export function enmascararPersona(persona: Persona): Persona {
   const resultado: Persona = {
     ...persona,
-    nombre_comun: enmascararNombreComun(persona.nombre_comun, persona.apellidos),
+    nombre_comun: enmascararNombreComun(persona.nombre_comun, persona.apellidos, persona.nombre),
   };
   if (persona.apellidos !== undefined) {
     resultado.apellidos = enmascararNombreCompleto(undefined, persona.apellidos);

@@ -96,6 +96,33 @@ describe('leerCertificado', () => {
     expect(firma.tipo).toBe('ciudadano');
   });
 
+  it('reproduce el formato real del DNIe: políticas y un solo apellido en su campo', async () => {
+    const titular = {
+      CN: 'ESPAÑOL PRUEBA, JUAN (FIRMA)',
+      '2.5.4.42': 'JUAN',
+      '2.5.4.4': 'ESPAÑOL',
+      '2.5.4.5': '12345678Z',
+      C: 'ES',
+    };
+    const emisor = { C: 'ES', O: 'DIRECCION GENERAL DE LA POLICIA', OU: 'DNIE', CN: 'AC DNIE 999' };
+    // La política manda sobre el uso de la clave.
+    const firma = leerCertificado(
+      await crearCertificado({
+        titular,
+        emisor,
+        usos: KeyUsageFlags.digitalSignature,
+        politicas: ['2.16.724.1.2.2.2.3'],
+      }),
+    );
+    expect(firma.uso_dnie).toBe('firma');
+    expect(firma.tipo).toBe('ciudadano');
+    expect(firma.tipo_segun).toBe('politica');
+    const vista = vistaCertificado(firma, false);
+    expect(vista.titular.nombre_comun).toBe('E. P., JUAN (FIRMA)');
+    expect(vista.titular.documento).toBe('***4567**');
+    expect(JSON.stringify(vista.titular)).not.toMatch(/PRUEBA|12345678/);
+  });
+
   it('reconoce representantes, sellos y autoridades', async () => {
     const representante = leerCertificado(
       await crearCertificado({

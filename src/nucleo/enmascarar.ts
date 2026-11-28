@@ -49,11 +49,40 @@ export function enmascararNombreCompleto(
   return partes.join(' ');
 }
 
+/** Mayúsculas y sin tildes, para comparar palabras de distintos campos. */
+function normalizarPalabra(palabra: string): string {
+  return palabra.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+}
+
 /**
- * Enmascara un nombre común (CN) de certificado: los apellidos conocidos pasan a
- * iniciales y los DNI/NIE se enmascaran.
+ * Enmascara un nombre común (CN) de certificado: los DNI/NIE se enmascaran y los
+ * apellidos pasan a iniciales.
+ *
+ * Si se conoce el nombre de pila, cualquier otra palabra fuera de paréntesis se
+ * trata como apellido. Hace falta porque el campo de apellidos no siempre los
+ * trae todos: en el DNIe solo lleva el primero y el segundo aparece únicamente
+ * en el CN. Lo que va entre paréntesis («FIRMA», «R: B…») se deja como está.
  */
-export function enmascararNombreComun(nombreComun: string, apellidos?: string): string {
+export function enmascararNombreComun(
+  nombreComun: string,
+  apellidos?: string,
+  nombre?: string,
+): string {
+  const palabrasNombre = new Set(
+    (nombre ?? '')
+      .split(/\s+/)
+      .filter((p) => p !== '')
+      .map(normalizarPalabra),
+  );
+  if (palabrasNombre.size > 0) {
+    return enmascararTexto(nombreComun).replace(/\([^)]*\)|[^\s,()\-–]+/g, (trozo) => {
+      if (trozo.startsWith('(')) return trozo;
+      if (palabrasNombre.has(normalizarPalabra(trozo))) return trozo;
+      if (trozo.includes('*') || !/\p{L}/u.test(trozo)) return trozo;
+      return `${trozo.charAt(0)}.`;
+    });
+  }
+
   let resultado = nombreComun;
   if (apellidos) {
     for (const apellido of apellidos.split(/\s+/).filter((a) => a.length > 1)) {

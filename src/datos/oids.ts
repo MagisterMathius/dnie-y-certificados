@@ -48,6 +48,16 @@ export const QC = {
 } as const;
 
 /**
+ * Políticas de los dos certificados del DNIe.
+ * Fuente: extensión «Certificate Policies» de los certificados de un DNIe real
+ * (emisor «AC DNIE 004», Dirección General de la Policía), leídos el 28/11/2026.
+ */
+export const POLITICA_DNIE = {
+  firma: '2.16.724.1.2.2.2.3',
+  autenticacion: '2.16.724.1.2.2.2.4',
+} as const;
+
+/**
  * Perfiles de certificados de la Administración General del Estado.
  * Fuentes: https://oid-base.com/get/2.16.724.1.3.5.1 (sede electrónica) y
  * https://oid-base.com/get/2.16.724.1.3.5.2 (sello electrónico).
