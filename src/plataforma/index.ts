@@ -64,6 +64,10 @@ function crearPlataformaPendiente(sistema: 'macos' | 'linux'): Plataforma {
         ? join(homedir(), 'Library', 'Application Support', 'Firefox')
         : join(homedir(), '.mozilla', 'firefox');
     },
+    abrirGestorCertificados: pendiente('Abrir el gestor de certificados'),
+    // Sin ventana de confirmación disponible, la respuesta es siempre «no».
+    confirmar: () => Promise.resolve(false),
+    eliminarCertificadoPersonal: pendiente('Quitar certificados del almacén'),
   };
 }
 

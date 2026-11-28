@@ -1,6 +1,6 @@
 # Política de privacidad
 
-Última actualización: 28/11/2026 · Versión 0.1.0
+Última actualización: 28/11/2026 · Versión 0.1.0 (sección de certificados)
 
 DNIe y Certificados es un programa que se ejecuta **en tu equipo**. No tiene servidores propios, no tiene cuentas de usuario y sus autores no reciben ningún dato tuyo.
 
@@ -15,29 +15,34 @@ DNIe y Certificados es un programa que se ejecuta **en tu equipo**. No tiene ser
 
 Solo lo necesario para cada comprobación, y siempre sin cambiar nada:
 
-| Qué                                                                                                                                   | Para qué                                        |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Programas instalados relacionados con AutoFirma, el DNIe y las tarjetas (nombre, versión y fabricante)                                | Saber si están instalados                       |
-| La carpeta de instalación de AutoFirma y su Java                                                                                      | Ver la versión y si funciona                    |
-| El estado de los lectores de tarjetas (nombre, si hay tarjeta y su ATR, que identifica el tipo de tarjeta)                            | Saber si hay un DNIe dentro, sin leer sus datos |
-| Los controladores de tarjeta registrados en el sistema                                                                                | Saber si el DNIe está bien instalado            |
-| La parte pública de tus certificados personales y de los certificados raíz                                                            | Saber cuáles tienes y si son de confianza       |
-| De Firefox: la lista de perfiles (`profiles.ini`), sus módulos de seguridad (`pkcs11.txt`) y dos preferencias (`prefs.js`, `user.js`) | Saber si Firefox está preparado para el DNIe    |
-| La configuración de hora del sistema                                                                                                  | Saber si se pone en hora solo                   |
-| Su propio archivo de configuración                                                                                                    | Aplicar tus preferencias                        |
+| Qué                                                                                                                                                                | Para qué                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Programas instalados relacionados con AutoFirma, el DNIe y las tarjetas (nombre, versión y fabricante)                                                             | Saber si están instalados                                 |
+| La carpeta de instalación de AutoFirma y su Java                                                                                                                   | Ver la versión y si funciona                              |
+| El estado de los lectores de tarjetas (nombre, si hay tarjeta y su ATR, que identifica el tipo de tarjeta)                                                         | Saber si hay un DNIe dentro, sin leer sus datos           |
+| Los controladores de tarjeta registrados en el sistema                                                                                                             | Saber si el DNIe está bien instalado                      |
+| La parte pública de tus certificados personales y de los certificados raíz                                                                                         | Saber cuáles tienes, cuándo caducan y si son de confianza |
+| De Firefox: su almacén de certificados (`cert9.db`) y, de `key4.db`, solo si existe una clave para cada certificado (nunca la clave)                               | Incluir los certificados de Firefox en la lista           |
+| Archivos `.pfx` y `.p12` dentro de las carpetas que tú permitas (nunca fuera de ellas): tamaño, fecha, huella y los certificados que se puedan leer sin contraseña | Encontrar copias olvidadas o caducadas                    |
+| De Firefox: la lista de perfiles (`profiles.ini`), sus módulos de seguridad (`pkcs11.txt`) y dos preferencias (`prefs.js`, `user.js`)                              | Saber si Firefox está preparado para el DNIe              |
+| La configuración de hora del sistema                                                                                                                               | Saber si se pone en hora solo                             |
+| Su propio archivo de configuración                                                                                                                                 | Aplicar tus preferencias                                  |
 
 ## Qué envía a internet
 
-Solo estas consultas. Ninguna lleva datos personales y cada una se puede desactivar en la [configuración](docs/configuracion.md):
+Solo estas consultas, y solo cuando usas la herramienta que las hace. Cada una se puede desactivar en la [configuración](docs/configuracion.md):
 
-| Consulta                             | A quién                                                                                       | Qué se envía                                  | Cómo desactivarla                       |
-| ------------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------- |
-| ¿Hay una versión nueva de AutoFirma? | API pública de GitHub (`api.github.com`), repositorio oficial `ctt-gob-es/clienteafirma`      | Una petición anónima de la lista de versiones | `"red": { "version_autofirma": false }` |
-| ¿Está en hora el reloj?              | El servidor de hora que usa tu sistema (por ejemplo `time.windows.com`) u otro que configures | Un paquete de hora (NTP) vacío                | `"red": { "hora": false }`              |
+| Consulta                                                   | A quién                                                                                                            | Qué se envía                                                                           | Cómo desactivarla                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | --------------------------------------- |
+| ¿Hay una versión nueva de AutoFirma?                       | API pública de GitHub (`api.github.com`), repositorio oficial `ctt-gob-es/clienteafirma`                           | Una petición anónima de la lista de versiones                                          | `"red": { "version_autofirma": false }` |
+| ¿Está en hora el reloj?                                    | El servidor de hora que usa tu sistema (por ejemplo `time.windows.com`) u otro que configures                      | Un paquete de hora (NTP) vacío                                                         | `"red": { "hora": false }`              |
+| ¿Sigue vigente este certificado? (OCSP)                    | El servicio que indica el propio certificado, de la autoridad que lo emitió (por ejemplo `ocsp.dnie.es` o la FNMT) | El número de serie del certificado y la huella de su emisor, que el protocolo necesita | `"red": { "revocacion": false }`        |
+| ¿Sigue vigente este certificado? (lista de revocados, CRL) | La dirección que indica el propio certificado                                                                      | Nada: solo se descarga la lista pública                                                | `"red": { "revocacion": false }`        |
+| Certificado de la autoridad emisora                        | La dirección que indica el propio certificado                                                                      | Nada: solo se descarga, para poder hacer la consulta anterior                          | `"red": { "revocacion": false }`        |
 
 Como en cualquier conexión, el servidor de destino ve tu dirección IP.
 
-En próximas versiones se añadirá la consulta de revocación de certificados (OCSP/CRL) a la autoridad que emitió cada certificado. Esta política se actualizará antes de publicarla.
+La consulta de revocación por OCSP le dice a la autoridad qué certificado estás comprobando (su número de serie). Es la misma consulta que hacen los navegadores y las sedes electrónicas cuando usas el certificado.
 
 ## Qué llega a Claude
 

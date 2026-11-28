@@ -27,3 +27,15 @@ Versión del servidor: 0.1.0 (commit posterior a `4b3e4d3`). Software: Instalabl
 ### Fallo encontrado y corregido
 
 - En el DNIe, el atributo de apellidos (`2.5.4.4`) **solo trae el primer apellido**; el segundo aparece únicamente en el nombre común (CN). El enmascarado dejaba ver ese segundo apellido. Corregido: si se conoce el nombre de pila, toda otra palabra del CN fuera de paréntesis pasa a inicial. Prueba de regresión en `test/unitarias/certificado.test.ts`.
+
+## 28/11/2026 · Sección 2 (certificados) en el mismo equipo, con el DNIe en el lector
+
+- [x] `listar_certificados`: los 2 certificados del DNIe, enmascarados; 4 certificados técnicos de Windows contados aparte.
+- [x] `caducidades`, `detalle_certificado`, `guia_renovacion`, `guia_exportar` y `comprobar_copia_seguridad` (el DNIe «no se puede ni hace falta copiar»).
+- [x] `estado_revocacion`: OCSP de `ocsp.dnie.es` responde «vigente» con la firma verificada (unos 100 ms).
+- [x] Revocación de un certificado público de la FNMT (el de su sede): OCSP y CRL responden «vigente» con firma verificada.
+- [x] Firefox: se lee `cert9.db` del perfil (sin certificados personales en este equipo).
+- [x] Archivos .pfx/.p12 generados con OpenSSL 3.5: el que va sin cifrar se lee; el cifrado solo se detecta como protegido.
+- [x] `abrir_gestor_certificados`: abre «Certificados - Usuario actual».
+- [ ] `eliminar_certificado_caducado` con un certificado caducado de prueba: aparece la ventana, «No» no borra nada y «Sí» lo quita (pendiente: necesita que la persona conteste la ventana).
+- [ ] `buscar_pfx_olvidados` con carpetas permitidas configuradas y copias reales (pendiente: no hay carpetas configuradas).

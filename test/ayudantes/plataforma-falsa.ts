@@ -44,6 +44,9 @@ export function plataformaFalsa(cambios: Partial<Plataforma> = {}): Plataforma {
       servicio: 'en_marcha',
     }),
     carpetaPerfilesFirefox: () => 'C:\\no-existe',
+    abrirGestorCertificados: async () => {},
+    confirmar: async () => false,
+    eliminarCertificadoPersonal: async () => true,
     ...cambios,
   };
 }

@@ -133,4 +133,16 @@ export interface Plataforma {
   sincronizacionHora(): Promise<SincronizacionHora>;
   /** Carpeta donde viven los perfiles de Firefox en este sistema. */
   carpetaPerfilesFirefox(): string;
+  /** Abre el gestor de certificados en la pantalla de la persona. */
+  abrirGestorCertificados(gestor: 'sistema' | 'firefox'): Promise<void>;
+  /**
+   * Pregunta a la persona en una ventana del sistema (no en el chat), con «No»
+   * como opción por defecto. Devuelve `true` solo si pulsa «Sí».
+   */
+  confirmar(titulo: string, mensaje: string): Promise<boolean>;
+  /**
+   * Quita un certificado del almacén personal del usuario (no del equipo).
+   * No borra la clave privada. Devuelve `false` si ya no estaba.
+   */
+  eliminarCertificadoPersonal(huellaSha1: string): Promise<boolean>;
 }

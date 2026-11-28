@@ -31,6 +31,18 @@ export function leerNodo(datos: Uint8Array, posicion = 0): { nodo: NodoDer; sigu
   return { nodo: { etiqueta, contenido: datos.subarray(cursor, fin) }, siguiente: fin };
 }
 
+/**
+ * Bytes exactos (etiqueta, longitud y contenido) del primer elemento de una
+ * SEQUENCE. Sirve para verificar firmas sobre los bytes originales, sin volver a
+ * codificarlos (por ejemplo, el «tbsCertList» de una CRL o el «tbsResponseData»
+ * de una respuesta OCSP).
+ */
+export function primerElementoCompleto(datos: Uint8Array): Uint8Array {
+  const { nodo } = leerNodo(datos);
+  const { siguiente } = leerNodo(nodo.contenido, 0);
+  return nodo.contenido.subarray(0, siguiente);
+}
+
 /** Hijos directos de un nodo construido (SEQUENCE, SET…). */
 export function hijos(nodo: NodoDer): NodoDer[] {
   const resultado: NodoDer[] = [];

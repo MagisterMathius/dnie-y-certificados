@@ -14,15 +14,15 @@ Lo que devuelve cada herramienta: por ejemplo, qué versión de AutoFirma tienes
 
 ### ¿Envía mis documentos o datos a algún sitio?
 
-No. Todo se hace en tu equipo. Solo se conecta a internet para ver si hay una versión nueva de AutoFirma y para comprobar la hora, y puedes desactivar ambas cosas en la [configuración](configuracion.md).
+No. Todo se hace en tu equipo. Solo se conecta a internet para ver si hay una versión nueva de AutoFirma, para comprobar la hora y, cuando lo pides, para preguntar a la autoridad de un certificado si está revocado (le envía su número de serie). Las tres cosas se pueden desactivar en la [configuración](configuracion.md).
 
 ### ¿Funciona sin internet?
 
-Sí. Las dos comprobaciones que usan la red aparecerán como no realizadas y el resto funciona igual.
+Sí. Las comprobaciones que usan la red (versión de AutoFirma, hora y revocación) aparecerán como no realizadas y el resto funciona igual.
 
 ### ¿Puede estropear algo?
 
-Las herramientas actuales son de solo lectura: no cambian nada en tu equipo. Las que en el futuro modifiquen algo (por ejemplo, borrar un certificado caducado) pedirán tu confirmación en una ventana del sistema.
+Casi todas las herramientas son de solo lectura. La única que cambia algo, `eliminar_certificado_caducado`, solo quita certificados ya caducados y antes te pide confirmación en una ventana del sistema, con «No» marcado por defecto. El chat no puede contestar esa ventana por ti.
 
 ### Dice que hay una versión nueva de AutoFirma, pero la página de descargas tiene la mía
 
@@ -39,3 +39,7 @@ Se está preparando. De momento, en esos sistemas funcionan la localización de 
 ### ¿Funciona con el DNIe en el móvil (NFC)?
 
 Todavía no se sabe si se podrá usar desde el ordenador; está pendiente de estudiar.
+
+### ¿Por qué no ve qué hay dentro de mis archivos .pfx?
+
+Porque casi todos están protegidos con contraseña, también el certificado. El servidor nunca pide ni prueba contraseñas, así que de esos archivos solo puede decir que existen. Si quieres ver qué contienen, ábrelos tú con doble clic.

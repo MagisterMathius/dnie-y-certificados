@@ -45,7 +45,12 @@ describe('servidor MCP', () => {
   it('las herramientas de red lo declaran', async () => {
     const { tools } = await cliente.listTools();
     const deRed = tools.filter((t) => t.annotations?.openWorldHint).map((t) => t.name);
-    expect(deRed.sort()).toEqual(['diagnostico_completo', 'estado_autofirma', 'estado_hora']);
+    expect(deRed.sort()).toEqual([
+      'diagnostico_completo',
+      'estado_autofirma',
+      'estado_hora',
+      'estado_revocacion',
+    ]);
   });
 
   it('el diagnóstico completo da semáforo y pasos para cada fallo', async () => {

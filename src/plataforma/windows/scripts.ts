@@ -197,3 +197,47 @@ $estado = 'no_encontrado'
 if ($servicio) { if ($servicio.Status -eq 'Running') { $estado = 'en_marcha' } else { $estado = 'parado' } }
 ConvertTo-Json -InputObject ([pscustomobject]@{ tipo = [string]$parametros.Type; servidor = [string]$parametros.NtpServer; servicio = $estado }) -Compress
 `;
+
+/** Texto literal para PowerShell entre comillas simples. */
+export function literal(texto: string): string {
+  return `'${texto.replaceAll("'", "''")}'`;
+}
+
+/** Abre el gestor de certificados del usuario o los ajustes de Firefox. */
+export function scriptAbrirGestor(gestor: 'sistema' | 'firefox'): string {
+  if (gestor === 'firefox') {
+    return "Start-Process -FilePath 'firefox' -ArgumentList 'about:preferences#privacy'";
+  }
+  // Sin barras invertidas en el texto: Join-Path construye la ruta.
+  return "Start-Process -FilePath (Join-Path (Join-Path $env:SystemRoot 'System32') 'certmgr.msc')";
+}
+
+/** Ventana «Sí / No» por encima de todo, con «No» por defecto. Escribe SI o NO. */
+export function scriptConfirmar(titulo: string, mensaje: string): string {
+  return `
+Add-Type -AssemblyName System.Windows.Forms
+$dueno = New-Object System.Windows.Forms.Form
+$dueno.TopMost = $true
+$respuesta = [System.Windows.Forms.MessageBox]::Show($dueno, ${literal(mensaje)}, ${literal(titulo)}, [System.Windows.Forms.MessageBoxButtons]::YesNo, [System.Windows.Forms.MessageBoxIcon]::Warning, [System.Windows.Forms.MessageBoxDefaultButton]::Button2)
+$dueno.Dispose()
+if ($respuesta -eq [System.Windows.Forms.DialogResult]::Yes) { 'SI' } else { 'NO' }
+`;
+}
+
+/**
+ * Quita un certificado del almacén «Personal» del usuario. Escribe ELIMINADO o NO_EXISTE.
+ *
+ * Usa la API X509Store en lugar de rutas «Cert:»: así solo puede tocar un
+ * certificado concreto de ese almacén, nunca el almacén entero. No borra la clave.
+ */
+export function scriptEliminarCertificado(huellaSha1: string): string {
+  if (!/^[0-9A-F]{40}$/.test(huellaSha1)) throw new Error('Huella SHA-1 no válida.');
+  return `
+$almacen = New-Object System.Security.Cryptography.X509Certificates.X509Store('My', 'CurrentUser')
+$almacen.Open('ReadWrite')
+try {
+  $encontrados = @($almacen.Certificates | Where-Object { $_.Thumbprint -eq '${huellaSha1}' })
+  if ($encontrados.Count -eq 0) { 'NO_EXISTE' } else { foreach ($c in $encontrados) { $almacen.Remove($c) }; 'ELIMINADO' }
+} finally { $almacen.Close() }
+`;
+}

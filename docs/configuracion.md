@@ -35,14 +35,14 @@ node dist/index.js configuracion
 
 ## Opciones
 
-| Opción                   | Por defecto    | Qué hace                                                                                                                                       |
-| ------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `carpetas_permitidas`    | ninguna        | Carpetas en las que el servidor puede leer y escribir archivos (por ejemplo, para buscar copias de certificados). Fuera de ellas no toca nada. |
-| `red.version_autofirma`  | `true`         | Consultar en el repositorio oficial de AutoFirma si hay versión nueva.                                                                         |
-| `red.hora`               | `true`         | Comparar el reloj del equipo con un servidor de hora.                                                                                          |
-| `red.servidor_hora`      | el del sistema | Servidor de hora que se consulta.                                                                                                              |
-| `red.revocacion`         | `true`         | Consultar a las autoridades si un certificado ha sido revocado (llegará en una próxima versión).                                               |
-| `avisos.dias_antelacion` | `[90, 30, 7]`  | Con cuántos días de antelación avisar de una caducidad (llegará en una próxima versión).                                                       |
+| Opción                   | Por defecto    | Qué hace                                                                                                                                                     |
+| ------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `carpetas_permitidas`    | ninguna        | Carpetas en las que el servidor puede leer y escribir archivos (por ejemplo, para buscar copias de certificados `.pfx`/`.p12`). Fuera de ellas no toca nada. |
+| `red.version_autofirma`  | `true`         | Consultar en el repositorio oficial de AutoFirma si hay versión nueva.                                                                                       |
+| `red.hora`               | `true`         | Comparar el reloj del equipo con un servidor de hora.                                                                                                        |
+| `red.servidor_hora`      | el del sistema | Servidor de hora que se consulta.                                                                                                                            |
+| `red.revocacion`         | `true`         | Preguntar a la autoridad de un certificado si está revocado (OCSP o lista de revocados).                                                                     |
+| `avisos.dias_antelacion` | `[90, 30, 7]`  | Con cuántos días de antelación avisar de una caducidad (llegará en una próxima versión).                                                                     |
 
 Si el archivo tiene un error, el servidor usa los valores por defecto y lo dice en el diagnóstico.
 

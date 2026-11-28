@@ -8,25 +8,35 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 ## Estado
 
-En desarrollo: **fase 1** (diagnóstico y certificados). Hoy funciona el **diagnóstico del equipo en Windows**. macOS y Linux, los certificados, el DNIe y los avisos de caducidad llegan en los próximos pasos de la fase 1. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md).
+En desarrollo: **fase 1** (diagnóstico y certificados). En Windows ya funcionan el **diagnóstico del equipo** y los **certificados** (también los del DNIe). macOS y Linux, las herramientas propias del DNIe y los avisos de caducidad llegan en los próximos pasos de la fase 1. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md).
 
-| Herramienta            | Qué hace                                                                  | Windows | macOS     | Linux     |
-| ---------------------- | ------------------------------------------------------------------------- | ------- | --------- | --------- |
-| `diagnostico_completo` | Revisa todo y da un informe con semáforo y pasos para arreglar cada fallo | ✅      | parcial   | parcial   |
-| `estado_autofirma`     | Instalación, versión, si hay una más nueva y si responde                  | ✅      | parcial   | parcial   |
-| `estado_java`          | Java que usa AutoFirma                                                    | ✅      | pendiente | pendiente |
-| `estado_lector`        | Lectores de tarjetas y si hay un DNIe dentro                              | ✅      | pendiente | pendiente |
-| `estado_drivers_dnie`  | Controladores del DNIe y si el sistema ve sus certificados                | ✅      | pendiente | pendiente |
-| `estado_raices`        | Certificados raíz de la FNMT y del DNIe                                   | ✅      | pendiente | pendiente |
-| `estado_navegadores`   | Chrome, Edge y Firefox preparados para AutoFirma                          | ✅      | pendiente | pendiente |
-| `estado_hora`          | Si el reloj está en hora                                                  | ✅      | parcial   | parcial   |
-| `guia_reparacion`      | Pasos sencillos para cada problema                                        | ✅      | ✅        | ✅        |
+| Herramienta                     | Qué hace                                                                                  | Windows | macOS     | Linux     |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | --------- | --------- |
+| `diagnostico_completo`          | Revisa todo y da un informe con semáforo y pasos para arreglar cada fallo                 | ✅      | parcial   | parcial   |
+| `estado_autofirma`              | Instalación, versión, si hay una más nueva y si responde                                  | ✅      | parcial   | parcial   |
+| `estado_java`                   | Java que usa AutoFirma                                                                    | ✅      | pendiente | pendiente |
+| `estado_lector`                 | Lectores de tarjetas y si hay un DNIe dentro                                              | ✅      | pendiente | pendiente |
+| `estado_drivers_dnie`           | Controladores del DNIe y si el sistema ve sus certificados                                | ✅      | pendiente | pendiente |
+| `estado_raices`                 | Certificados raíz de la FNMT y del DNIe                                                   | ✅      | pendiente | pendiente |
+| `estado_navegadores`            | Chrome, Edge y Firefox preparados para AutoFirma                                          | ✅      | pendiente | pendiente |
+| `estado_hora`                   | Si el reloj está en hora                                                                  | ✅      | parcial   | parcial   |
+| `guia_reparacion`               | Pasos sencillos para cada problema                                                        | ✅      | ✅        | ✅        |
+| `listar_certificados`           | Tus certificados: sistema, DNIe, Firefox y archivos .pfx/.p12                             | ✅      | parcial   | parcial   |
+| `detalle_certificado`           | Titular, emisor, tipo, usos y fechas                                                      | ✅      | parcial   | parcial   |
+| `caducidades`                   | Del más urgente al menos                                                                  | ✅      | parcial   | parcial   |
+| `estado_revocacion`             | Si la autoridad lo ha revocado (OCSP/CRL, con firma verificada)                           | ✅      | parcial   | parcial   |
+| `buscar_pfx_olvidados`          | Copias de certificados en tus carpetas, caducadas o duplicadas                            | ✅      | ✅        | ✅        |
+| `comprobar_copia_seguridad`     | Qué certificados no tienen copia                                                          | ✅      | parcial   | parcial   |
+| `guia_renovacion`               | Cuándo y cómo renovar cada certificado                                                    | ✅      | ✅        | ✅        |
+| `guia_exportar`                 | Cómo hacer una copia, con la contraseña puesta por ti                                     | ✅      | ✅        | ✅        |
+| `abrir_gestor_certificados`     | Abre el gestor de certificados en tu pantalla (acción)                                    | ✅      | pendiente | pendiente |
+| `eliminar_certificado_caducado` | Quita un certificado caducado, con confirmación en una ventana del sistema (modificación) | ✅      | pendiente | pendiente |
 
-Todas son de **solo lectura**: no cambian nada en tu equipo.
+Todas son de **solo lectura**, salvo dos marcadas: `abrir_gestor_certificados` solo abre una ventana, y `eliminar_certificado_caducado` pide confirmación en una ventana del sistema que el chat no puede contestar por ti.
 
 ## Qué hace y qué no hace con tus datos
 
-- **Todo se hace en tu equipo.** El servidor solo se conecta a internet para dos consultas, y puedes desactivarlas: la API pública de GitHub, para ver si hay una versión nueva de AutoFirma en su repositorio oficial, y un servidor de hora, para comprobar el reloj.
+- **Todo se hace en tu equipo.** El servidor solo se conecta a internet para tres cosas, y puedes desactivarlas: ver si hay una versión nueva de AutoFirma (API pública de GitHub), comprobar el reloj (un servidor de hora) y preguntar a la autoridad de un certificado si está revocado (le envía su número de serie).
 - **Lo que devuelve cada herramienta llega a Claude**, como cualquier otra parte de la conversación. Por eso tu DNI, tu nombre y los números de serie salen **enmascarados** por defecto (`***4567**`).
 - **No guarda nada** y no envía estadísticas de uso.
 - De Firefox solo lee la lista de perfiles, sus módulos de seguridad y dos preferencias. Nunca el historial ni las contraseñas.
@@ -60,7 +70,7 @@ Pregúntale a Claude con tus palabras, por ejemplo:
 - «Revisa si mi equipo está listo para firmar con el DNIe.»
 - «¿Está bien la hora de mi ordenador?»
 
-La guía de cada herramienta, con ejemplos, está en [docs/herramientas](docs/herramientas/diagnostico.md).
+La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md) y [certificados](docs/herramientas/certificados.md).
 
 ## Documentación
 

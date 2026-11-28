@@ -1,6 +1,7 @@
 import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { ejecutar, ejecutarPowerShellJson } from '../../nucleo/procesos.js';
+import { ErrorExplicado } from '../../nucleo/errores.js';
+import { ejecutar, ejecutarPowerShell, ejecutarPowerShellJson } from '../../nucleo/procesos.js';
 import type {
   CertificadoAlmacen,
   EstadoDriversDnie,
@@ -25,6 +26,9 @@ import {
   SCRIPT_NAVEGADORES,
   SCRIPT_PROGRAMAS,
   SCRIPT_RAICES,
+  scriptAbrirGestor,
+  scriptConfirmar,
+  scriptEliminarCertificado,
   scriptVersionArchivo,
 } from './scripts.js';
 
@@ -329,6 +333,41 @@ export function crearPlataformaWindows(): Plataforma {
       const appdata =
         process.env.APPDATA ?? join(process.env.USERPROFILE ?? '', 'AppData', 'Roaming');
       return join(appdata, 'Mozilla', 'Firefox');
+    },
+
+    async abrirGestorCertificados(gestor) {
+      const resultado = await ejecutarPowerShell(scriptAbrirGestor(gestor), {
+        tiempoLimiteMs: 30_000,
+      });
+      if (resultado.codigo !== 0) {
+        throw new ErrorExplicado(
+          gestor === 'firefox'
+            ? 'No se ha podido abrir Firefox.'
+            : 'No se ha podido abrir el gestor de certificados de Windows.',
+          gestor === 'firefox'
+            ? 'Comprueba que Firefox está instalado.'
+            : 'Ábrelo a mano: pulsa Windows + R, escribe certmgr.msc y pulsa Intro.',
+        );
+      }
+    },
+
+    async confirmar(titulo, mensaje) {
+      // Cinco minutos para contestar; si no contesta, es un «no».
+      const resultado = await ejecutarPowerShell(scriptConfirmar(titulo, mensaje), {
+        tiempoLimiteMs: 300_000,
+      });
+      return !resultado.agotado && resultado.codigo === 0 && resultado.salida.trim() === 'SI';
+    },
+
+    async eliminarCertificadoPersonal(huellaSha1) {
+      const resultado = await ejecutarPowerShell(scriptEliminarCertificado(huellaSha1));
+      if (resultado.codigo !== 0) {
+        throw new ErrorExplicado(
+          'Windows no ha permitido quitar el certificado.',
+          'Puedes quitarlo a mano desde el gestor de certificados (certmgr.msc).',
+        );
+      }
+      return resultado.salida.trim() === 'ELIMINADO';
     },
   };
 }

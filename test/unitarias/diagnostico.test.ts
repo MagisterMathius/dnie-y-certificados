@@ -12,6 +12,12 @@ import {
   normalizarVersion,
   servidorDeW32Time,
 } from '../../src/plataforma/windows/index.js';
+import {
+  literal,
+  scriptAbrirGestor,
+  scriptConfirmar,
+  scriptEliminarCertificado,
+} from '../../src/plataforma/windows/scripts.js';
 import { contextoFalso } from '../ayudantes/plataforma-falsa.js';
 
 describe('versiones', () => {
@@ -55,6 +61,29 @@ describe('Windows', () => {
     expect(servidorDeW32Time('time.windows.com,0x9')).toBe('time.windows.com');
     expect(servidorDeW32Time('hora.ejemplo,0x1 otro.ejemplo,0x1')).toBe('hora.ejemplo');
     expect(servidorDeW32Time('')).toBeNull();
+  });
+});
+
+describe('scripts de Windows', () => {
+  it('quitar un certificado solo toca ese certificado del almacén personal', () => {
+    const huella = 'AB'.repeat(20);
+    const script = scriptEliminarCertificado(huella);
+    expect(script).toContain("X509Store('My', 'CurrentUser')");
+    expect(script).toContain(`$_.Thumbprint -eq '${huella}'`);
+    expect(script).not.toContain('${');
+    expect(script).not.toMatch(/Remove-Item|Cert:/);
+    expect(() => scriptEliminarCertificado("A' ; Remove-Item C:\\ ; '")).toThrow();
+  });
+
+  it('abre certmgr.msc de la carpeta del sistema', () => {
+    expect(scriptAbrirGestor('sistema')).toBe(
+      "Start-Process -FilePath (Join-Path (Join-Path $env:SystemRoot 'System32') 'certmgr.msc')",
+    );
+  });
+
+  it('escapa las comillas en los textos de la ventana de confirmación', () => {
+    expect(literal("D'Artagnan")).toBe("'D''Artagnan'");
+    expect(scriptConfirmar('Título', "Texto con ' comilla")).toContain("'Texto con '' comilla'");
   });
 });
 

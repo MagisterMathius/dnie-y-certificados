@@ -1,3 +1,11 @@
+import { abrirGestorCertificados, eliminarCertificadoCaducado } from './certificados/acciones.js';
+import { buscarPfxOlvidados } from './certificados/buscar_pfx_olvidados.js';
+import { caducidades } from './certificados/caducidades.js';
+import { comprobarCopiaSeguridad } from './certificados/comprobar_copia_seguridad.js';
+import { detalleCertificado } from './certificados/detalle_certificado.js';
+import { estadoRevocacion } from './certificados/estado_revocacion.js';
+import { guiaExportar, guiaRenovacion } from './certificados/guias.js';
+import { listarCertificados } from './certificados/listar_certificados.js';
 import { diagnosticoCompleto } from './diagnostico/diagnostico_completo.js';
 import { estadoAutofirma } from './diagnostico/estado_autofirma.js';
 import { estadoDriversDnie } from './diagnostico/estado_drivers_dnie.js';
@@ -21,4 +29,15 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   estadoNavegadores,
   estadoHora,
   guiaReparacion,
+  // Sección 2. Certificados
+  listarCertificados,
+  detalleCertificado,
+  caducidades,
+  estadoRevocacion,
+  buscarPfxOlvidados,
+  comprobarCopiaSeguridad,
+  guiaRenovacion,
+  guiaExportar,
+  abrirGestorCertificados,
+  eliminarCertificadoCaducado,
 ] as unknown as readonly Herramienta[];

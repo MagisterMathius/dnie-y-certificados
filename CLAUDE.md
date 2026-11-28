@@ -57,6 +57,7 @@ src/plataforma/    lo específico de Windows, macOS y Linux, detrás de una inte
 
 - Sin módulos nativos: nada que compilar al instalar. Lo que necesite el sistema se pide a sus propias herramientas (PowerShell, `security`, `certutil` de NSS, `pkcs11-tool`…).
 - Procesos externos solo a través de `src/nucleo/procesos.ts`: `execFile`/`spawn` con lista de argumentos, **nunca** `shell: true`, siempre con tiempo límite y comprobando antes que el ejecutable existe. PowerShell con `-NoProfile -NonInteractive -EncodedCommand` y salida JSON en UTF-8.
+- Rutas de Windows dentro de scripts: sin barras invertidas cuando se pueda (`Join-Path`, API .NET como `X509Store`); las que haya se escriben con las herramientas de edición, no con la terminal, y una prueba comprueba el texto exacto del script.
 - `stdout` es del protocolo MCP. Los registros van a `stderr`, sin datos personales.
 - Rutas con `node:path` y `os.homedir()`. No se dan por buenas mayúsculas o minúsculas en rutas de terceros (`Autofirma` frente a `AutoFirma`).
 - Los datos de terceros (huellas de certificados raíz, OID de políticas, URL de OCSP, puntos de renovación) se toman de fuentes oficiales y llevan el enlace en un comentario. **Nunca se escriben de memoria.**
