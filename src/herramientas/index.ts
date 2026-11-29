@@ -31,7 +31,9 @@ import {
   politicaFirma,
 } from './firma/configuracion.js';
 import { cofirmar, contrafirmar, firmar, firmarLote, simularFirma } from './firma/operaciones.js';
+import { exportarRegistro, registroFirmas } from './registro/registro.js';
 import type { Herramienta } from './tipos.js';
+import { compararHuella, huellaDocumento, prepararPdf } from './utilidades/documentos.js';
 import {
   enlaceValide,
   firmasMultiples,
@@ -96,6 +98,13 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   politicaFirma,
   perfiles,
   simularFirma,
+  // Sección 6. Utilidades de documentos (fase 4)
+  huellaDocumento,
+  compararHuella,
+  prepararPdf,
+  // Sección 7. Registro de firmas (fase 4)
+  registroFirmas,
+  exportarRegistro,
   // Sección 7. Avisos de caducidad (fase 1; nombres acordados, no están en la especificación)
   avisosEstado,
   avisosProgramar,

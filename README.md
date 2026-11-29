@@ -60,6 +60,11 @@ En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Window
 | `politica_firma`                 | Política de firma de la Administración General del Estado (configuración)                                     | ✅      | ✅    | ✅    |
 | `perfiles`                       | Guarda combinaciones de opciones con nombre (configuración)                                                   | ✅      | ✅    | ✅    |
 | `simular_firma`                  | Qué se haría al firmar y dónde quedaría cada archivo, sin firmar nada                                         | ✅      | ✅    | ✅    |
+| `huella_documento`               | Huella (SHA-256 u otra) de un archivo, en hexadecimal y Base64                                                | ✅      | ✅    | ✅    |
+| `comparar_huella`                | Comprueba si un archivo coincide con la huella de un justificante                                             | ✅      | ✅    | ✅    |
+| `preparar_pdf`                   | Comprueba si un PDF se puede firmar (contraseña, certificación, PDF/A)                                        | ✅      | ✅    | ✅    |
+| `registro_firmas`                | Historial local de firmas, sin contenidos ni datos del titular                                                | ✅      | ✅    | ✅    |
+| `exportar_registro`              | Exporta el historial a CSV, con confirmación (modificación)                                                   | ✅      | ✅    | ✅    |
 | `avisos_estado`                  | Si los avisos de caducidad están programados y de qué avisarían hoy                                           | ✅      | 🧪    | 🧪    |
 | `avisos_programar`               | Programa la revisión semanal con aviso en pantalla, con confirmación (configuración)                          | ✅      | 🧪    | 🧪    |
 | `avisos_quitar`                  | Quita la revisión semanal, con confirmación (modificación)                                                    | ✅      | 🧪    | 🧪    |
@@ -115,7 +120,7 @@ Pregúntale a Claude con tus palabras, por ejemplo:
 - «¿Está bien firmado este PDF y quién lo firmó?»
 - «Firma el contrato.pdf con mi DNIe, con firma visible en la última página.»
 
-La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md), [DNIe](docs/herramientas/dnie.md), [verificación de firmas](docs/herramientas/verificacion.md), [firma](docs/herramientas/firma.md) y [avisos](docs/herramientas/avisos.md).
+La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md), [DNIe](docs/herramientas/dnie.md), [verificación de firmas](docs/herramientas/verificacion.md), [firma](docs/herramientas/firma.md), [utilidades y registro](docs/herramientas/utilidades.md) y [avisos](docs/herramientas/avisos.md).
 
 ## Documentación
 
