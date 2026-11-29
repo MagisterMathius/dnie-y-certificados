@@ -21,7 +21,7 @@ import { crc32, deflateSync } from 'node:zlib';
  *   igual al tamaño de letra e imagen escalada sin deformar y centrada.
  */
 
-export const ESTILOS_FIRMA = ['moderno', 'sencillo'] as const;
+export const ESTILOS_FIRMA = ['tinta', 'moderno', 'sencillo'] as const;
 export type EstiloFirma = (typeof ESTILOS_FIRMA)[number];
 
 /** «layer2FontFamily» = 1: Helvética. */
@@ -71,21 +71,21 @@ export function centrarTextoFirma(texto: string, alto: number, tamano: number): 
   return '\n'.repeat(vacias) + texto;
 }
 
-type Color = readonly [number, number, number];
+export type Color = readonly [number, number, number];
 const BLANCO: Color = [255, 255, 255];
 const PANEL: Color = [244, 247, 251];
 const BORDE: Color = [172, 188, 207];
 const MARCA: Color = [222, 230, 240];
 
 /** Píxeles por punto: suficiente para que se vea nítido al ampliar. */
-const ESCALA = 4;
-const ANCHO_MAXIMO_PX = 2400;
+export const ESCALA = 4;
+export const ANCHO_MAXIMO_PX = 2400;
 
-function mezcla(a: Color, b: Color, t: number): Color {
+export function mezcla(a: Color, b: Color, t: number): Color {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
 
-const limitar = (x: number) => Math.max(0, Math.min(1, x));
+export const limitar = (x: number) => Math.max(0, Math.min(1, x));
 
 /** Distancia con signo a un rectángulo de esquinas redondeadas (negativa dentro). */
 function distanciaRecuadro(
@@ -123,7 +123,7 @@ const CONTORNO_PLUMILLA: Array<[number, number]> = (() => {
   return [...derecha, ...izquierda];
 })();
 
-function dentroPoligono(x: number, y: number, puntos: Array<[number, number]>): boolean {
+export function dentroPoligono(x: number, y: number, puntos: Array<[number, number]>): boolean {
   let dentro = false;
   for (let i = 0, j = puntos.length - 1; i < puntos.length; j = i++) {
     const [xi, yi] = puntos[i] as [number, number];

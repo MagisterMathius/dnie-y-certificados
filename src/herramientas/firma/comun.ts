@@ -12,6 +12,7 @@ import {
 import { leerCertificado } from '../../nucleo/certificado.js';
 import { ErrorExplicado, textoDeError } from '../../nucleo/errores.js';
 import { fondoFirmaPng, RUTA_IMAGEN_MAXIMA } from '../../nucleo/firma/apariencia.js';
+import { fondoTintaPng } from '../../nucleo/firma/fondo-tinta.js';
 import { FORMATOS, type OpcionesFirma } from '../../nucleo/firma/opciones.js';
 import { type Operacion, type PlanFirma, rutaLibre } from '../../nucleo/firma/plan.js';
 import { anotarFirma, rutaRegistroFirmas } from '../../nucleo/registro-firmas.js';
@@ -135,7 +136,7 @@ export async function ejecutarPlan(
     dirname(plan.salida),
     `~firmando-${identificador}-${basename(plan.salida)}`,
   );
-  // Fondo de la firma visible (estilo «moderno»): imagen temporal junto al documento.
+  // Fondo de la firma visible (estilos «tinta» y «moderno»): imagen temporal junto al documento.
   const fondo = join(dirname(plan.salida), `~firmando-${identificador}-fondo.png`);
   const avisos = [...plan.avisos];
   const config = { ...plan.config };
@@ -146,7 +147,8 @@ export async function ejecutarPlan(
       // AutoFirma solo toma la imagen como ruta si es corta (si no, la lee como Base64).
       const rutaFondo = fondo.replaceAll('\\', '/');
       if (rutaFondo.length <= RUTA_IMAGEN_MAXIMA) {
-        await writeFile(fondo, fondoFirmaPng(plan.fondo.ancho, plan.fondo.alto), { flag: 'wx' });
+        const dibujar = plan.fondo.estilo === 'tinta' ? fondoTintaPng : fondoFirmaPng;
+        await writeFile(fondo, dibujar(plan.fondo.ancho, plan.fondo.alto), { flag: 'wx' });
         config.signatureRubricImage = rutaFondo;
       } else {
         avisos.push('La ruta de la carpeta es demasiado larga para el fondo: la firma va sin él.');

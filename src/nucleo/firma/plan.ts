@@ -39,8 +39,8 @@ export interface PlanFirma {
   /** Descripción en lenguaje sencillo, para la ventana de confirmación y la simulación. */
   resumen: string[];
   avisos: string[];
-  /** Fondo de la firma visible (estilo «moderno») que hay que generar al firmar, en puntos. */
-  fondo: { ancho: number; alto: number } | null;
+  /** Fondo de la firma visible que hay que generar al firmar (recuadro en puntos). */
+  fondo: { ancho: number; alto: number; estilo: 'tinta' | 'moderno' } | null;
 }
 
 const OFFICE = new Set(['.docx', '.xlsx', '.pptx']);
@@ -173,14 +173,17 @@ export async function planificar(
       }
       // AutoFirma separa sus opciones con «\n»: la ruta va con barras normales.
       if (extra.imagen) config.signatureRubricImage = extra.imagen.replaceAll('\\', '/');
-      else if (opciones.pdf.estilo === 'moderno') fondo = { ancho, alto };
+      else if (opciones.pdf.estilo !== 'sencillo')
+        fondo = { ancho, alto, estilo: opciones.pdf.estilo };
       resumen.push(
         `Firma visible en ${textoPagina(opciones.pdf.pagina)}, en el recuadro (${p.x1}, ${p.y1})–(${p.x2}, ${p.y2}), ${
           extra.imagen
             ? 'con tu imagen de rúbrica'
-            : opciones.pdf.estilo === 'moderno'
-              ? 'con estilo moderno (fondo claro con borde)'
-              : 'con estilo sencillo (sin fondo)'
+            : opciones.pdf.estilo === 'tinta'
+              ? 'con estilo tinta (pluma, mancha de tinta y trazo de colores)'
+              : opciones.pdf.estilo === 'moderno'
+                ? 'con estilo moderno (fondo claro con borde)'
+                : 'con estilo sencillo (sin fondo)'
         }.`,
       );
       avisos.push(

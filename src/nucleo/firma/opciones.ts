@@ -54,10 +54,11 @@ export const esquemaOpcionesPdf = z.object({
     })
     .default({ x1: 360, y1: 40, x2: 560, y2: 110 }),
   /**
-   * Aspecto: «moderno» (letra Helvética sobre un fondo claro con borde y una plumilla
+   * Aspecto: «tinta» (pluma, mancha de tinta y trazo de colores, sin recuadro), «moderno»
+   * (letra Helvética sobre un fondo claro con borde y una plumilla
    * tenue) o «sencillo» (la misma letra, sin fondo).
    */
-  estilo: z.enum(ESTILOS_FIRMA).default('moderno'),
+  estilo: z.enum(ESTILOS_FIRMA).default('tinta'),
   /** Texto de la firma visible. Admite $$SUBJECTCN$$, $$SIGNDATE=dd/MM/yyyy$$, $$REASON$$… */
   texto: textoVisible.optional(),
   tamano_letra: z.number().int().min(6).max(30).optional(),

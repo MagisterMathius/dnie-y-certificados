@@ -66,7 +66,7 @@ const salidaOpciones = { opciones: esquemaOpcionesFirma, texto: z.array(z.string
 export const opcionesPdf = definirHerramienta({
   nombre: 'opciones_pdf',
   titulo: 'Opciones de la firma en PDF',
-  descripcion: `Configura cómo se firman los PDF: firma visible o invisible, página, posición, estilo (moderno o sencillo), texto, imagen de rúbrica (JPEG dentro de una carpeta permitida), motivo, lugar y contacto. ${GUARDA}`,
+  descripcion: `Configura cómo se firman los PDF: firma visible o invisible, página, posición, estilo (tinta, moderno o sencillo), texto, imagen de rúbrica (JPEG dentro de una carpeta permitida), motivo, lugar y contacto. ${GUARDA}`,
   tipo: 'configuracion',
   usa_red: false,
   entrada: {
@@ -88,7 +88,7 @@ export const opcionesPdf = definirHerramienta({
       .unwrap()
       .optional()
       .describe(
-        '«moderno» (por defecto): letra Helvética sobre un fondo claro con borde fino y una plumilla tenue. «sencillo»: la misma letra, sin fondo. Si hay imagen de rúbrica, se usa la rúbrica en lugar del fondo.',
+        '«tinta» (por defecto): una pluma estilográfica, una mancha de tinta y un trazo caligráfico en naranja, mostaza y verde, sin recuadro. «moderno»: letra Helvética sobre un fondo claro con borde fino y una plumilla tenue. «sencillo»: la misma letra, sin fondo. Si hay imagen de rúbrica, se usa la rúbrica en lugar del fondo.',
       ),
     texto: esquemaOpcionesPdf.shape.texto.describe(
       'Texto propio de la firma visible, con saltos de línea si quieres. Admite $$SUBJECTCN$$ (nombre del firmante), $$SIGNDATE=dd/MM/yyyy HH:mm$$ (fecha), $$REASON$$ (motivo) y $$LOCATION$$ (lugar). Sin texto propio: «Firmado digitalmente por», el nombre, la fecha y, si los hay, el motivo y el lugar. Un texto vacío («») vuelve al texto por defecto.',

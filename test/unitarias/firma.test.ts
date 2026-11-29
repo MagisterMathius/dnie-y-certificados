@@ -18,6 +18,7 @@ import {
   tamanoLetraFirma,
   textoFirmaVisible,
 } from '../../src/nucleo/firma/apariencia.js';
+import { fondoTintaPng } from '../../src/nucleo/firma/fondo-tinta.js';
 import { esquemaOpcionesFirma, opcionesPorDefecto } from '../../src/nucleo/firma/opciones.js';
 import { planificar, textoPagina } from '../../src/nucleo/firma/plan.js';
 import type { ResultadoProceso } from '../../src/nucleo/procesos.js';
@@ -133,7 +134,7 @@ describe('opciones para AutoFirma', () => {
     expect(esquemaOpcionesFirma.safeParse({ pdf: { texto: 'Uno\r\nDos' } }).success).toBe(true);
     expect(esquemaOpcionesFirma.safeParse({ pdf: { texto: 'Uno\tDos' } }).success).toBe(false);
     expect(esquemaOpcionesFirma.safeParse({ pdf: { estilo: 'chillon' } }).success).toBe(false);
-    expect(opcionesPorDefecto().pdf.estilo).toBe('moderno');
+    expect(opcionesPorDefecto().pdf.estilo).toBe('tinta');
   });
 });
 
@@ -264,12 +265,45 @@ describe('apariencia de la firma visible', () => {
     expect(Math.min(...plumilla)).toBeLessThan(235);
   });
 
+  it('el fondo «tinta» deja casi blanca la zona del texto y pinta pluma y mancha', () => {
+    const png = fondoTintaPng(200, 70);
+    let i = 8;
+    let ancho = 0;
+    const idat: Buffer[] = [];
+    while (i < png.length) {
+      const largo = png.readUInt32BE(i);
+      const tipo = png.subarray(i + 4, i + 8).toString('latin1');
+      if (tipo === 'IHDR') ancho = png.readUInt32BE(i + 8);
+      if (tipo === 'IDAT') idat.push(png.subarray(i + 8, i + 8 + largo));
+      i += 12 + largo;
+    }
+    expect(ancho).toBe(800);
+    const filas = inflateSync(Buffer.concat(idat));
+    const pixel = (x: number, y: number) => {
+      const k = y * (ancho * 3 + 1) + 1 + x * 3;
+      return [filas[k], filas[k + 1], filas[k + 2]] as [number, number, number];
+    };
+    // Zona del texto (izquierda): casi blanca, para que se lea el texto negro.
+    expect(Math.min(...pixel(150, 120))).toBeGreaterThan(235);
+    // Cara derecha de la plumilla: naranja.
+    const [r, , b] = pixel(670, 189);
+    expect(r).toBeGreaterThan(180);
+    expect(b).toBeLessThan(100);
+    // Centro de la mancha: verde.
+    const [mr, mg] = pixel(608, 224);
+    expect(mg).toBeGreaterThan(mr);
+  });
+
   it('estilo moderno con fondo, sencillo sin fondo; con rúbrica y sin texto, solo la rúbrica', async () => {
     const pdf = await documento('apariencia', 'acta.pdf', '%PDF-1.7\n%%EOF\n');
     const o = opcionesPorDefecto();
     o.pdf.visible = true;
+    const tinta = await planificar(pdf, 'firma', o);
+    expect(tinta.fondo).toEqual({ ancho: 200, alto: 70, estilo: 'tinta' });
+    expect(tinta.resumen.join(' ')).toMatch(/estilo tinta/);
+    o.pdf.estilo = 'moderno';
     const moderno = await planificar(pdf, 'firma', o);
-    expect(moderno.fondo).toEqual({ ancho: 200, alto: 70 });
+    expect(moderno.fondo).toEqual({ ancho: 200, alto: 70, estilo: 'moderno' });
     expect(moderno.config).toMatchObject({ layer2FontFamily: '1', layer2FontSize: '9' });
     expect(moderno.config.layer2FontColor).toBeUndefined();
     // Una línea vacía arriba para centrar el texto en el recuadro.

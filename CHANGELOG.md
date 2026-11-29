@@ -15,6 +15,7 @@
 - Lectura y comprobación de firmas CAdES (quién firmó y si la firma cuadra), base de la futura verificación.
 - Registro local de firmas (`registro-firmas.jsonl`), sin contenido ni datos personales.
 - `guia_renovacion` usa la nueva guía oficial del DNIe.
+- Estilo «tinta» de la firma visible, ahora el de por defecto: pluma estilográfica, mancha de tinta y trazo caligráfico en naranja, mostaza y verde, sin recuadro. Dibujo propio generado al firmar.
 - Fase 4 (en curso), utilidades y registro: `huella_documento`, `comparar_huella`, `preparar_pdf`, `registro_firmas` y `exportar_registro` (CSV con confirmación, protegido contra fórmulas). Sin conexiones nuevas.
 - Firma visible con estilo «moderno» por defecto: letra Helvética, texto ordenado y centrado en líneas con tamaño ajustado al recuadro y un fondo claro con borde y una plumilla tenue, generado al firmar. También estilo «sencillo» (sin fondo) y textos propios con saltos de línea.
 - Fase 3, firma con AutoFirma: `firmar`, `firmar_lote`, `cofirmar`, `contrafirmar`, `opciones_pdf`, `opciones_cades_xades`, `opciones_sello_tiempo` (nombre acordado para no repetir `sello_tiempo`), `politica_firma`, `perfiles` y `simular_firma`. Ventana de confirmación antes de firmar, PIN solo en AutoFirma, nunca se sobrescribe el original, comprobación del resultado y registro local. Opciones de AutoFirma tomadas de su código oficial, con una lista blanca que nunca incluye contraseñas.
