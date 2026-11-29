@@ -19,36 +19,37 @@ Para comprobar Node.js, abre PowerShell y escribe:
 node --version
 ```
 
-## 2. Descargar y preparar el servidor
+## 2. Comprobar que funciona
 
-Mientras no esté publicado, se instala desde el código:
-
-```powershell
-git clone https://github.com/MagisterMathius/dnie-y-certificados.git C:\Programas\dnie-y-certificados
-cd C:\Programas\dnie-y-certificados
-npm ci
-npm run compilar
-```
-
-Comprueba que funciona sin Claude:
+El paquete de npm ya va compilado: no hace falta descargar ni compilar nada. Comprueba que funciona sin Claude:
 
 ```powershell
-node C:\Programas\dnie-y-certificados\dist\index.js diagnostico
+npx -y dnie-y-certificados@0.9.0 diagnostico
 ```
 
 ## 3. Añadirlo a Claude
 
+### Claude Code, como plugin
+
+```powershell
+claude plugin marketplace add MagisterMathius/dnie-y-certificados
+```
+
+```powershell
+claude plugin install dnie-y-certificados@dnie-y-certificados
+```
+
 ### Claude Desktop
 
-1. Abre el archivo `%APPDATA%\Claude\claude_desktop_config.json` (si no existe, créalo).
-2. Añade el servidor dentro de `mcpServers`:
+1. Abre el archivo `%APPDATA%Claudeclaude_desktop_config.json` (si no existe, créalo).
+2. Añade el servidor dentro de `mcpServers`. En Windows, `npx` se lanza a través de `cmd /c`, porque es un archivo `.cmd`, y Node.js no ejecuta esos archivos sin intérprete de órdenes:
 
 ```json
 {
   "mcpServers": {
     "dnie-y-certificados": {
-      "command": "node",
-      "args": ["C:\\Programas\\dnie-y-certificados\\dist\\index.js"]
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "dnie-y-certificados@0.9.0"]
     }
   }
 }
@@ -56,11 +57,16 @@ node C:\Programas\dnie-y-certificados\dist\index.js diagnostico
 
 3. Cierra Claude Desktop del todo (también desde el icono junto al reloj) y vuelve a abrirlo.
 
-### Claude Code
+### Claude Code, sin plugin
 
 ```powershell
-claude mcp add dnie-y-certificados -- node C:\Programas\dnie-y-certificados\dist\index.js
+claude mcp add dnie-y-certificados -- cmd /c npx -y dnie-y-certificados@0.9.0
 ```
+
+### Desde el código
+
+Si quieres modificarlo: clona el repositorio, ejecuta `npm ci` y `npm run compilar`, y usa `node C:
+utadnie-y-certificadosdistindex.js` como orden.
 
 ## 4. Probarlo
 

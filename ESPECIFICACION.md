@@ -128,7 +128,7 @@ Los avisos de caducidad necesitan funcionar aunque no se hable con Claude, así 
 
 ## 8. Fuera de alcance y fases
 
-Se construye por fases para tener algo útil cuanto antes; la primera versión publicada incluye todas.
+Se construye por fases para tener algo útil cuanto antes. Acordado el 29/11/2026: la primera publicación es una versión previa (0.9.0) con lo hecho hasta la fase 4, y la 1.0.0 incluirá todas las fases.
 
 **Queda fuera, a propósito:**
 
@@ -160,7 +160,7 @@ Node.js y TypeScript para Windows, macOS y Linux, apoyado en AutoFirma (`AutoFir
 **Decisiones tomadas:**
 
 - Nombre: **DNIe y Certificados**.
-- La primera versión publicada incluye todas las fases.
+- La versión previa 0.9.0 se publica con lo hecho hasta la fase 4; la 1.0.0 incluye todas las fases.
 - Avisos con canales configurables; cada persona usa su plataforma.
 - Publicación en GitHub y después en el directorio de Anthropic.
 

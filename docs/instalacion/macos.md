@@ -13,6 +13,19 @@ Para macOS con procesador Intel o Apple Silicon.
 | Módulo PKCS#11 del DNIe  | Usar el DNIe en Firefox y que el servidor vea sus certificados  | [Portal oficial del DNIe](https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1113) (Intel o chip M) |
 | OpenSC (opcional)        | Ver los lectores y leer los certificados del DNIe sin pedir PIN | [OpenSC](https://github.com/OpenSC/OpenSC/releases) o Homebrew (`brew install opensc`)                               |
 
+## Lo más sencillo: el paquete ya compilado
+
+No hace falta descargar ni compilar nada. En Claude Code, instálalo como plugin:
+
+```bash
+claude plugin marketplace add MagisterMathius/dnie-y-certificados
+claude plugin install dnie-y-certificados@dnie-y-certificados
+```
+
+En Claude Desktop, añade `"dnie-y-certificados": { "command": "npx", "args": ["-y", "dnie-y-certificados@0.9.0"] }` dentro de `mcpServers`. Para probarlo sin Claude: `npx -y dnie-y-certificados@0.9.0 diagnostico`.
+
+Los pasos siguientes son para instalarlo desde el código.
+
 ## 2. Descargar y preparar el servidor
 
 En la aplicación Terminal:

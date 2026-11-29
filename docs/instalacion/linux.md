@@ -16,6 +16,19 @@
 
 Según el manual oficial del DNIe, en Debian y Ubuntu el módulo necesita antes `pinentry-gtk2`, `pcscd` y `libassuan0`.
 
+## Lo más sencillo: el paquete ya compilado
+
+No hace falta descargar ni compilar nada. En Claude Code, instálalo como plugin:
+
+```bash
+claude plugin marketplace add MagisterMathius/dnie-y-certificados
+claude plugin install dnie-y-certificados@dnie-y-certificados
+```
+
+En Claude Desktop, añade `"dnie-y-certificados": { "command": "npx", "args": ["-y", "dnie-y-certificados@0.9.0"] }` dentro de `mcpServers`. Para probarlo sin Claude: `npx -y dnie-y-certificados@0.9.0 diagnostico`.
+
+Los pasos siguientes son para instalarlo desde el código.
+
 ## 2. Descargar y preparar el servidor
 
 ```bash

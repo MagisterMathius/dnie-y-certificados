@@ -35,7 +35,7 @@ El diagnóstico (`diagnostico_completo`) detecta los problemas más habituales y
 
 ### Una comprobación sale como «no comprobado»
 
-Suele significar que esa comprobación aún no está disponible en tu sistema (macOS y Linux están en preparación) o que el sistema no ha respondido a tiempo. El detalle de la comprobación dice el motivo.
+Suele significar que esa comprobación aún no está disponible en tu sistema (en macOS y Linux algunas comprobaciones son experimentales) o que el sistema no ha respondido a tiempo. El detalle de la comprobación dice el motivo.
 
 ### En Windows, la comprobación del lector falla
 

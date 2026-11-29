@@ -1,12 +1,17 @@
 {
   "name": "dnie-y-certificados",
   "displayName": "DNIe y Certificados",
-  "description": "Diagnóstico del equipo para la firma electrónica en España, certificados y DNIe con AutoFirma, sin que el PIN pase por la IA. Proyecto libre y no oficial.",
-  "version": "0.1.0",
+  "description": "Firma electrónica en España con Claude: diagnóstico del equipo, certificados, DNIe (también con el móvil por NFC), verificación y firma con AutoFirma, y avisos de caducidad. El PIN nunca pasa por la IA. Proyecto libre y no oficial.",
+  "version": "0.9.0",
   "author": {
-    "name": "Magister M."
+    "name": "Magister M.",
+    "url": "https://github.com/MagisterMathius"
   },
   "license": "MIT",
   "homepage": "https://github.com/MagisterMathius/dnie-y-certificados",
-  "repository": "https://github.com/MagisterMathius/dnie-y-certificados"
+  "repository": "https://github.com/MagisterMathius/dnie-y-certificados",
+  "keywords": ["dnie", "autofirma", "firma-electronica", "certificados", "fnmt", "españa", "mcp"],
+  "documentationUrl": "https://github.com/MagisterMathius/dnie-y-certificados#readme",
+  "supportUrl": "https://github.com/MagisterMathius/dnie-y-certificados/issues",
+  "privacyPolicyUrl": "https://github.com/MagisterMathius/dnie-y-certificados/blob/main/PRIVACIDAD.md"
 }

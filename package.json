@@ -1,6 +1,6 @@
 {
   "name": "dnie-y-certificados",
-  "version": "0.1.0",
+  "version": "0.9.0",
   "description": "Servidor MCP local y libre para diagnosticar el equipo, vigilar certificados y usar el DNIe y AutoFirma sin que el PIN pase por la IA.",
   "license": "MIT",
   "author": "Magister M.",

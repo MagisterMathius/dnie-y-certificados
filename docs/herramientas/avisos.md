@@ -8,7 +8,7 @@ Los avisos tienen que llegar aunque no hables con Claude. Por eso se apoyan en u
 - Si tienes un certificado renovado y el viejo sigue instalado, solo se vigila el nuevo.
 - No se conecta a internet ni envía nada: la revisión y el aviso se hacen en tu equipo.
 
-Estas herramientas no estaban en la especificación inicial; se acordaron para la fase 1.
+Estas herramientas no estaban en la especificación inicial: las cuatro primeras se acordaron para la fase 1, y `avisos_canales`, `avisos_probar_canales` y `exportar_calendario` se añadieron en la fase 4 para los canales de aviso y el evento en calendario de la sección 7.
 
 | Herramienta             | Tipo                  | Windows | macOS | Linux |
 | ----------------------- | --------------------- | ------- | ----- | ----- |

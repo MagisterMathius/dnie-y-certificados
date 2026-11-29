@@ -1,6 +1,12 @@
 # DNIe y Certificados
 
-Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma electrónica en España: diagnosticar por qué «no funciona la firma», vigilar la caducidad de tus certificados, entender tu DNIe y, más adelante, verificar y firmar documentos con AutoFirma.
+Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma electrónica en España. Puede:
+
+- diagnosticar por qué «no funciona la firma»;
+- vigilar la caducidad de tus certificados y avisarte (en pantalla, en el móvil, por correo o en tu calendario);
+- entender tu DNIe, también con el móvil por NFC;
+- verificar documentos firmados;
+- firmar con AutoFirma.
 
 **El PIN y las contraseñas nunca pasan por la IA.** Los escribes tú, siempre, en la ventana de AutoFirma o del sistema.
 
@@ -8,95 +14,185 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 ## Estado
 
-En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Windows funcionan el **diagnóstico del equipo**, los **certificados**, las herramientas del **DNIe** y los **avisos de caducidad**, probados en un equipo real con un DNIe. En **macOS y Linux** están escritos con fuentes oficiales, pero solo se han probado en la integración continua, sin DNIe ni lector: son **experimentales** y agradecemos que nos cuentes cómo te funcionan. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md).
+**Versión previa 0.9.0**, ya compilada en npm y como plugin de Claude.
+
+| Fase | Qué incluye                                                                                      | Estado                                                                                                                     |
+| ---- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Diagnóstico del equipo, certificados, DNIe y avisos de caducidad                                 | ✅ Hecha. Probada en Windows con un DNIe real                                                                              |
+| 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales                                                            |
+| 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Firma de PDF probada con el DNIe                                                                                 |
+| 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | 🔶 Casi hecha. Faltan `extraer_documento`, `identificar_justificante`, `renombrar_justificantes` y `archivar_en_paperless` |
+| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | ⏳ Pendiente                                                                                                               |
+
+En **Windows** todo está probado en un equipo real salvo lo marcado. En **macOS y Linux** está escrito con fuentes oficiales y se prueba en la integración continua, pero sin DNIe ni lector: es **experimental**, y agradecemos que nos cuentes cómo te funciona. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md) y los cambios, en [CHANGELOG.md](CHANGELOG.md).
+
+## Herramientas
 
 ✅ probado en un equipo real · 🧪 experimental (solo probado en la integración continua) · ❌ no disponible en ese sistema
 
-| Herramienta                      | Qué hace                                                                                                      | Windows | macOS | Linux |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
-| `diagnostico_completo`           | Revisa todo y da un informe con semáforo y pasos para arreglar cada fallo                                     | ✅      | 🧪    | 🧪    |
-| `estado_autofirma`               | Instalación, versión, si hay una más nueva y si responde                                                      | ✅      | 🧪    | 🧪    |
-| `estado_java`                    | Java que usa AutoFirma                                                                                        | ✅      | 🧪    | 🧪    |
-| `estado_lector`                  | Lectores de tarjetas y si hay un DNIe dentro                                                                  | ✅      | 🧪    | 🧪    |
-| `estado_drivers_dnie`            | Controladores del DNIe y si el sistema ve sus certificados                                                    | ✅      | 🧪    | 🧪    |
-| `estado_raices`                  | Certificados raíz de la FNMT y del DNIe                                                                       | ✅      | 🧪    | 🧪    |
-| `estado_navegadores`             | Chrome, Edge y Firefox preparados para AutoFirma                                                              | ✅      | 🧪    | 🧪    |
-| `estado_hora`                    | Si el reloj está en hora                                                                                      | ✅      | 🧪    | 🧪    |
-| `guia_reparacion`                | Pasos sencillos para cada problema                                                                            | ✅      | ✅    | ✅    |
-| `listar_certificados`            | Tus certificados: sistema, DNIe, Firefox y archivos .pfx/.p12                                                 | ✅      | 🧪    | 🧪    |
-| `detalle_certificado`            | Titular, emisor, tipo, usos y fechas                                                                          | ✅      | 🧪    | 🧪    |
-| `caducidades`                    | Del más urgente al menos                                                                                      | ✅      | 🧪    | 🧪    |
-| `estado_revocacion`              | Si la autoridad lo ha revocado (OCSP/CRL, con firma verificada)                                               | ✅      | 🧪    | 🧪    |
-| `buscar_pfx_olvidados`           | Copias de certificados en tus carpetas, caducadas o duplicadas                                                | ✅      | ✅    | ✅    |
-| `comprobar_copia_seguridad`      | Qué certificados no tienen copia                                                                              | ✅      | 🧪    | 🧪    |
-| `guia_renovacion`                | Cuándo y cómo renovar cada certificado                                                                        | ✅      | ✅    | ✅    |
-| `guia_exportar`                  | Cómo hacer una copia, con la contraseña puesta por ti                                                         | ✅      | ✅    | ✅    |
-| `abrir_gestor_certificados`      | Abre el gestor de certificados en tu pantalla (acción)                                                        | ✅      | 🧪    | 🧪    |
-| `eliminar_certificado_caducado`  | Quita un certificado caducado, con confirmación en una ventana del sistema (modificación)                     | ✅      | ❌    | ❌    |
-| `dnie_detectado`                 | Si hay un DNIe en el lector y si el sistema puede leerlo                                                      | ✅      | 🧪    | 🧪    |
-| `dnie_certificados`              | Los dos certificados del DNIe y su caducidad                                                                  | ✅      | 🧪    | 🧪    |
-| `dnie_estado_ocsp`               | Si la Policía confirma que siguen activos (OCSP, con firma verificada)                                        | ✅      | 🧪    | 🧪    |
-| `dnie_caducidad_documento`       | Qué caduca antes, el DNI o sus certificados, y qué hacer                                                      | ✅      | 🧪    | 🧪    |
-| `dnie_guia_renovar_certificados` | Cómo renovar los certificados en un Punto de Actualización                                                    | ✅      | ✅    | ✅    |
-| `dnie_guia_pin`                  | Qué hacer si olvidas o bloqueas el PIN (solo información)                                                     | ✅      | ✅    | ✅    |
-| `dnie_guia_movil`                | El DNIe con el móvil (NFC): como lector del ordenador, para firmar o para los avisos                          | ✅      | ✅    | ✅    |
-| `dnie_probar_firma`              | Firma de prueba de un texto de ejemplo; el PIN lo escribes tú en AutoFirma (acción)                           | ✅      | ❌    | 🧪    |
-| `verificar_firma`                | Si un documento firmado es válido y por qué (PDF, CAdES, XAdES, factura, Office, ODF)                         | ✅      | 🧪    | 🧪    |
-| `quien_firmo`                    | Quién firmó, con qué cargo y cuándo                                                                           | ✅      | 🧪    | 🧪    |
-| `integridad`                     | Si el documento ha cambiado después de firmarse                                                               | ✅      | 🧪    | 🧪    |
-| `validez_en_fecha`               | Si el certificado era válido y no estaba revocado al firmar                                                   | ✅      | 🧪    | 🧪    |
-| `sello_tiempo`                   | Sello de tiempo de cada firma: autoridad, fecha y si es correcto                                              | ✅      | 🧪    | 🧪    |
-| `cadena_confianza`               | Si la autoridad está en la lista de confianza europea                                                         | ✅      | 🧪    | 🧪    |
-| `firmas_multiples`               | Orden de firmas, cofirmas y contrafirmas                                                                      | ✅      | 🧪    | 🧪    |
-| `verificar_lote`                 | Resumen de todos los documentos firmados de una carpeta                                                       | ✅      | 🧪    | 🧪    |
-| `informe_verificacion`           | Guarda un informe PDF o de texto, con confirmación (modificación)                                             | 🧪      | 🧪    | 🧪    |
-| `enlace_valide`                  | Cómo contrastarlo en el servicio oficial VALIDe                                                               | ✅      | ✅    | ✅    |
-| `firmar`                         | Firma un documento con AutoFirma (PAdES, CAdES, XAdES, factura, Office, ODF), con confirmación (modificación) | 🧪      | ❌    | 🧪    |
-| `firmar_lote`                    | Firma los documentos de una carpeta, con una sola confirmación (modificación)                                 | 🧪      | ❌    | 🧪    |
-| `cofirmar`                       | Añade otra firma al mismo nivel (modificación)                                                                | 🧪      | ❌    | 🧪    |
-| `contrafirmar`                   | Firma sobre una firma existente, como un visto bueno (modificación)                                           | 🧪      | ❌    | 🧪    |
-| `opciones_pdf`                   | Firma visible o invisible, página, posición, estilo, texto, rúbrica, motivo y lugar (configuración)           | ✅      | ✅    | ✅    |
-| `opciones_cades_xades`           | CAdES implícita o explícita, XAdES envuelta, envolvente o separada, algoritmo (configuración)                 | ✅      | ✅    | ✅    |
-| `opciones_sello_tiempo`          | Sello de tiempo de una autoridad que configures (configuración)                                               | ✅      | ✅    | ✅    |
-| `politica_firma`                 | Política de firma de la Administración General del Estado (configuración)                                     | ✅      | ✅    | ✅    |
-| `perfiles`                       | Guarda combinaciones de opciones con nombre (configuración)                                                   | ✅      | ✅    | ✅    |
-| `simular_firma`                  | Qué se haría al firmar y dónde quedaría cada archivo, sin firmar nada                                         | ✅      | ✅    | ✅    |
-| `huella_documento`               | Huella (SHA-256 u otra) de un archivo, en hexadecimal y Base64                                                | ✅      | ✅    | ✅    |
-| `comparar_huella`                | Comprueba si un archivo coincide con la huella de un justificante                                             | ✅      | ✅    | ✅    |
-| `preparar_pdf`                   | Comprueba si un PDF se puede firmar (contraseña, certificación, PDF/A)                                        | ✅      | ✅    | ✅    |
-| `registro_firmas`                | Historial local de firmas, sin contenidos ni datos del titular                                                | ✅      | ✅    | ✅    |
-| `exportar_registro`              | Exporta el historial a CSV, con confirmación (modificación)                                                   | ✅      | ✅    | ✅    |
-| `avisos_estado`                  | Si los avisos de caducidad están programados y de qué avisarían hoy                                           | ✅      | 🧪    | 🧪    |
-| `avisos_programar`               | Programa la revisión semanal con aviso en pantalla, con confirmación (configuración)                          | ✅      | 🧪    | 🧪    |
-| `avisos_quitar`                  | Quita la revisión semanal, con confirmación (modificación)                                                    | ✅      | 🧪    | 🧪    |
-| `avisos_probar`                  | Muestra un aviso de prueba en pantalla (acción)                                                               | ✅      | 🧪    | 🧪    |
-| `avisos_canales`                 | Canales de aviso configurados (ntfy, Telegram, correo, webhooks…), sin claves                                 | ✅      | ✅    | ✅    |
-| `avisos_probar_canales`          | Envía un mensaje de prueba por los canales de aviso (usa internet)                                            | ✅      | 🧪    | 🧪    |
-| `exportar_calendario`            | Caducidades en un archivo .ics para Google, Outlook o Apple, con confirmación (modificación)                  | ✅      | ✅    | ✅    |
+### Diagnóstico del equipo
 
-Todas son de **solo lectura**, salvo las marcadas:
+| Herramienta            | Qué hace                                                                  | Windows | macOS | Linux |
+| ---------------------- | ------------------------------------------------------------------------- | ------- | ----- | ----- |
+| `diagnostico_completo` | Revisa todo y da un informe con semáforo y pasos para arreglar cada fallo | ✅      | 🧪    | 🧪    |
+| `estado_autofirma`     | Instalación, versión, si hay una más nueva y si responde                  | ✅      | 🧪    | 🧪    |
+| `estado_java`          | Java que usa AutoFirma                                                    | ✅      | 🧪    | 🧪    |
+| `estado_lector`        | Lectores de tarjetas y si hay un DNIe dentro                              | ✅      | 🧪    | 🧪    |
+| `estado_drivers_dnie`  | Controladores del DNIe y si el sistema ve sus certificados                | ✅      | 🧪    | 🧪    |
+| `estado_raices`        | Certificados raíz de la FNMT y del DNIe                                   | ✅      | 🧪    | 🧪    |
+| `estado_navegadores`   | Chrome, Edge y Firefox preparados para AutoFirma                          | ✅      | 🧪    | 🧪    |
+| `estado_hora`          | Si el reloj está en hora                                                  | ✅      | 🧪    | 🧪    |
+| `guia_reparacion`      | Pasos sencillos para cada problema                                        | ✅      | ✅    | ✅    |
+
+### Certificados
+
+| Herramienta                     | Qué hace                                                                      | Windows | macOS | Linux |
+| ------------------------------- | ----------------------------------------------------------------------------- | ------- | ----- | ----- |
+| `listar_certificados`           | Tus certificados: sistema, DNIe, Firefox y archivos .pfx/.p12                 | ✅      | 🧪    | 🧪    |
+| `detalle_certificado`           | Titular, emisor, tipo, usos y fechas                                          | ✅      | 🧪    | 🧪    |
+| `caducidades`                   | Del más urgente al menos                                                      | ✅      | 🧪    | 🧪    |
+| `estado_revocacion`             | Si la autoridad lo ha revocado (OCSP/CRL, con firma verificada)               | ✅      | 🧪    | 🧪    |
+| `buscar_pfx_olvidados`          | Copias de certificados en tus carpetas, caducadas o duplicadas                | ✅      | ✅    | ✅    |
+| `comprobar_copia_seguridad`     | Qué certificados no tienen copia                                              | ✅      | 🧪    | 🧪    |
+| `guia_renovacion`               | Cuándo y cómo renovar cada certificado                                        | ✅      | ✅    | ✅    |
+| `guia_exportar`                 | Cómo hacer una copia, con la contraseña puesta por ti                         | ✅      | ✅    | ✅    |
+| `abrir_gestor_certificados`     | Abre el gestor de certificados en tu pantalla (acción)                        | ✅      | 🧪    | 🧪    |
+| `eliminar_certificado_caducado` | Quita un certificado caducado, con confirmación en una ventana (modificación) | ✅      | ❌    | ❌    |
+
+### DNIe
+
+| Herramienta                      | Qué hace                                                                             | Windows | macOS | Linux |
+| -------------------------------- | ------------------------------------------------------------------------------------ | ------- | ----- | ----- |
+| `dnie_detectado`                 | Si hay un DNIe en el lector y si el sistema puede leerlo                             | ✅      | 🧪    | 🧪    |
+| `dnie_certificados`              | Los dos certificados del DNIe y su caducidad                                         | ✅      | 🧪    | 🧪    |
+| `dnie_estado_ocsp`               | Si la Policía confirma que siguen activos (OCSP, con firma verificada)               | ✅      | 🧪    | 🧪    |
+| `dnie_caducidad_documento`       | Qué caduca antes, el DNI o sus certificados, y qué hacer                             | ✅      | 🧪    | 🧪    |
+| `dnie_guia_renovar_certificados` | Cómo renovar los certificados en un Punto de Actualización                           | ✅      | ✅    | ✅    |
+| `dnie_guia_pin`                  | Qué hacer si olvidas o bloqueas el PIN (solo información)                            | ✅      | ✅    | ✅    |
+| `dnie_guia_movil`                | El DNIe con el móvil (NFC): como lector del ordenador, para firmar o para los avisos | ✅      | ✅    | ✅    |
+| `dnie_probar_firma`              | Firma de prueba de un texto de ejemplo; el PIN lo escribes tú en AutoFirma (acción)  | ✅      | ❌    | 🧪    |
+
+### Verificación de firmas
+
+| Herramienta            | Qué hace                                                                              | Windows | macOS | Linux |
+| ---------------------- | ------------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| `verificar_firma`      | Si un documento firmado es válido y por qué (PDF, CAdES, XAdES, factura, Office, ODF) | ✅      | 🧪    | 🧪    |
+| `quien_firmo`          | Quién firmó, con qué cargo y cuándo                                                   | ✅      | 🧪    | 🧪    |
+| `integridad`           | Si el documento ha cambiado después de firmarse                                       | ✅      | 🧪    | 🧪    |
+| `validez_en_fecha`     | Si el certificado era válido y no estaba revocado al firmar                           | ✅      | 🧪    | 🧪    |
+| `sello_tiempo`         | Sello de tiempo de cada firma: autoridad, fecha y si es correcto                      | ✅      | 🧪    | 🧪    |
+| `cadena_confianza`     | Si la autoridad está en la lista de confianza oficial (España y UE)                   | ✅      | 🧪    | 🧪    |
+| `firmas_multiples`     | Orden de firmas, cofirmas y contrafirmas                                              | ✅      | 🧪    | 🧪    |
+| `verificar_lote`       | Resumen de todos los documentos firmados de una carpeta                               | ✅      | 🧪    | 🧪    |
+| `informe_verificacion` | Guarda un informe PDF o de texto, con confirmación (modificación)                     | 🧪      | 🧪    | 🧪    |
+| `enlace_valide`        | Cómo contrastarlo en el servicio oficial VALIDe                                       | ✅      | ✅    | ✅    |
+
+### Firma con AutoFirma
+
+| Herramienta             | Qué hace                                                                                                        | Windows | macOS | Linux |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| `firmar`                | Firma un documento con AutoFirma (PAdES, CAdES, XAdES, factura, Office, ODF), con confirmación (modificación)   | ✅      | ❌    | 🧪    |
+| `firmar_lote`           | Firma los documentos de una carpeta, con una sola confirmación (modificación)                                   | 🧪      | ❌    | 🧪    |
+| `cofirmar`              | Añade otra firma al mismo nivel (modificación)                                                                  | 🧪      | ❌    | 🧪    |
+| `contrafirmar`          | Firma sobre una firma existente, como un visto bueno (modificación)                                             | 🧪      | ❌    | 🧪    |
+| `opciones_pdf`          | Firma visible o invisible, estilo (tinta, moderno o sencillo), página, posición, texto, rúbrica, motivo y lugar | ✅      | ✅    | ✅    |
+| `opciones_cades_xades`  | CAdES implícita o explícita, XAdES envuelta, envolvente o separada, algoritmo (configuración)                   | ✅      | ✅    | ✅    |
+| `opciones_sello_tiempo` | Sello de tiempo de una autoridad que configures (configuración)                                                 | ✅      | ✅    | ✅    |
+| `politica_firma`        | Política de firma de la Administración General del Estado (configuración)                                       | ✅      | ✅    | ✅    |
+| `perfiles`              | Guarda combinaciones de opciones con nombre (configuración)                                                     | ✅      | ✅    | ✅    |
+| `simular_firma`         | Qué se haría al firmar y dónde quedaría cada archivo, sin firmar nada                                           | ✅      | ✅    | ✅    |
+
+En Windows, `firmar` está probado con un PDF y el DNIe; los demás formatos, la cofirma, la contrafirma y los lotes, solo con AutoFirma simulado. La firma visible en PDF lleva por defecto el estilo «tinta»: una pluma, una mancha de tinta y un trazo de colores, sin recuadro.
+
+### Utilidades de documentos
+
+| Herramienta         | Qué hace                                                               | Windows | macOS | Linux |
+| ------------------- | ---------------------------------------------------------------------- | ------- | ----- | ----- |
+| `huella_documento`  | Huella (SHA-256 u otra) de un archivo, en hexadecimal y Base64         | ✅      | ✅    | ✅    |
+| `comparar_huella`   | Comprueba si un archivo coincide con la huella de un justificante      | ✅      | ✅    | ✅    |
+| `preparar_pdf`      | Comprueba si un PDF se puede firmar (contraseña, certificación, PDF/A) | ✅      | ✅    | ✅    |
+| `registro_firmas`   | Historial local de firmas, sin contenidos ni datos del titular         | ✅      | ✅    | ✅    |
+| `exportar_registro` | Exporta el historial a CSV, con confirmación (modificación)            | ✅      | ✅    | ✅    |
+
+### Avisos e integraciones
+
+| Herramienta             | Qué hace                                                                                     | Windows | macOS | Linux |
+| ----------------------- | -------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| `avisos_estado`         | Si los avisos de caducidad están programados y de qué avisarían hoy                          | ✅      | 🧪    | 🧪    |
+| `avisos_programar`      | Programa la revisión semanal, con confirmación (configuración)                               | ✅      | 🧪    | 🧪    |
+| `avisos_quitar`         | Quita la revisión semanal, con confirmación (modificación)                                   | ✅      | 🧪    | 🧪    |
+| `avisos_probar`         | Muestra un aviso de prueba en pantalla (acción)                                              | ✅      | 🧪    | 🧪    |
+| `avisos_canales`        | Canales de aviso configurados (ntfy, Telegram, correo, webhooks…), sin claves                | ✅      | ✅    | ✅    |
+| `avisos_probar_canales` | Envía un mensaje de prueba por los canales de aviso (acción, usa internet)                   | 🧪      | 🧪    | 🧪    |
+| `exportar_calendario`   | Caducidades en un archivo .ics para Google, Outlook o Apple, con confirmación (modificación) | 🧪      | 🧪    | 🧪    |
+
+Los avisos de caducidad funcionan aunque no uses Claude: una tarea programada revisa tus certificados cada semana y te avisa 90, 30 y 7 días antes. Por defecto el aviso sale en pantalla; además, puede llegarte por **ntfy, Telegram, Pushover, Gotify, correo, un webhook (n8n, Make, Zapier, Home Assistant), Discord, Slack, Teams, Google Chat, Matrix, Apprise o un comando propio**. Los canales se añaden en la terminal (`npx dnie-y-certificados canales anadir ntfy`); sus claves van al almacén de claves del sistema y nunca pasan por Claude. Más detalles en [avisos](docs/herramientas/avisos.md).
+
+### Qué cambia algo y cómo te lo pregunta
+
+Todas las herramientas son de **solo lectura**, salvo:
 
 - `abrir_gestor_certificados` y `avisos_probar` solo abren una ventana o un aviso.
-- `dnie_probar_firma` abre la ventana de AutoFirma para firmar un texto de ejemplo que se borra al terminar, y el PIN lo escribes tú en esa ventana.
+- `avisos_probar_canales` envía un mensaje de prueba, sin datos personales, por tus canales.
+- `dnie_probar_firma` abre la ventana de AutoFirma para firmar un texto de ejemplo que se borra al terminar; el PIN lo escribes tú en esa ventana.
 - `firmar`, `firmar_lote`, `cofirmar` y `contrafirmar` piden confirmación en una ventana del sistema y luego AutoFirma te pide el certificado y el PIN. Nunca sobrescriben el original.
-- `eliminar_certificado_caducado`, `informe_verificacion`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
-
-Los avisos de caducidad funcionan aunque no uses Claude: una tarea programada revisa tus certificados cada semana y te avisa en pantalla 90, 30 y 7 días antes.
+- `eliminar_certificado_caducado`, `informe_verificacion`, `exportar_registro`, `exportar_calendario`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
 
 ## Qué hace y qué no hace con tus datos
 
-- **Todo se hace en tu equipo.** El servidor solo se conecta a internet para cuatro cosas, y puedes desactivarlas: ver si hay una versión nueva de AutoFirma (API pública de GitHub), comprobar el reloj (un servidor de hora), preguntar a la autoridad de un certificado si está revocado (le envía su número de serie) y descargar la lista de confianza oficial de la UE para verificar firmas (sin enviar nada tuyo). **Los documentos que verificas nunca salen de tu equipo.**
+- **Todo se hace en tu equipo.** El servidor solo se conecta a internet para estas cosas, y cada una se puede desactivar:
+  - ver si hay una versión nueva de AutoFirma (API pública de GitHub);
+  - comprobar el reloj (un servidor de hora);
+  - preguntar a la autoridad de un certificado si está revocado (le envía su número de serie);
+  - descargar la lista de confianza oficial para verificar firmas (sin enviar nada tuyo);
+  - enviar los avisos por los canales que tú añadas (sin tu nombre ni tu DNI).
+
+  Si configuras un sello de tiempo, AutoFirma envía a esa autoridad la huella de la firma, no el documento. **Los documentos que verificas o firmas nunca salen de tu equipo.**
 - **Lo que devuelve cada herramienta llega a Claude**, como cualquier otra parte de la conversación. Por eso tu DNI, tu nombre y los números de serie salen **enmascarados** por defecto (`***4567**`).
-- **Solo guarda en tu equipo**: un registro de firmas (fecha, resultado y certificado usado, sin el contenido de los documentos ni tus datos), la lista de certificados que vigilan los avisos (con los nombres enmascarados), una copia de las listas de confianza públicas, tus opciones y perfiles de firma, y los informes y documentos firmados que pidas (siempre como archivos nuevos). No envía estadísticas de uso.
+- **Las claves de los canales de aviso** (tokens, contraseñas de aplicación) las escribes tú en la terminal y se guardan en el almacén de claves del sistema (Windows, macOS o Linux). Nunca llegan a Claude.
+- **Solo guarda en tu equipo**:
+  - un registro de firmas (fecha, resultado y certificado usado, sin el contenido de los documentos ni tus datos);
+  - la lista de certificados que vigilan los avisos (con los nombres enmascarados);
+  - una copia de las listas de confianza públicas;
+  - tus opciones y perfiles de firma y tus canales de aviso;
+  - los informes, documentos firmados, CSV y calendarios que pidas, siempre como archivos nuevos.
+
+  No envía estadísticas de uso.
 - De Firefox solo lee la lista de perfiles, sus módulos de seguridad y dos preferencias. Nunca el historial ni las contraseñas.
 
 Los detalles están en la [política de privacidad](PRIVACIDAD.md).
 
 ## Instalación
 
-Necesitas [Node.js](https://nodejs.org) 22.12 o superior y, para firmar, [AutoFirma](https://firmaelectronica.gob.es/ciudadanos/descargas) 1.9 o superior.
+Necesitas [Node.js](https://nodejs.org) 22.12 o superior y, para firmar, [AutoFirma](https://firmaelectronica.gob.es/ciudadanos/descargas) 1.9 o superior. No hace falta compilar nada: el paquete de npm ya va compilado.
 
-Mientras no esté publicado, se instala desde el código:
+**Como plugin de Claude Code** (lo más sencillo):
+
+```powershell
+claude plugin marketplace add MagisterMathius/dnie-y-certificados
+```
+
+```powershell
+claude plugin install dnie-y-certificados@dnie-y-certificados
+```
+
+**En cualquier cliente de Claude con MCP** (Claude Desktop, Claude Code…), añade este servidor:
+
+```json
+{
+  "mcpServers": {
+    "dnie-y-certificados": { "command": "npx", "args": ["-y", "dnie-y-certificados@0.9.0"] }
+  }
+}
+```
+
+Los pasos detallados para cada sistema están en:
+
+- [Windows](docs/instalacion/windows.md)
+- [macOS](docs/instalacion/macos.md)
+- [Linux](docs/instalacion/linux.md)
+
+**Desde el código**, si quieres modificarlo:
 
 ```powershell
 git clone https://github.com/MagisterMathius/dnie-y-certificados.git dnie-y-certificados
@@ -105,26 +201,39 @@ npm ci
 npm run compilar
 ```
 
-Después, añádelo a tu cliente de Claude. Los pasos para cada sistema están en:
-
-- [Windows](docs/instalacion/windows.md)
-- [macOS](docs/instalacion/macos.md)
-- [Linux](docs/instalacion/linux.md)
-
 ## Uso
 
 Pregúntale a Claude con tus palabras, por ejemplo:
 
 - «¿Por qué no me funciona la firma con AutoFirma?»
 - «Revisa si mi equipo está listo para firmar con el DNIe.»
-- «¿Está bien la hora de mi ordenador?»
 - «¿Cuándo caducan los certificados de mi DNIe?»
 - «He olvidado el PIN del DNIe, ¿qué hago?»
+- «No tengo lector de tarjetas, ¿puedo usar el móvil?»
 - «Avísame cuando mis certificados vayan a caducar.»
+- «Pon las caducidades de mis certificados en mi calendario.»
 - «¿Está bien firmado este PDF y quién lo firmó?»
+- «¿Este archivo es el que presenté? El justificante dice que su huella es 3f7a…»
 - «Firma el contrato.pdf con mi DNIe, con firma visible en la última página.»
+- «¿Qué he firmado este mes?»
 
 La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md), [DNIe](docs/herramientas/dnie.md), [verificación de firmas](docs/herramientas/verificacion.md), [firma](docs/herramientas/firma.md), [utilidades y registro](docs/herramientas/utilidades.md) y [avisos](docs/herramientas/avisos.md).
+
+### Sin Claude, desde la terminal
+
+```powershell
+npx dnie-y-certificados diagnostico
+```
+
+```powershell
+npx dnie-y-certificados avisos estado
+```
+
+```powershell
+npx dnie-y-certificados canales anadir ntfy
+```
+
+Todas las órdenes: `npx dnie-y-certificados --ayuda`. Desde el código, usa `node dist/index.js` en lugar de `npx dnie-y-certificados`.
 
 ## Documentación
 
@@ -134,6 +243,7 @@ La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/dia
 - [Política de privacidad](PRIVACIDAD.md)
 - [Seguridad](SEGURIDAD.md)
 - [Cómo contribuir](CONTRIBUIR.md)
+- [Propuesta de canales, calendario y móvil](docs/diseno/canales-y-movil.md)
 
 ## Licencia
 

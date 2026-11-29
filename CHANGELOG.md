@@ -1,6 +1,8 @@
 # Cambios
 
-## 0.1.0 (en desarrollo)
+## 0.9.0 (29/11/2026) · versión previa
+
+Primera publicación, con las fases 1 a 4 (falta `extraer_documento`, `identificar_justificante`, `renombrar_justificantes` y `archivar_en_paperless`, que llegarán en la 1.0.0).
 
 - Esqueleto del servidor MCP con TypeScript, pruebas y revisión automática.
 - Diagnóstico del equipo en Windows: `diagnostico_completo`, `estado_autofirma`, `estado_java`, `estado_lector`, `estado_drivers_dnie`, `estado_raices`, `estado_navegadores`, `estado_hora` y `guia_reparacion`.
