@@ -23,6 +23,14 @@ import { dnieDetectado } from './dnie/dnie_detectado.js';
 import { dnieEstadoOcsp } from './dnie/dnie_estado_ocsp.js';
 import { dnieProbarFirma } from './dnie/dnie_probar_firma.js';
 import { dnieGuiaPin, dnieGuiaRenovarCertificados } from './dnie/guias.js';
+import {
+  opcionesCadesXades,
+  opcionesPdf,
+  opcionesSelloTiempo,
+  perfiles,
+  politicaFirma,
+} from './firma/configuracion.js';
+import { cofirmar, contrafirmar, firmar, firmarLote, simularFirma } from './firma/operaciones.js';
 import type { Herramienta } from './tipos.js';
 import {
   enlaceValide,
@@ -77,6 +85,17 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   verificarLote,
   informeVerificacion,
   enlaceValide,
+  // Sección 5. Firma («opciones_sello_tiempo» se llama así para no repetir «sello_tiempo»)
+  firmar,
+  firmarLote,
+  cofirmar,
+  contrafirmar,
+  opcionesPdf,
+  opcionesCadesXades,
+  opcionesSelloTiempo,
+  politicaFirma,
+  perfiles,
+  simularFirma,
   // Sección 7. Avisos de caducidad (fase 1; nombres acordados, no están en la especificación)
   avisosEstado,
   avisosProgramar,

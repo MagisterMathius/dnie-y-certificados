@@ -72,6 +72,10 @@ No. Se leen y se comprueban en tu equipo, y solo si están en una [carpeta permi
 
 No. Es una comprobación hecha por este programa libre. Para un resultado oficial, contrasta el documento en [VALIDe](https://valide.redsara.es/valide/), el servicio del Gobierno de España (`enlace_valide` te explica cómo).
 
+### ¿Puede Claude firmar algo sin que yo lo sepa?
+
+No. Antes de cada firma aparece una ventana del sistema que explica qué se va a firmar y dónde quedará; el chat no puede contestarla. Después, AutoFirma te pide elegir el certificado y, si es de tarjeta, el PIN, que escribes tú. Y el original nunca se sobrescribe.
+
 ### ¿Qué es el registro de firmas?
 
 Un archivo de texto en tu equipo donde se anota cada firma o intento de firma: fecha, resultado y certificado usado. No guarda el contenido de los documentos ni tus datos personales. Sirve para que puedas revisar qué se ha firmado. Más detalles en la [configuración](configuracion.md#registro-de-firmas).

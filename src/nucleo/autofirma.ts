@@ -34,6 +34,83 @@ export function argumentosFirmaCades(entrada: string, salida: string): string[] 
   ];
 }
 
+/**
+ * Opciones de AutoFirma que este servidor puede pasar (nunca contraseñas como
+ * «ownerPassword», «userPassword» o «tsaPwd»). Nombres del código oficial de AutoFirma.
+ */
+const OPCIONES_PERMITIDAS = new Set([
+  'signatureSubFilter',
+  'signReason',
+  'signatureProductionCity',
+  'signerContact',
+  'signaturePage',
+  'signaturePositionOnPageLowerLeftX',
+  'signaturePositionOnPageLowerLeftY',
+  'signaturePositionOnPageUpperRightX',
+  'signaturePositionOnPageUpperRightY',
+  'layer2Text',
+  'layer2FontSize',
+  'signatureRubricImage',
+  'mode',
+  'format',
+  'target',
+  'tsaURL',
+  'tsaPolicy',
+  'tsType',
+  'expPolicy',
+]);
+
+/** `true` si el texto lleva caracteres de control (saltos de línea, tabuladores…). */
+export function tieneControl(texto: string): boolean {
+  return [...texto].some((c) => (c.codePointAt(0) ?? 0) < 0x20);
+}
+
+/**
+ * Texto para «-config»: AutoFirma separa las entradas CLAVE=VALOR con la secuencia
+ * literal «\n» (CommandLineLauncher.buildProperties), así que ningún valor puede contenerla.
+ */
+export function textoConfig(config: Record<string, string>): string {
+  const entradas = Object.entries(config).map(([clave, valor]) => {
+    if (!OPCIONES_PERMITIDAS.has(clave))
+      throw new Error(`Opción de AutoFirma no permitida: ${clave}`);
+    if (tieneControl(valor) || valor.includes('\\n')) {
+      throw new Error(`El valor de «${clave}» no puede llevar saltos de línea ni «\\n».`);
+    }
+    return `${clave}=${valor}`;
+  });
+  return entradas.join('\\n');
+}
+
+export type OrdenAutofirma = 'sign' | 'cosign' | 'countersign';
+
+/** Argumentos de una firma, cofirma o contrafirma con ventana para elegir certificado. */
+export function argumentosOperacion(
+  orden: OrdenAutofirma,
+  entrada: string,
+  salida: string,
+  formato: string,
+  algoritmo: string,
+  config: Record<string, string>,
+): string[] {
+  const argumentos = [
+    orden,
+    '-certgui',
+    '-i',
+    entrada,
+    '-o',
+    salida,
+    '-format',
+    formato,
+    '-algorithm',
+    algoritmo,
+    '-store',
+    'auto',
+  ];
+  if (Object.keys(config).length > 0) argumentos.push('-config', textoConfig(config));
+  comprobarSinContrasena(argumentos);
+  return argumentos;
+}
+
 /** Comprueba que ninguna lista de argumentos lleva opciones de contraseña. */
 export function comprobarSinContrasena(argumentos: readonly string[]): void {
   if (argumentos.some((a) => OPCIONES_PROHIBIDAS.has(a.toLowerCase()))) {

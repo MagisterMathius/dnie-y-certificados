@@ -77,3 +77,17 @@ Versión del servidor: 0.1.0 (commit posterior a `4b3e4d3`). Software: Instalabl
 - [x] Los datos de los firmantes salen enmascarados; los documentos solo se leen dentro de la carpeta permitida (variable DNIE_CARPETAS_PERMITIDAS, sin tocar la configuración).
 - [ ] `informe_verificacion` con la ventana de confirmación (pendiente; probado solo en las pruebas automáticas).
 - [ ] Firmas XAdES, de Office y de LibreOffice reales (pendiente; probadas con firmas sintéticas).
+
+## 29/11/2026 · Firma (fase 3) en Windows con el DNIe
+
+Con un PDF de prueba inventado y una configuración aparte (variable DNIE_CONFIGURACION), sin tocar la de la persona.
+
+- [x] `simular_firma` con un PDF, un XML y un `.txt`: formato y nombre de cada resultado correctos; AutoFirma no se abre.
+- [x] `opciones_pdf` guarda la firma visible en la última página con motivo y texto; solo se crea `opciones-firma.json`.
+- [x] `firmar` el PDF: ventana de confirmación con «Sí»; AutoFirma pide el certificado y el PIN en su ventana. Firma hecha en unos 29 segundos con el certificado de firma del DNIe.
+- [x] Resultado `nombre_firmado.pdf`; el original queda idéntico (misma huella SHA-256) y no queda ningún `~firmando-…`.
+- [x] `verificar_firma`: «válida», PAdES estándar (ETSI.CAdES.detached), sin cambios desde la firma, certificado no revocado (OCSP) y «AC DNIE 004» cualificada en la lista de confianza. Datos del firmante enmascarados.
+- [x] Firma visible en el PDF: campo de firma con el recuadro (360, 40)–(560, 110), el texto «Firmado por…» y el motivo.
+- [x] `registro-firmas.jsonl`: operación, formato, resultado y nombres de archivo; el certificado solo con identificador, emisor y uso, sin nombre ni DNI.
+- [x] En un lector de PDF, la firma visible se ve bien en la última página.
+- [ ] CAdES, XAdES, cofirma, contrafirma, lote y cancelación con el DNIe (pendiente; probados con AutoFirma simulado).

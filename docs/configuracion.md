@@ -51,6 +51,10 @@ Si el archivo tiene un error, el servidor usa los valores por defecto y lo dice 
 
 En la misma carpeta, el servidor escribe `registro-firmas.jsonl`: una línea por cada firma o intento de firma (por ahora, las firmas de prueba de `dnie_probar_firma`). Guarda la fecha, la operación, el formato, el resultado y el identificador del certificado usado, con su emisor. Nunca guarda el contenido de los documentos, el PIN, tu nombre ni tu DNI. Es un archivo de texto: puedes leerlo o borrarlo cuando quieras.
 
+## Opciones de firma
+
+`opciones-firma.json`, en esa carpeta, guarda las opciones de firma y los perfiles que configuras con `opciones_pdf`, `opciones_cades_xades`, `opciones_sello_tiempo`, `politica_firma` y `perfiles`. No guarda contraseñas. Si lo borras, se vuelve a los valores por defecto.
+
 ## Listas de confianza
 
 En esa misma carpeta, `listas-confianza/` guarda una copia de las listas de confianza públicas que se han descargado para verificar firmas. Se renuevan cada 7 días. Puedes borrarla cuando quieras.
