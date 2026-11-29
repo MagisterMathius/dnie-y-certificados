@@ -1,5 +1,7 @@
 # DNIe y Certificados
 
+[![npm](https://img.shields.io/npm/v/dnie-y-certificados)](https://www.npmjs.com/package/dnie-y-certificados) [![Pruebas](https://github.com/MagisterMathius/dnie-y-certificados/actions/workflows/ci.yml/badge.svg)](https://github.com/MagisterMathius/dnie-y-certificados/actions/workflows/ci.yml) [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+
 Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma electrónica en España. Puede:
 
 - diagnosticar por qué «no funciona la firma»;
@@ -14,7 +16,7 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 ## Estado
 
-**Versión previa 0.9.0**, ya compilada en npm y como plugin de Claude.
+**Versión previa 0.9.0**, [publicada en npm](https://www.npmjs.com/package/dnie-y-certificados) ya compilada y disponible como plugin de Claude.
 
 | Fase | Qué incluye                                                                                      | Estado                                                                                                                     |
 | ---- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |

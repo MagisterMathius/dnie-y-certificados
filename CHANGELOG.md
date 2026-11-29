@@ -1,6 +1,6 @@
 # Cambios
 
-## 0.9.0 (29/11/2026) · versión previa
+## 0.9.0 (29/11/2026) · versión previa, publicada en npm
 
 Primera publicación, con las fases 1 a 4 (falta `extraer_documento`, `identificar_justificante`, `renombrar_justificantes` y `archivar_en_paperless`, que llegarán en la 1.0.0).
 

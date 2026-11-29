@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Un fallo de seguridad
+    url: https://github.com/MagisterMathius/dnie-y-certificados/security/advisories/new
+    about: No lo publiques en una incidencia; avísanos en privado (más detalles en SEGURIDAD.md).

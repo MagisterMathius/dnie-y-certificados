@@ -1,0 +1,11 @@
+name: Idea o mejora
+description: Propón algo nuevo o un cambio.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué te gustaría
+      description: Qué problema resuelve y cómo lo imaginas. Recuerda que el PIN y las contraseñas nunca pasarán por la IA.
+    validations:
+      required: true

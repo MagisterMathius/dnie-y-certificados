@@ -1,0 +1,35 @@
+name: Algo no funciona
+description: Cuéntanos un fallo o un resultado que no esperabas.
+labels: ["fallo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar. **No pegues nunca tu PIN, contraseñas, tu DNI, números de serie ni documentos reales**: este repositorio es público. Los resultados de las herramientas ya salen enmascarados; revisa antes de pegarlos.
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: Lo que dice «npx dnie-y-certificados --version».
+      placeholder: 0.9.0
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Windows 11, Windows 10, macOS, Linux (dime la distribución abajo)]
+    validations:
+      required: true
+  - type: input
+    id: herramienta
+    attributes:
+      label: Herramienta u orden
+      placeholder: verificar_firma, firmar, avisos comprobar…
+  - type: textarea
+    id: que_paso
+    attributes:
+      label: Qué pasó y qué esperabas
+      description: Si puedes, pega el diagnóstico de «npx dnie-y-certificados diagnostico» (sin datos personales).
+    validations:
+      required: true
