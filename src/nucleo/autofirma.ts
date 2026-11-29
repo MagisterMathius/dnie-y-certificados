@@ -49,6 +49,7 @@ const OPCIONES_PERMITIDAS = new Set([
   'signaturePositionOnPageUpperRightX',
   'signaturePositionOnPageUpperRightY',
   'layer2Text',
+  'layer2FontFamily',
   'layer2FontSize',
   'signatureRubricImage',
   'mode',
@@ -60,20 +61,34 @@ const OPCIONES_PERMITIDAS = new Set([
   'expPolicy',
 ]);
 
-/** `true` si el texto lleva caracteres de control (saltos de línea, tabuladores…). */
-export function tieneControl(texto: string): boolean {
-  return [...texto].some((c) => (c.codePointAt(0) ?? 0) < 0x20);
+/**
+ * `true` si el texto lleva caracteres de control (saltos de línea, tabuladores…).
+ * Con `saltosPermitidos`, el salto de línea normal (LF) no cuenta.
+ */
+export function tieneControl(texto: string, saltosPermitidos = false): boolean {
+  return [...texto].some((c) => {
+    const codigo = c.codePointAt(0) ?? 0;
+    return codigo < 0x20 && !(saltosPermitidos && codigo === 0x0a);
+  });
 }
+
+/** Opciones cuyo valor puede llevar saltos de línea reales: el texto de la firma visible. */
+const OPCIONES_CON_SALTOS = new Set(['layer2Text']);
 
 /**
  * Texto para «-config»: AutoFirma separa las entradas CLAVE=VALOR con la secuencia
  * literal «\n» (CommandLineLauncher.buildProperties), así que ningún valor puede contenerla.
+ * Un salto de línea real no separa entradas: AutoFirma lo deja en el valor. Las opciones
+ * con saltos van primero, porque AutoFirma recorta los espacios y saltos del último valor.
  */
 export function textoConfig(config: Record<string, string>): string {
-  const entradas = Object.entries(config).map(([clave, valor]) => {
+  const ordenadas = Object.entries(config).sort(
+    ([a], [b]) => Number(OPCIONES_CON_SALTOS.has(b)) - Number(OPCIONES_CON_SALTOS.has(a)),
+  );
+  const entradas = ordenadas.map(([clave, valor]) => {
     if (!OPCIONES_PERMITIDAS.has(clave))
       throw new Error(`Opción de AutoFirma no permitida: ${clave}`);
-    if (tieneControl(valor) || valor.includes('\\n')) {
+    if (tieneControl(valor, OPCIONES_CON_SALTOS.has(clave)) || valor.includes('\\n')) {
       throw new Error(`El valor de «${clave}» no puede llevar saltos de línea ni «\\n».`);
     }
     return `${clave}=${valor}`;

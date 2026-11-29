@@ -2,6 +2,7 @@ import type { webcrypto } from 'node:crypto';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { crc32, inflateSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   opcionesPdf,
@@ -11,6 +12,12 @@ import {
 import { firmar, firmarLote, simularFirma } from '../../src/herramientas/firma/operaciones.js';
 import type { Contexto } from '../../src/herramientas/tipos.js';
 import { argumentosOperacion, textoConfig } from '../../src/nucleo/autofirma.js';
+import {
+  centrarTextoFirma,
+  fondoFirmaPng,
+  tamanoLetraFirma,
+  textoFirmaVisible,
+} from '../../src/nucleo/firma/apariencia.js';
 import { esquemaOpcionesFirma, opcionesPorDefecto } from '../../src/nucleo/firma/opciones.js';
 import { planificar, textoPagina } from '../../src/nucleo/firma/plan.js';
 import type { ResultadoProceso } from '../../src/nucleo/procesos.js';
@@ -24,6 +31,8 @@ import { contextoFalso } from '../ayudantes/plataforma-falsa.js';
 const simulacion = vi.hoisted(() => ({
   llamadas: [] as string[][],
   firmar: null as null | ((entrada: Uint8Array) => Uint8Array),
+  /** Cabecera del fondo de la firma visible, leída mientras «AutoFirma» firmaba. */
+  fondo: null as null | string,
 }));
 vi.mock('../../src/nucleo/autofirma.js', async (original) => {
   const real = await original<typeof import('../../src/nucleo/autofirma.js')>();
@@ -34,6 +43,15 @@ vi.mock('../../src/nucleo/autofirma.js', async (original) => {
       argumentos: readonly string[],
     ): Promise<ResultadoProceso> => {
       simulacion.llamadas.push([...argumentos]);
+      const config = argumentos[argumentos.indexOf('-config') + 1] ?? '';
+      const imagen = config
+        .split('\\n')
+        .find((e) => e.startsWith('signatureRubricImage='))
+        ?.slice('signatureRubricImage='.length);
+      if (imagen) {
+        const { readFile: leer } = await import('node:fs/promises');
+        simulacion.fondo = (await leer(imagen)).subarray(1, 4).toString('latin1');
+      }
       const entrada = argumentos[argumentos.indexOf('-i') + 1] ?? '';
       const salida = argumentos[argumentos.indexOf('-o') + 1] ?? '';
       if (simulacion.firmar) {
@@ -89,6 +107,16 @@ describe('opciones para AutoFirma', () => {
     expect(() => textoConfig({ tsaPwd: 'x' })).toThrow(/no permitida/);
     expect(() => textoConfig({ signReason: 'línea 1\\nmode=explicit' })).toThrow(/\\n/);
     expect(() => textoConfig({ signReason: 'línea 1\nlínea 2' })).toThrow();
+    // El texto de la firma visible sí admite saltos de línea reales (no separan opciones).
+    expect(textoConfig({ layer2Text: 'Firmado por\n$$SUBJECTCN$$', layer2FontFamily: '1' })).toBe(
+      'layer2Text=Firmado por\n$$SUBJECTCN$$\\nlayer2FontFamily=1',
+    );
+    // Va primero: AutoFirma recorta los saltos del último valor.
+    expect(textoConfig({ signaturePage: '-1', layer2Text: '\nHola' })).toBe(
+      'layer2Text=\nHola\\nsignaturePage=-1',
+    );
+    expect(() => textoConfig({ layer2Text: 'a\tb' })).toThrow();
+    expect(() => textoConfig({ layer2Text: 'a\\nmode=explicit' })).toThrow(/\\n/);
     const argumentos = argumentosOperacion('sign', 'a.pdf', 'b.pdf', 'pades', 'sha256', {
       signReason: 'Conforme',
     });
@@ -102,6 +130,10 @@ describe('opciones para AutoFirma', () => {
     );
     expect(esquemaOpcionesFirma.safeParse({ pdf: { pagina: '2-4' } }).success).toBe(true);
     expect(esquemaOpcionesFirma.safeParse({ pdf: { pagina: '1; rm' } }).success).toBe(false);
+    expect(esquemaOpcionesFirma.safeParse({ pdf: { texto: 'Uno\r\nDos' } }).success).toBe(true);
+    expect(esquemaOpcionesFirma.safeParse({ pdf: { texto: 'Uno\tDos' } }).success).toBe(false);
+    expect(esquemaOpcionesFirma.safeParse({ pdf: { estilo: 'chillon' } }).success).toBe(false);
+    expect(opcionesPorDefecto().pdf.estilo).toBe('moderno');
   });
 });
 
@@ -181,6 +213,100 @@ describe('plan de firma', () => {
   });
 });
 
+describe('apariencia de la firma visible', () => {
+  it('texto ordenado en líneas y letra que cabe en el recuadro', () => {
+    expect(textoFirmaVisible({})).toBe(
+      'Firmado digitalmente por\n$$SUBJECTCN$$\nFecha: $$SIGNDATE=dd/MM/yyyy HH:mm$$',
+    );
+    expect(textoFirmaVisible({ motivo: 'x', lugar: 'y' }).split('\n')).toEqual([
+      'Firmado digitalmente por',
+      '$$SUBJECTCN$$',
+      'Fecha: $$SIGNDATE=dd/MM/yyyy HH:mm$$',
+      'Motivo: $$REASON$$',
+      'Lugar: $$LOCATION$$',
+    ]);
+    expect(textoFirmaVisible({ texto: 'Uno\r\nDos' })).toBe('Uno\nDos');
+    const texto = textoFirmaVisible({ motivo: 'x' });
+    expect(tamanoLetraFirma(texto, 200, 70)).toBe(9);
+    expect(tamanoLetraFirma(texto, 60, 20)).toBe(6);
+    expect(tamanoLetraFirma(texto, 600, 300)).toBe(11);
+  });
+
+  it('el fondo es un PNG correcto con la proporción del recuadro', () => {
+    const png = fondoFirmaPng(200, 70);
+    expect(png.subarray(0, 8)).toEqual(
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    );
+    const bloques = new Map<string, Buffer>();
+    for (let i = 8; i < png.length; ) {
+      const largo = png.readUInt32BE(i);
+      const tipo = png.subarray(i + 4, i + 8).toString('latin1');
+      const datos = png.subarray(i + 8, i + 8 + largo);
+      expect(png.readUInt32BE(i + 8 + largo)).toBe(crc32(png.subarray(i + 4, i + 8 + largo)) >>> 0);
+      bloques.set(tipo, datos);
+      i += 12 + largo;
+    }
+    const cabecera = bloques.get('IHDR') as Buffer;
+    const ancho = cabecera.readUInt32BE(0);
+    const alto = cabecera.readUInt32BE(4);
+    expect([ancho, alto]).toEqual([800, 280]);
+    const filas = inflateSync(bloques.get('IDAT') as Buffer);
+    expect(filas.length).toBe((ancho * 3 + 1) * alto);
+    const pixel = (x: number, y: number) => {
+      const k = y * (ancho * 3 + 1) + 1 + x * 3;
+      return [filas[k], filas[k + 1], filas[k + 2]];
+    };
+    expect(pixel(0, 0)).toEqual([255, 255, 255]); // fuera de la esquina redondeada
+    expect(pixel(100, 140)).toEqual([244, 247, 251]); // panel claro
+    expect(pixel(400, 1)[0]).toBeLessThan(200); // borde
+    // La plumilla, a la derecha, es un poco más oscura que el panel.
+    const plumilla = Array.from({ length: 200 }, (_, x) => pixel(560 + x, 140)[0] as number);
+    expect(Math.min(...plumilla)).toBeLessThan(235);
+  });
+
+  it('estilo moderno con fondo, sencillo sin fondo; con rúbrica y sin texto, solo la rúbrica', async () => {
+    const pdf = await documento('apariencia', 'acta.pdf', '%PDF-1.7\n%%EOF\n');
+    const o = opcionesPorDefecto();
+    o.pdf.visible = true;
+    const moderno = await planificar(pdf, 'firma', o);
+    expect(moderno.fondo).toEqual({ ancho: 200, alto: 70 });
+    expect(moderno.config).toMatchObject({ layer2FontFamily: '1', layer2FontSize: '9' });
+    expect(moderno.config.layer2FontColor).toBeUndefined();
+    // Una línea vacía arriba para centrar el texto en el recuadro.
+    expect(moderno.config.layer2Text).toBe(
+      '\nFirmado digitalmente por\n$$SUBJECTCN$$\nFecha: $$SIGNDATE=dd/MM/yyyy HH:mm$$',
+    );
+    expect(moderno.resumen.join(' ')).toMatch(/estilo moderno/);
+    o.pdf.estilo = 'sencillo';
+    o.pdf.tamano_letra = 12;
+    const sencillo = await planificar(pdf, 'firma', o);
+    expect(sencillo.fondo).toBeNull();
+    expect(sencillo.config.layer2FontSize).toBe('12');
+    const rubrica = await planificar(pdf, 'firma', o, { imagen: 'C:/firmas/rubrica.jpg' });
+    expect(rubrica.fondo).toBeNull();
+    expect(rubrica.config.layer2Text).toBeUndefined();
+    o.pdf.texto = 'Visto bueno';
+    const conTexto = await planificar(pdf, 'firma', o, { imagen: 'C:/firmas/rubrica.jpg' });
+    expect(conTexto.config.layer2Text).toBe('\nVisto bueno');
+    // Recuadro justo: sin líneas vacías.
+    expect(centrarTextoFirma('a\nb\nc\nd\ne', 70, 9)).toBe('a\nb\nc\nd\ne');
+  });
+
+  it('al firmar crea el fondo mientras firma AutoFirma y después lo borra', async () => {
+    const ruta = await documento('fondo', 'acta.pdf', '%PDF-1.7\n%%EOF\n');
+    const c = contexto('fondo', { confirmar: async () => true });
+    await opcionesPdf.ejecutar({ visible: true, restablecer: false }, c);
+    simulacion.fondo = null;
+    simulacion.firmar = (entrada) =>
+      crearFirmaCms(entrada, firmante.der, firmante.claves.privateKey, { rsa: true });
+    const { datos } = await firmar.ejecutar({ archivo: ruta, formato: 'auto' }, c);
+    expect(datos.hecho).toBe(true);
+    expect(simulacion.fondo).toBe('PNG');
+    const ficheros = await readdir(join(base, 'fondo'));
+    expect(ficheros.some((f) => f.startsWith('~firmando-'))).toBe(false);
+  });
+});
+
 describe('opciones y perfiles', () => {
   it('guarda opciones en su propio archivo y gestiona perfiles', async () => {
     const c = contexto('perfiles');
@@ -198,6 +324,9 @@ describe('opciones y perfiles', () => {
     const ahora = await opcionesPdf.ejecutar({ restablecer: false }, c);
     expect(ahora.datos.opciones.pdf).toMatchObject({ visible: true, motivo: 'Visto bueno' });
     expect(ahora.datos.opciones.politica_age).toBe(true);
+    // Un texto vacío quita el valor guardado.
+    const sinMotivo = await opcionesPdf.ejecutar({ motivo: '', restablecer: false }, c);
+    expect(sinMotivo.datos.opciones.pdf.motivo).toBeUndefined();
     await perfiles.ejecutar({ accion: 'borrar', nombre: 'Trámite AEAT' }, c);
     expect((await perfiles.ejecutar({ accion: 'listar' }, c)).datos.perfiles).toEqual([]);
     // La configuración de seguridad no se toca: solo existe opciones-firma.json.

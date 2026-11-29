@@ -91,3 +91,9 @@ Con un PDF de prueba inventado y una configuración aparte (variable DNIE_CONFIG
 - [x] `registro-firmas.jsonl`: operación, formato, resultado y nombres de archivo; el certificado solo con identificador, emisor y uso, sin nombre ni DNI.
 - [x] En un lector de PDF, la firma visible se ve bien en la última página.
 - [ ] CAdES, XAdES, cofirma, contrafirma, lote y cancelación con el DNIe (pendiente; probados con AutoFirma simulado).
+
+## 29/11/2026 · Estilo «moderno» de la firma visible, con el DNIe
+
+- [x] AutoFirma (línea de órdenes) respeta los saltos de línea reales del texto de la firma y acepta el fondo PNG por ruta: lo convierte a JPEG y lo dibuja ocupando todo el recuadro.
+- [x] Letra Helvética de 9 puntos, una línea para cada dato y una línea vacía arriba para centrar el bloque; firma válida y original intacto; no queda ningún `~firmando-…` ni el fondo.
+- [x] El color «darkGray» sale en negro: AutoFirma pasa el nombre del color a minúsculas y no lo encuentra en su tabla. Se deja el negro.

@@ -1,5 +1,11 @@
 import { open, stat } from 'node:fs/promises';
 import { basename, dirname, extname, join } from 'node:path';
+import {
+  centrarTextoFirma,
+  LETRA_HELVETICA,
+  tamanoLetraFirma,
+  textoFirmaVisible,
+} from './apariencia.js';
 import type { Formato, OpcionesFirma } from './opciones.js';
 
 /**
@@ -33,6 +39,8 @@ export interface PlanFirma {
   /** Descripción en lenguaje sencillo, para la ventana de confirmación y la simulación. */
   resumen: string[];
   avisos: string[];
+  /** Fondo de la firma visible (estilo «moderno») que hay que generar al firmar, en puntos. */
+  fondo: { ancho: number; alto: number } | null;
 }
 
 const OFFICE = new Set(['.docx', '.xlsx', '.pptx']);
@@ -138,6 +146,7 @@ export async function planificar(
   const esXml = (await primerosBytes(entrada, 256)).trimStart().startsWith('<');
 
   let xadesEnvuelta = false;
+  let fondo: PlanFirma['fondo'] = null;
   if (formato === 'pades' && operacion !== 'contrafirma') {
     config.signatureSubFilter = opciones.pdf.pades_estandar
       ? 'ETSI.CAdES.detached'
@@ -152,13 +161,27 @@ export async function planificar(
       config.signaturePositionOnPageLowerLeftY = String(Math.min(p.y1, p.y2));
       config.signaturePositionOnPageUpperRightX = String(Math.max(p.x1, p.x2));
       config.signaturePositionOnPageUpperRightY = String(Math.max(p.y1, p.y2));
-      config.layer2Text =
-        opciones.pdf.texto ?? 'Firmado por $$SUBJECTCN$$ el $$SIGNDATE=dd/MM/yyyy$$';
-      if (opciones.pdf.tamano_letra) config.layer2FontSize = String(opciones.pdf.tamano_letra);
+      const ancho = Math.abs(p.x2 - p.x1);
+      const alto = Math.abs(p.y2 - p.y1);
+      // Con rúbrica y sin texto propio, solo se dibuja la rúbrica (como hace AutoFirma).
+      if (!extra.imagen || opciones.pdf.texto) {
+        const texto = textoFirmaVisible(opciones.pdf);
+        const tamano = opciones.pdf.tamano_letra ?? tamanoLetraFirma(texto, ancho, alto);
+        config.layer2Text = centrarTextoFirma(texto, alto, tamano);
+        config.layer2FontFamily = LETRA_HELVETICA;
+        config.layer2FontSize = String(tamano);
+      }
       // AutoFirma separa sus opciones con «\n»: la ruta va con barras normales.
       if (extra.imagen) config.signatureRubricImage = extra.imagen.replaceAll('\\', '/');
+      else if (opciones.pdf.estilo === 'moderno') fondo = { ancho, alto };
       resumen.push(
-        `Firma visible en ${textoPagina(opciones.pdf.pagina)}, en el recuadro (${p.x1}, ${p.y1})–(${p.x2}, ${p.y2}).`,
+        `Firma visible en ${textoPagina(opciones.pdf.pagina)}, en el recuadro (${p.x1}, ${p.y1})–(${p.x2}, ${p.y2}), ${
+          extra.imagen
+            ? 'con tu imagen de rúbrica'
+            : opciones.pdf.estilo === 'moderno'
+              ? 'con estilo moderno (fondo claro con borde)'
+              : 'con estilo sencillo (sin fondo)'
+        }.`,
       );
       avisos.push(
         'Si esa posición no cabe en el PDF, AutoFirma firma sin firma visible y no avisa: revisa el PDF firmado.',
@@ -238,5 +261,5 @@ export async function planificar(
     `${operacion === 'firma' ? 'Firmar' : operacion === 'cofirma' ? 'Cofirmar' : 'Contrafirmar'} «${basename(entrada)}» en formato ${NOMBRE_FORMATO[formato]} (${opciones.algoritmo.toUpperCase()}).`,
     `El resultado se guardará como «${basename(salida)}», en la misma carpeta. El original no se toca.`,
   );
-  return { operacion, entrada, salida, formato, config, resumen, avisos };
+  return { operacion, entrada, salida, formato, config, resumen, avisos, fondo };
 }

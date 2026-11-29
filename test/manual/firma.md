@@ -15,6 +15,8 @@ Sistema: ___ · Versión de AutoFirma: ___ · Fecha: ___
 - [ ] `firmar` un PDF: aparece la ventana de confirmación con el documento, el formato y el destino; con «No» no se abre AutoFirma.
 - [ ] Con «Sí», AutoFirma pide el certificado y el PIN; se crea `nombre_firmado.pdf`, el original no cambia y `verificar_firma` lo da por válido.
 - [ ] Firma visible en la última página con texto `$$SUBJECTCN$$` y fecha: se ve en un lector de PDF.
+- [ ] Estilo `moderno`: letra Helvética, texto en líneas, fondo claro con borde y plumilla; no queda ningún `~firmando-…-fondo.png`.
+- [ ] Estilo `sencillo`: la misma letra, sin fondo. Con rúbrica: solo la rúbrica; con rúbrica y texto propio, el texto encima.
 - [ ] Recuadro fuera de la página: AutoFirma firma sin firma visible (lo avisa la documentación).
 - [ ] Repetir la misma firma: crea `nombre_firmado-2.pdf` sin tocar el primero.
 - [ ] Cancelar la ventana de AutoFirma: dice que no se ha firmado nada y no queda ningún `~firmando-…`.

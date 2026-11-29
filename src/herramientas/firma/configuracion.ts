@@ -54,7 +54,7 @@ const MODOS_XADES: Record<OpcionesFirma['xades_modo'], string> = {
 export function textoOpciones(o: OpcionesFirma): string[] {
   const pdf = o.pdf;
   return [
-    `PDF: firma ${pdf.visible ? `visible en ${textoPagina(pdf.pagina)}, recuadro (${pdf.posicion.x1}, ${pdf.posicion.y1})–(${pdf.posicion.x2}, ${pdf.posicion.y2})` : 'invisible'}; ${pdf.pades_estandar ? 'PAdES estándar' : 'formato clásico de Acrobat'}${pdf.motivo ? `; motivo «${pdf.motivo}»` : ''}${pdf.lugar ? `; lugar «${pdf.lugar}»` : ''}${pdf.texto ? `; texto «${pdf.texto}»` : ''}${pdf.imagen ? '; con imagen de rúbrica' : ''}.`,
+    `PDF: firma ${pdf.visible ? `visible con estilo ${pdf.estilo} en ${textoPagina(pdf.pagina)}, recuadro (${pdf.posicion.x1}, ${pdf.posicion.y1})–(${pdf.posicion.x2}, ${pdf.posicion.y2})` : 'invisible'}; ${pdf.pades_estandar ? 'PAdES estándar' : 'formato clásico de Acrobat'}${pdf.motivo ? `; motivo «${pdf.motivo}»` : ''}${pdf.lugar ? `; lugar «${pdf.lugar}»` : ''}${pdf.texto ? `; texto «${pdf.texto}»` : ''}${pdf.imagen ? '; con imagen de rúbrica' : ''}.`,
     `CAdES: ${MODOS_CADES[o.cades_modo]}. XAdES: ${MODOS_XADES[o.xades_modo]}. Algoritmo: ${o.algoritmo.toUpperCase()}.`,
     `Sello de tiempo: ${o.sello.activo && o.sello.url ? `activo (${new URL(o.sello.url).host}${o.sello.politica ? `, política ${o.sello.politica}` : ', falta la política'})` : 'no'}.`,
     `Política de firma de la Administración: ${o.politica_age ? 'sí' : 'no'}.`,
@@ -66,7 +66,7 @@ const salidaOpciones = { opciones: esquemaOpcionesFirma, texto: z.array(z.string
 export const opcionesPdf = definirHerramienta({
   nombre: 'opciones_pdf',
   titulo: 'Opciones de la firma en PDF',
-  descripcion: `Configura cómo se firman los PDF: firma visible o invisible, página, posición, texto, imagen de rúbrica (JPEG dentro de una carpeta permitida), motivo, lugar y contacto. ${GUARDA}`,
+  descripcion: `Configura cómo se firman los PDF: firma visible o invisible, página, posición, estilo (moderno o sencillo), texto, imagen de rúbrica (JPEG dentro de una carpeta permitida), motivo, lugar y contacto. ${GUARDA}`,
   tipo: 'configuracion',
   usa_red: false,
   entrada: {
@@ -84,8 +84,14 @@ export const opcionesPdf = definirHerramienta({
       .describe(
         'Recuadro en puntos desde la esquina inferior izquierda (un A4 mide 595 × 842): x1, y1, x2, y2.',
       ),
+    estilo: esquemaOpcionesPdf.shape.estilo
+      .unwrap()
+      .optional()
+      .describe(
+        '«moderno» (por defecto): letra Helvética sobre un fondo claro con borde fino y una plumilla tenue. «sencillo»: la misma letra, sin fondo. Si hay imagen de rúbrica, se usa la rúbrica en lugar del fondo.',
+      ),
     texto: esquemaOpcionesPdf.shape.texto.describe(
-      'Texto de la firma visible. Admite $$SUBJECTCN$$ (nombre del firmante), $$SIGNDATE=dd/MM/yyyy$$ (fecha), $$REASON$$ y $$LOCATION$$.',
+      'Texto propio de la firma visible, con saltos de línea si quieres. Admite $$SUBJECTCN$$ (nombre del firmante), $$SIGNDATE=dd/MM/yyyy HH:mm$$ (fecha), $$REASON$$ (motivo) y $$LOCATION$$ (lugar). Sin texto propio: «Firmado digitalmente por», el nombre, la fecha y, si los hay, el motivo y el lugar. Un texto vacío («») vuelve al texto por defecto.',
     ),
     tamano_letra: esquemaOpcionesPdf.shape.tamano_letra.describe('Tamaño de la letra (6 a 30).'),
     imagen: esquemaOpcionesPdf.shape.imagen.describe(
@@ -120,8 +126,11 @@ export const opcionesPdf = definirHerramienta({
     }
     const nuevas = await actualizar(contexto, (o) => {
       if (restablecer) o.pdf = opcionesPorDefecto().pdf;
+      const pdf = o.pdf as Record<string, unknown>;
       for (const [clave, valor] of Object.entries(cambios)) {
-        if (valor !== undefined) (o.pdf as Record<string, unknown>)[clave] = valor;
+        // Un texto vacío quita ese valor (por ejemplo, para volver al texto por defecto).
+        if (valor === '') delete pdf[clave];
+        else if (valor !== undefined) pdf[clave] = valor;
       }
       return o;
     });

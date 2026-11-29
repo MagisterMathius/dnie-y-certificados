@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { z } from 'zod';
 import { tieneControl } from '../autofirma.js';
 import type { ConfiguracionCargada } from '../configuracion.js';
+import { ESTILOS_FIRMA } from './apariencia.js';
 
 /**
  * Opciones de firma y perfiles con nombre. Se guardan en «opciones-firma.json»,
@@ -23,6 +24,18 @@ const textoSeguro = (maximo: number) =>
       message: 'No puede llevar saltos de línea ni la secuencia «\\n».',
     });
 
+/**
+ * Texto de la firma visible: admite saltos de línea reales (AutoFirma los respeta y
+ * no separan sus opciones), pero no otros caracteres de control ni la secuencia «\n».
+ */
+const textoVisible = z
+  .string()
+  .max(300)
+  .refine((t) => !tieneControl(t.replace(/\r\n?/g, '\n'), true) && !t.includes('\\n'), {
+    message:
+      'Solo admite saltos de línea normales; no la secuencia «\\n» ni otros caracteres de control.',
+  });
+
 export const esquemaOpcionesPdf = z.object({
   /** Firma visible en la página (si no, invisible). */
   visible: z.boolean().default(false),
@@ -40,8 +53,13 @@ export const esquemaOpcionesPdf = z.object({
       y2: z.number().int().min(0).max(5000),
     })
     .default({ x1: 360, y1: 40, x2: 560, y2: 110 }),
+  /**
+   * Aspecto: «moderno» (letra Helvética sobre un fondo claro con borde y una plumilla
+   * tenue) o «sencillo» (la misma letra, sin fondo).
+   */
+  estilo: z.enum(ESTILOS_FIRMA).default('moderno'),
   /** Texto de la firma visible. Admite $$SUBJECTCN$$, $$SIGNDATE=dd/MM/yyyy$$, $$REASON$$… */
-  texto: textoSeguro(300).optional(),
+  texto: textoVisible.optional(),
   tamano_letra: z.number().int().min(6).max(30).optional(),
   /** Imagen JPEG de la rúbrica, dentro de una carpeta permitida. */
   imagen: textoSeguro(1024).optional(),

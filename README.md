@@ -54,7 +54,7 @@ En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Window
 | `firmar_lote`                    | Firma los documentos de una carpeta, con una sola confirmación (modificación)                                 | 🧪      | ❌    | 🧪    |
 | `cofirmar`                       | Añade otra firma al mismo nivel (modificación)                                                                | 🧪      | ❌    | 🧪    |
 | `contrafirmar`                   | Firma sobre una firma existente, como un visto bueno (modificación)                                           | 🧪      | ❌    | 🧪    |
-| `opciones_pdf`                   | Firma visible o invisible, página, posición, texto, rúbrica, motivo y lugar (configuración)                   | ✅      | ✅    | ✅    |
+| `opciones_pdf`                   | Firma visible o invisible, página, posición, estilo, texto, rúbrica, motivo y lugar (configuración)           | ✅      | ✅    | ✅    |
 | `opciones_cades_xades`           | CAdES implícita o explícita, XAdES envuelta, envolvente o separada, algoritmo (configuración)                 | ✅      | ✅    | ✅    |
 | `opciones_sello_tiempo`          | Sello de tiempo de una autoridad que configures (configuración)                                               | ✅      | ✅    | ✅    |
 | `politica_firma`                 | Política de firma de la Administración General del Estado (configuración)                                     | ✅      | ✅    | ✅    |

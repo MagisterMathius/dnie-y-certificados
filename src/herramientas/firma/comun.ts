@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
-import { copyFile, readFile, rm, stat } from 'node:fs/promises';
+import { copyFile, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { z } from 'zod';
 import { URL_DESCARGA_AUTOFIRMA } from '../../guias/reparacion.js';
@@ -11,6 +11,7 @@ import {
 } from '../../nucleo/autofirma.js';
 import { leerCertificado } from '../../nucleo/certificado.js';
 import { ErrorExplicado, textoDeError } from '../../nucleo/errores.js';
+import { fondoFirmaPng, RUTA_IMAGEN_MAXIMA } from '../../nucleo/firma/apariencia.js';
 import { FORMATOS, type OpcionesFirma } from '../../nucleo/firma/opciones.js';
 import { type Operacion, type PlanFirma, rutaLibre } from '../../nucleo/firma/plan.js';
 import { anotarFirma, rutaRegistroFirmas } from '../../nucleo/registro-firmas.js';
@@ -129,14 +130,28 @@ export async function ejecutarPlan(
   programa: string,
 ): Promise<ResultadoOperacion & { cancelado: boolean }> {
   // Salida temporal en la misma carpeta; luego se copia sin sobrescribir.
+  const identificador = randomUUID().slice(0, 8);
   const temporal = join(
     dirname(plan.salida),
-    `~firmando-${randomUUID().slice(0, 8)}-${basename(plan.salida)}`,
+    `~firmando-${identificador}-${basename(plan.salida)}`,
   );
+  // Fondo de la firma visible (estilo «moderno»): imagen temporal junto al documento.
+  const fondo = join(dirname(plan.salida), `~firmando-${identificador}-fondo.png`);
   const avisos = [...plan.avisos];
+  const config = { ...plan.config };
   let datos: Buffer | null = null;
   let final: string | null = null;
   try {
+    if (plan.fondo) {
+      // AutoFirma solo toma la imagen como ruta si es corta (si no, la lee como Base64).
+      const rutaFondo = fondo.replaceAll('\\', '/');
+      if (rutaFondo.length <= RUTA_IMAGEN_MAXIMA) {
+        await writeFile(fondo, fondoFirmaPng(plan.fondo.ancho, plan.fondo.alto), { flag: 'wx' });
+        config.signatureRubricImage = rutaFondo;
+      } else {
+        avisos.push('La ruta de la carpeta es demasiado larga para el fondo: la firma va sin él.');
+      }
+    }
     const r = await ejecutarAutofirmaConVentanas(
       programa,
       argumentosOperacion(
@@ -145,7 +160,7 @@ export async function ejecutarPlan(
         temporal,
         plan.formato,
         opciones.algoritmo,
-        plan.config,
+        config,
       ),
     );
     datos = await readFile(temporal).catch(() => null);
@@ -168,6 +183,7 @@ export async function ejecutarPlan(
     await copyFile(temporal, final, constants.COPYFILE_EXCL);
   } finally {
     await rm(temporal, { force: true });
+    if (plan.fondo) await rm(fondo, { force: true });
   }
 
   // Comprobación del resultado con el motor de verificación.

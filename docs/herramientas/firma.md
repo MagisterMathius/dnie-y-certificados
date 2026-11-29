@@ -59,7 +59,20 @@ AutoFirma te pedirá el certificado (y el PIN, si es de tarjeta) **en cada docum
 
 ## `opciones_pdf`
 
-Firma visible o invisible, página (`-1` es la última), recuadro en puntos desde la esquina inferior izquierda (un A4 mide 595 × 842), texto (admite `$$SUBJECTCN$$`, `$$SIGNDATE=dd/MM/yyyy$$`, `$$REASON$$`, `$$LOCATION$$`), imagen JPEG de la rúbrica, motivo, lugar y contacto.
+Firma visible o invisible, página (`-1` es la última), recuadro en puntos desde la esquina inferior izquierda (un A4 mide 595 × 842), estilo, texto, imagen JPEG de la rúbrica, motivo, lugar y contacto. Un texto vacío quita el valor guardado.
+
+**Estilo** de la firma visible:
+
+| Estilo              | Aspecto                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `moderno` (defecto) | Letra Helvética sobre un panel claro con borde fino, esquinas redondeadas y una plumilla tenue |
+| `sencillo`          | La misma letra y el mismo texto, sin fondo                                                     |
+
+Sin texto propio, la firma dice «Firmado digitalmente por», el nombre del certificado, la fecha y la hora y, si los has puesto, el motivo y el lugar, cada cosa en su línea. El tamaño de la letra se ajusta al recuadro. Un texto propio puede llevar saltos de línea y admite `$$SUBJECTCN$$` (nombre), `$$SIGNDATE=dd/MM/yyyy HH:mm$$` (fecha), `$$REASON$$` (motivo) y `$$LOCATION$$` (lugar).
+
+Con imagen de rúbrica, la rúbrica sustituye al fondo; si además pones un texto propio, se escribe encima de la rúbrica.
+
+AutoFirma dibuja todo el texto con una sola letra y un solo tamaño, así que no puede poner el nombre más grande que el resto, como hace Acrobat. El fondo del estilo moderno es una imagen que el servidor genera al firmar, junto al documento (`~firmando-…-fondo.png`), y que borra al terminar.
 
 Si el recuadro no cabe en el PDF, **AutoFirma firma sin firma visible y no avisa**: revisa el resultado.
 
