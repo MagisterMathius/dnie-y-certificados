@@ -4,11 +4,11 @@ Herramientas para saber qué certificados tienes, cuándo caducan, si siguen vig
 
 ## De dónde salen los certificados
 
-| Fuente                                                                     | Windows | macOS     | Linux     |
-| -------------------------------------------------------------------------- | ------- | --------- | --------- |
-| Almacén del sistema (incluidos los del DNIe cuando está en el lector)      | ✅      | pendiente | pendiente |
-| Firefox (su propio almacén)                                                | ✅      | ✅        | ✅        |
-| Archivos `.pfx` / `.p12` de las [carpetas permitidas](../configuracion.md) | ✅      | ✅        | ✅        |
+| Fuente                                                                     | Windows | macOS      | Linux              |
+| -------------------------------------------------------------------------- | ------- | ---------- | ------------------ |
+| Almacén del sistema (incluidos los del DNIe cuando está en el lector)      | ✅      | 🧪 Llavero | 🧪 NSS del usuario |
+| Firefox (su propio almacén)                                                | ✅      | ✅         | ✅                 |
+| Archivos `.pfx` / `.p12` de las [carpetas permitidas](../configuracion.md) | ✅      | ✅         | ✅                 |
 
 Los archivos `.pfx`/`.p12` suelen estar cifrados con contraseña, también el certificado. Como el servidor nunca pide ni prueba contraseñas, de esos archivos solo puede decir que existen.
 

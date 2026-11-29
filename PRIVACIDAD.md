@@ -29,6 +29,15 @@ Solo lo necesario para cada comprobación, y siempre sin cambiar nada:
 | La configuración de hora del sistema                                                                                                                               | Saber si se pone en hora solo                             |
 | Su propio archivo de configuración                                                                                                                                 | Aplicar tus preferencias                                  |
 
+En **macOS y Linux** (experimental) las mismas comprobaciones usan las herramientas de cada sistema, también solo para leer:
+
+| Qué                                                                                                                                                                                                              | Para qué                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| macOS: la parte pública de los certificados del Llavero y de los llaveros de raíces (orden `security`), y la lista de paquetes (`pkgutil`) y de aplicaciones                                                     | Saber qué certificados y programas tienes                     |
+| Linux: la base de certificados NSS del usuario (`~/.pki/nssdb`), el paquete de raíces del sistema y la lista de paquetes (`dpkg-query` o `rpm`), filtrada                                                        | Saber qué certificados y programas tienes                     |
+| La parte pública de los certificados de la tarjeta, con `pkcs11-tool` y **sin iniciar sesión**: no se pide PIN ni se tocan las claves. Se copian un momento a una carpeta temporal propia que se borra enseguida | Ver los certificados del DNIe (en Windows lo hace el sistema) |
+| El estado de los lectores y su ATR (`opensc-tool`) y del servicio `pcscd`                                                                                                                                        | Saber si hay un DNIe en el lector                             |
+
 ## Qué envía a internet
 
 Solo estas consultas, y solo cuando usas la herramienta que las hace. Cada una se puede desactivar en la [configuración](docs/configuracion.md):
@@ -54,12 +63,12 @@ Lo que devuelve cada herramienta pasa a formar parte de tu conversación con Cla
 
 ## Qué escribe en tu equipo
 
-| Qué                                                                              | Dónde                                                                         | Cuánto dura                    |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------ |
-| Registro de firmas (`registro-firmas.jsonl`): una línea por cada firma o intento | Junto al [archivo de configuración](docs/configuracion.md#registro-de-firmas) | Hasta que lo borres tú         |
-| Firma de prueba: un texto de ejemplo sin datos tuyos y su firma                  | Una carpeta temporal del sistema                                              | Se borra al terminar la prueba |
-| Certificados vigilados para los avisos (`avisos.json`)                           | Junto al archivo de configuración                                             | Hasta que lo borres tú         |
-| Tarea programada de avisos, solo si la creas tú y lo confirmas en una ventana    | El programador de tareas del sistema                                          | Hasta que la quites            |
+| Qué                                                                              | Dónde                                                                                                                                                                           | Cuánto dura                    |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Registro de firmas (`registro-firmas.jsonl`): una línea por cada firma o intento | Junto al [archivo de configuración](docs/configuracion.md#registro-de-firmas)                                                                                                   | Hasta que lo borres tú         |
+| Firma de prueba: un texto de ejemplo sin datos tuyos y su firma                  | Una carpeta temporal del sistema                                                                                                                                                | Se borra al terminar la prueba |
+| Certificados vigilados para los avisos (`avisos.json`)                           | Junto al archivo de configuración                                                                                                                                               | Hasta que lo borres tú         |
+| Tarea programada de avisos, solo si la creas tú y lo confirmas en una ventana    | Windows: Programador de tareas. macOS: `~/Library/LaunchAgents/dnie-y-certificados.avisos.plist`. Linux: `~/.config/systemd/user/dnie-y-certificados-avisos.service` y `.timer` | Hasta que la quites            |
 
 El registro de firmas cumple el principio de que toda firma quede anotada. De cada operación guarda la fecha, el tipo (por ahora, «prueba»), el formato, el resultado y el identificador del certificado usado (los 16 primeros caracteres de su huella), con su emisor y si es el de firma o el de autenticación del DNIe. **Nunca** guarda el contenido de los documentos, el PIN, tu nombre ni tu DNI.
 

@@ -6,15 +6,15 @@ Ninguna pide, guarda ni comprueba tu **PIN**. Las de lectura solo usan la parte 
 
 Los datos oficiales (validez, renovación, PIN) se han tomado del [portal oficial del DNIe](https://www.dnielectronico.es) el 29/11/2026, y cada guía enlaza a su página de origen.
 
-| Herramienta                      | Tipo    | Internet | Windows | macOS     | Linux     |
-| -------------------------------- | ------- | -------- | ------- | --------- | --------- |
-| `dnie_detectado`                 | Lectura | No       | ✅      | pendiente | pendiente |
-| `dnie_certificados`              | Lectura | No       | ✅      | pendiente | pendiente |
-| `dnie_estado_ocsp`               | Lectura | Sí       | ✅      | pendiente | pendiente |
-| `dnie_caducidad_documento`       | Lectura | No       | ✅      | parcial   | parcial   |
-| `dnie_guia_renovar_certificados` | Lectura | No       | ✅      | ✅        | ✅        |
-| `dnie_guia_pin`                  | Lectura | No       | ✅      | ✅        | ✅        |
-| `dnie_probar_firma`              | Acción  | No       | ✅      | pendiente | pendiente |
+| Herramienta                      | Tipo    | Internet | Windows | macOS | Linux |
+| -------------------------------- | ------- | -------- | ------- | ----- | ----- |
+| `dnie_detectado`                 | Lectura | No       | ✅      | 🧪    | 🧪    |
+| `dnie_certificados`              | Lectura | No       | ✅      | 🧪    | 🧪    |
+| `dnie_estado_ocsp`               | Lectura | Sí       | ✅      | 🧪    | 🧪    |
+| `dnie_caducidad_documento`       | Lectura | No       | ✅      | 🧪    | 🧪    |
+| `dnie_guia_renovar_certificados` | Lectura | No       | ✅      | ✅    | ✅    |
+| `dnie_guia_pin`                  | Lectura | No       | ✅      | ✅    | ✅    |
+| `dnie_probar_firma`              | Acción  | No       | ✅      | ❌    | 🧪    |
 
 ## `dnie_detectado`
 

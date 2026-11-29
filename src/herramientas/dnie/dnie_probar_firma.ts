@@ -54,6 +54,12 @@ export const dnieProbarFirma = definirHerramienta({
         `Puedes instalarlo desde ${URL_DESCARGA_AUTOFIRMA}.`,
       );
     }
+    if (!ubicacion.linea_comandos && contexto.plataforma.sistema === 'macos') {
+      throw new ErrorExplicado(
+        'En macOS, AutoFirma no tiene un modo de línea de órdenes documentado, así que la firma de prueba no está disponible.',
+        'Puedes comprobar que firmar funciona abriendo AutoFirma y firmando cualquier documento de prueba.',
+      );
+    }
     if (!ubicacion.linea_comandos) {
       throw new ErrorExplicado(
         `AutoFirma está en «${ubicacion.carpeta}», pero no encuentro su programa de línea de órdenes.`,

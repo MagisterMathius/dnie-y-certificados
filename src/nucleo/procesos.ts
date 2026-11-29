@@ -1,4 +1,6 @@
 import { spawn } from 'node:child_process';
+import { constants } from 'node:fs';
+import { access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ErrorExplicado } from './errores.js';
 
@@ -102,6 +104,49 @@ export function ejecutar(
       hijo.stdin?.end();
     }
   });
+}
+
+/**
+ * Abre un programa en la pantalla de la persona sin esperar a que se cierre
+ * (por ejemplo, Firefox en sus ajustes). Sin shell y sin entrada ni salida.
+ */
+export function lanzar(programa: string, argumentos: readonly string[]): Promise<void> {
+  return new Promise((resolver, rechazar) => {
+    let hijo: ReturnType<typeof spawn>;
+    try {
+      hijo = spawn(programa, [...argumentos], { shell: false, detached: true, stdio: 'ignore' });
+    } catch (error) {
+      rechazar(errorDeArranque(programa, error));
+      return;
+    }
+    hijo.once('error', (error) => rechazar(errorDeArranque(programa, error)));
+    hijo.once('spawn', () => {
+      hijo.unref();
+      resolver();
+    });
+  });
+}
+
+/**
+ * Busca un programa en las carpetas del PATH (y en las adicionales que se indiquen).
+ * Devuelve su ruta completa o `null`. Solo para macOS y Linux.
+ */
+export async function buscarPrograma(
+  nombre: string,
+  adicionales: readonly string[] = [],
+  entorno: NodeJS.ProcessEnv = process.env,
+): Promise<string | null> {
+  const carpetas = [...(entorno.PATH ?? '').split(':').filter(Boolean), ...adicionales];
+  for (const carpeta of carpetas) {
+    const ruta = join(carpeta, nombre);
+    try {
+      await access(ruta, constants.X_OK);
+      return ruta;
+    } catch {
+      // Se prueba la siguiente carpeta.
+    }
+  }
+  return null;
 }
 
 function errorDeArranque(programa: string, error: unknown): ErrorExplicado {

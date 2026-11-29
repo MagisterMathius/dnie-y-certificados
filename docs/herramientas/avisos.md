@@ -10,12 +10,12 @@ Los avisos tienen que llegar aunque no hables con Claude. Por eso se apoyan en u
 
 Estas herramientas no estaban en la especificación inicial; se acordaron para la fase 1.
 
-| Herramienta        | Tipo          | Windows | macOS     | Linux     |
-| ------------------ | ------------- | ------- | --------- | --------- |
-| `avisos_estado`    | Lectura       | ✅      | pendiente | pendiente |
-| `avisos_programar` | Configuración | ✅      | pendiente | pendiente |
-| `avisos_quitar`    | Modificación  | ✅      | pendiente | pendiente |
-| `avisos_probar`    | Acción        | ✅      | pendiente | pendiente |
+| Herramienta        | Tipo          | Windows | macOS | Linux |
+| ------------------ | ------------- | ------- | ----- | ----- |
+| `avisos_estado`    | Lectura       | ✅      | 🧪    | 🧪    |
+| `avisos_programar` | Configuración | ✅      | 🧪    | 🧪    |
+| `avisos_quitar`    | Modificación  | ✅      | 🧪    | 🧪    |
+| `avisos_probar`    | Acción        | ✅      | 🧪    | 🧪    |
 
 ## `avisos_estado`
 

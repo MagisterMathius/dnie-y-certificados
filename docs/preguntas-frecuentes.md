@@ -36,7 +36,11 @@ En Windows, muchas raíces se descargan automáticamente la primera vez que hace
 
 ### ¿Funciona en macOS y Linux?
 
-Se está preparando. De momento, en esos sistemas funcionan la localización de AutoFirma, la comprobación de la hora y las guías. El resto aparecen como «no comprobado».
+De forma **experimental**. Todas las herramientas están escritas para macOS y Linux con fuentes oficiales (Apple, AutoFirma, el portal del DNIe, OpenSC y systemd), pero solo se han probado en la integración continua, sin DNIe ni lector. Faltan quitar certificados caducados en los dos sistemas y la firma de prueba en macOS. Los detalles están en la instalación para [macOS](instalacion/macos.md) y [Linux](instalacion/linux.md). Si lo pruebas, cuéntanos cómo te ha ido.
+
+### ¿Qué controlador del DNIe es mejor en macOS y Linux?
+
+Para que el servidor lea los certificados del DNIe, se prueba primero el módulo de **OpenSC** y después el oficial del portal del DNIe, porque con OpenSC la lectura de la parte pública no debería pedir PIN. Para firmar en Firefox o con AutoFirma, sigue el manual oficial de tu sistema. No lo hemos comprobado con un DNIe real en estos sistemas.
 
 ### ¿Puedo usar el móvil (NFC) como lector del DNIe en el ordenador?
 
