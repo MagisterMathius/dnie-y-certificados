@@ -10,12 +10,14 @@ Los avisos tienen que llegar aunque no hables con Claude. Por eso se apoyan en u
 
 Estas herramientas no estaban en la especificación inicial; se acordaron para la fase 1.
 
-| Herramienta        | Tipo          | Windows | macOS | Linux |
-| ------------------ | ------------- | ------- | ----- | ----- |
-| `avisos_estado`    | Lectura       | ✅      | 🧪    | 🧪    |
-| `avisos_programar` | Configuración | ✅      | 🧪    | 🧪    |
-| `avisos_quitar`    | Modificación  | ✅      | 🧪    | 🧪    |
-| `avisos_probar`    | Acción        | ✅      | 🧪    | 🧪    |
+| Herramienta             | Tipo                  | Windows | macOS | Linux |
+| ----------------------- | --------------------- | ------- | ----- | ----- |
+| `avisos_estado`         | Lectura               | ✅      | 🧪    | 🧪    |
+| `avisos_programar`      | Configuración         | ✅      | 🧪    | 🧪    |
+| `avisos_quitar`         | Modificación          | ✅      | 🧪    | 🧪    |
+| `avisos_probar`         | Acción                | ✅      | 🧪    | 🧪    |
+| `avisos_canales`        | Lectura               | ✅      | ✅    | ✅    |
+| `avisos_probar_canales` | Acción (usa internet) | ✅      | 🧪    | 🧪    |
 
 ## `avisos_estado`
 
@@ -64,6 +66,38 @@ Quita la tarea programada, también con confirmación en una ventana del sistema
 ## `avisos_probar` (acción)
 
 Muestra ahora un aviso de prueba para que veas cómo llegan. Si no aparece, revisa que las notificaciones estén activadas (en Windows, Configuración > Sistema > Notificaciones) y que no esté puesto el modo «No molestar».
+
+## Canales de aviso
+
+Además del aviso en pantalla, los avisos pueden llegar al móvil, al correo o a tus automatizaciones. Si configuras algún canal, el aviso sale por los canales activos; si no hay ninguno, o si fallan todos, sale en la pantalla.
+
+| Tipo                                       | Llega a                                                                                                          |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `ntfy`                                     | Android, iOS y navegador (ntfy.sh o servidor propio)                                                             |
+| `telegram`                                 | Un bot de Telegram propio                                                                                        |
+| `pushover`                                 | Android, iOS y escritorio                                                                                        |
+| `gotify`                                   | Android, con un servidor Gotify propio                                                                           |
+| `correo`                                   | Correo por SMTP (con una contraseña de aplicación)                                                               |
+| `webhook`                                  | n8n, Make, Zapier, IFTTT, Node-RED, Home Assistant (JSON)                                                        |
+| `discord`, `slack`, `teams`, `google_chat` | Un canal de esos servicios, por webhook (Slack también vale para Mattermost y Rocket.Chat; Teams, con Workflows) |
+| `matrix`                                   | Una sala de Matrix                                                                                               |
+| `apprise`                                  | Un servidor Apprise API propio, que reenvía a más de 100 servicios                                               |
+| `comando`                                  | Un programa tuyo, que recibe el aviso por la entrada estándar                                                    |
+
+**El mensaje no lleva datos personales**: «El certificado de firma del DNIe caduca en 30 días (12/03/2027)», sin nombre ni DNI.
+
+**Las claves no pasan por Claude.** Los canales se añaden en una terminal, donde escribes el token o la contraseña de aplicación sin que se vea en pantalla. Se guardan en el almacén de claves del sistema: el Administrador de credenciales de Windows, el Llavero de macOS o libsecret en Linux. En un Linux sin almacén, se usa un archivo `secretos.json` que solo puede leer tu usuario.
+
+```
+npx dnie-y-certificados canales tipos
+npx dnie-y-certificados canales anadir ntfy
+npx dnie-y-certificados canales probar
+npx dnie-y-certificados canales listar
+npx dnie-y-certificados canales desactivar ntfy
+npx dnie-y-certificados canales quitar ntfy
+```
+
+Desde Claude, `avisos_canales` lista los canales (sin claves ni direcciones) y `avisos_probar_canales` envía un mensaje de prueba. Para no enviar nada por ningún canal, pon `"red": { "canales_aviso": false }` en la configuración.
 
 ## Sin Claude, desde una terminal
 

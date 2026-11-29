@@ -63,6 +63,7 @@ export function contextoFalso(cambios: Partial<Plataforma> = {}): Contexto {
     version_autofirma: false,
     hora: false,
     lista_confianza: false,
+    canales_aviso: false,
   };
   return {
     plataforma: plataformaFalsa(cambios),

@@ -43,6 +43,7 @@ node dist/index.js configuracion
 | `red.servidor_hora`      | el del sistema | Servidor de hora que se consulta.                                                                                                                            |
 | `red.revocacion`         | `true`         | Preguntar a la autoridad de un certificado si está revocado (OCSP o lista de revocados).                                                                     |
 | `red.lista_confianza`    | `true`         | Descargar la lista de confianza oficial (España y, si hace falta, la europea) para verificar firmas. Desactivada, se usa la copia guardada si la hay.        |
+| `red.canales_aviso`      | `true`         | Enviar los avisos de caducidad por los canales que hayas añadido (ntfy, Telegram, correo…). Desactivada, los avisos solo salen en pantalla.                  |
 | `avisos.dias_antelacion` | `[90, 30, 7]`  | Con cuántos días de antelación avisar de una caducidad: colores de las herramientas y [avisos en pantalla](herramientas/avisos.md).                          |
 
 Si el archivo tiene un error, el servidor usa los valores por defecto y lo dice en el diagnóstico.
@@ -54,6 +55,10 @@ En la misma carpeta, el servidor escribe `registro-firmas.jsonl`: una línea por
 ## Opciones de firma
 
 `opciones-firma.json`, en esa carpeta, guarda las opciones de firma y los perfiles que configuras con `opciones_pdf`, `opciones_cades_xades`, `opciones_sello_tiempo`, `politica_firma` y `perfiles`. No guarda contraseñas. Si lo borras, se vuelve a los valores por defecto.
+
+## Canales de aviso
+
+`canales.json`, en esa carpeta, guarda los canales de aviso que añades con `npx dnie-y-certificados canales anadir`: tipo, nombre y los datos que no son secretos. Las claves van al almacén de claves del sistema, nunca a este archivo. Más detalles en [avisos](herramientas/avisos.md#canales-de-aviso).
 
 ## Listas de confianza
 

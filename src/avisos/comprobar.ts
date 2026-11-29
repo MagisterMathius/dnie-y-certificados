@@ -4,6 +4,8 @@ import { fecha, resumir } from '../herramientas/certificados/comun.js';
 import type { Contexto } from '../herramientas/tipos.js';
 import type { ConfiguracionCargada } from '../nucleo/configuracion.js';
 import { type CertificadoInventario, crearInventario } from '../nucleo/inventario.js';
+import { type Dependencias, mensajeCanales, type ResultadoEnvio } from './canales.js';
+import { enviarPorCanales } from './envio.js';
 
 /**
  * Comprobación de caducidades para los avisos (la ejecuta la tarea programada).
@@ -52,6 +54,9 @@ export interface Aviso {
   dias: number;
   /** Plazo alcanzado, o `-1` si ya ha caducado. */
   plazo: number;
+  /** Para describirlo sin datos personales en los canales externos. */
+  origen?: CertificadoVigilado['origen'];
+  uso_dnie?: CertificadoVigilado['uso_dnie'];
 }
 
 /** Lo que se sabe de un certificado que está ahora en el equipo. */
@@ -165,7 +170,15 @@ export function calcularAvisos(
     const plazo = plazoAlcanzado(dias, plazos);
     if (plazo === null) continue;
     if (v.avisado === null || plazo < v.avisado) {
-      avisos.push({ id, descripcion: v.descripcion, caduca: v.caduca, dias, plazo });
+      avisos.push({
+        id,
+        descripcion: v.descripcion,
+        caduca: v.caduca,
+        dias,
+        plazo,
+        origen: v.origen,
+        uso_dnie: v.uso_dnie,
+      });
       v.avisado = plazo;
     }
   }
@@ -241,6 +254,8 @@ export interface ResultadoComprobacionAvisos {
   /** Avisos del inventario (fuentes que no se han podido leer). */
   problemas: string[];
   notificado: boolean;
+  /** Resultado de cada canal de aviso (vacío si no hay canales o no se ha avisado). */
+  canales: ResultadoEnvio[];
 }
 
 /**
@@ -249,7 +264,7 @@ export interface ResultadoComprobacionAvisos {
  */
 export async function comprobarAvisos(
   contexto: Contexto,
-  opciones: { guardar: boolean; notificar: boolean },
+  opciones: { guardar: boolean; notificar: boolean; dependencias?: Dependencias },
 ): Promise<ResultadoComprobacionAvisos> {
   const inventario = await crearInventario(contexto);
   const ruta = rutaEstadoAvisos(contexto.configuracion);
@@ -263,13 +278,22 @@ export async function comprobarAvisos(
   );
 
   let notificado = false;
+  let canales: ResultadoEnvio[] = [];
   if (opciones.notificar && avisos.length > 0) {
-    const { titulo, mensaje } = textoNotificacion(avisos);
-    await contexto.plataforma.notificar(titulo, mensaje);
+    if (contexto.configuracion.configuracion.red.canales_aviso) {
+      canales = await enviarPorCanales(contexto.configuracion, mensajeCanales(avisos), {
+        dependencias: opciones.dependencias,
+      });
+    }
+    // Sin canales (o si han fallado todos), el aviso sale en la pantalla.
+    if (!canales.some((c) => c.enviado)) {
+      const { titulo, mensaje } = textoNotificacion(avisos);
+      await contexto.plataforma.notificar(titulo, mensaje);
+    }
     notificado = true;
   }
   // Solo se guarda si se ha avisado (o no había nada que avisar): si la notificación
   // falla, el siguiente intento vuelve a avisar.
   if (opciones.guardar) await guardarEstadoAvisos(ruta, estado);
-  return { avisos, estado, problemas: inventario.avisos, notificado };
+  return { avisos, estado, problemas: inventario.avisos, notificado, canales };
 }

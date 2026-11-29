@@ -10,7 +10,9 @@ import { ErrorExplicado } from './errores.js';
  * Normas (ver CLAUDE.md):
  * - Nunca `shell: true`: los argumentos van en una lista y no se interpretan.
  * - Siempre con tiempo límite.
- * - Nunca se pasan PIN ni contraseñas por argumentos, entorno ni entrada estándar.
+ * - Nunca se pasan el PIN ni contraseñas de certificados por argumentos, entorno ni
+ *   entrada estándar. Las claves de los canales de aviso solo van, por la entrada
+ *   estándar, al almacén de claves del sistema (src/plataforma/secretos.ts).
  */
 
 export interface OpcionesProceso {

@@ -1,5 +1,6 @@
 import { comprobarAvisos, textoPlazoAviso } from './avisos/comprobar.js';
 import { ordenComprobarAvisos } from './avisos/tarea.js';
+import { AYUDA_CANALES, ordenCanales } from './cli-canales.js';
 import { avisosProbar } from './herramientas/avisos/acciones.js';
 import { avisosEstado } from './herramientas/avisos/avisos_estado.js';
 import { lineasTarea } from './herramientas/avisos/comun.js';
@@ -27,7 +28,9 @@ Uso:
   dnie-y-certificados avisos quitar      Quita la revisión semanal.
   dnie-y-certificados --version       Muestra la versión.
   dnie-y-certificados --ayuda         Muestra esta ayuda.
-`;
+
+
+${AYUDA_CANALES}`;
 
 function escribir(texto: string): void {
   process.stdout.write(`${texto}\n`);
@@ -97,6 +100,10 @@ export async function ejecutarCli(argumentos: string[]): Promise<number> {
       }
       case 'avisos':
         return await ordenAvisos(argumentos[1]);
+      case 'canales': {
+        const contexto = await crearContexto();
+        return await ordenCanales(contexto.configuracion, argumentos[1], argumentos.slice(2));
+      }
       default:
         process.stderr.write(`Orden desconocida: ${orden}\n\n${AYUDA}`);
         return 64;

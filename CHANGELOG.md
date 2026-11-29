@@ -15,6 +15,7 @@
 - Lectura y comprobación de firmas CAdES (quién firmó y si la firma cuadra), base de la futura verificación.
 - Registro local de firmas (`registro-firmas.jsonl`), sin contenido ni datos personales.
 - `guia_renovacion` usa la nueva guía oficial del DNIe.
+- Canales de aviso: ntfy, Telegram, Pushover, Gotify, correo (nodemailer), webhook genérico, Discord, Slack, Teams, Google Chat, Matrix, Apprise API y comando propio. Se añaden en la terminal (`canales anadir`); las claves van al almacén de claves del sistema y nunca pasan por Claude. Mensajes sin datos personales. Herramientas `avisos_canales` y `avisos_probar_canales`. Nueva dependencia: nodemailer (MIT-0).
 - Estilo «tinta» de la firma visible, ahora el de por defecto: pluma estilográfica, mancha de tinta y trazo caligráfico en naranja, mostaza y verde, sin recuadro. Dibujo propio generado al firmar.
 - Fase 4 (en curso), utilidades y registro: `huella_documento`, `comparar_huella`, `preparar_pdf`, `registro_firmas` y `exportar_registro` (CSV con confirmación, protegido contra fórmulas). Sin conexiones nuevas.
 - Firma visible con estilo «moderno» por defecto: letra Helvética, texto ordenado y centrado en líneas con tamaño ajustado al recuadro y un fondo claro con borde y una plumilla tenue, generado al firmar. También estilo «sencillo» (sin fondo) y textos propios con saltos de línea.

@@ -98,3 +98,8 @@ Con un PDF de prueba inventado y una configuración aparte (variable DNIE_CONFIG
 - [x] Letra Helvética de 9 puntos, una línea para cada dato y una línea vacía arriba para centrar el bloque; firma válida y original intacto; no queda ningún `~firmando-…` ni el fondo.
 - [x] El color «darkGray» sale en negro: AutoFirma pasa el nombre del color a minúsculas y no lo encuentra en su tabla. Se deja el negro.
 - [x] Estilo «tinta» (por defecto): firma real con el DNIe válida en 24 segundos; AutoFirma convierte el fondo a JPEG y lo dibuja en todo el recuadro con el texto en Helvética encima; original intacto y sin temporales.
+
+## 29/11/2026 · Almacén de claves de Windows
+
+- [x] Una clave de prueba con tildes, eñe, comillas y espacios se guarda en el Administrador de credenciales, se lee idéntica y se borra.
+- [ ] Añadir un canal real (`canales anadir ntfy`) y recibir el aviso de prueba en el móvil (pendiente).

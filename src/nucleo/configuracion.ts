@@ -28,6 +28,8 @@ const esquemaConfiguracion = z.object({
       servidor_hora: z.string().min(1).optional(),
       /** Descargar la lista de confianza oficial (España y, si hace falta, la europea). */
       lista_confianza: z.boolean().default(true),
+      /** Enviar los avisos de caducidad por los canales configurados (ntfy, Telegram, correo…). */
+      canales_aviso: z.boolean().default(true),
     })
     .prefault({}),
   avisos: z

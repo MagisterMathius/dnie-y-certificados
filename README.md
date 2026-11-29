@@ -69,6 +69,8 @@ En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Window
 | `avisos_programar`               | Programa la revisión semanal con aviso en pantalla, con confirmación (configuración)                          | ✅      | 🧪    | 🧪    |
 | `avisos_quitar`                  | Quita la revisión semanal, con confirmación (modificación)                                                    | ✅      | 🧪    | 🧪    |
 | `avisos_probar`                  | Muestra un aviso de prueba en pantalla (acción)                                                               | ✅      | 🧪    | 🧪    |
+| `avisos_canales`                 | Canales de aviso configurados (ntfy, Telegram, correo, webhooks…), sin claves                                 | ✅      | ✅    | ✅    |
+| `avisos_probar_canales`          | Envía un mensaje de prueba por los canales de aviso (usa internet)                                            | ✅      | 🧪    | 🧪    |
 
 Todas son de **solo lectura**, salvo las marcadas:
 

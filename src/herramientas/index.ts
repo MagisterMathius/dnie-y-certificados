@@ -1,5 +1,6 @@
 import { avisosProbar, avisosProgramar, avisosQuitar } from './avisos/acciones.js';
 import { avisosEstado } from './avisos/avisos_estado.js';
+import { avisosCanales, avisosProbarCanales } from './avisos/canales.js';
 import { abrirGestorCertificados, eliminarCertificadoCaducado } from './certificados/acciones.js';
 import { buscarPfxOlvidados } from './certificados/buscar_pfx_olvidados.js';
 import { caducidades } from './certificados/caducidades.js';
@@ -110,4 +111,6 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   avisosProgramar,
   avisosQuitar,
   avisosProbar,
+  avisosCanales,
+  avisosProbarCanales,
 ] as unknown as readonly Herramienta[];
