@@ -58,3 +58,12 @@ Versión del servidor: 0.1.0 (commit posterior a `4b3e4d3`). Software: Instalabl
 - [x] `registro-firmas.jsonl`: una línea con fecha, «prueba», «cades», «firmada», el identificador del certificado, su emisor y su uso; sin nombre ni DNI.
 - [ ] Repetir eligiendo el certificado de **firma** (pendiente).
 - [ ] Cancelar la ventana y comprobar que dice que no se ha firmado nada (pendiente).
+
+## 29/11/2026 · Avisos de caducidad en el mismo equipo
+
+- [x] `avisos_probar`: aparece la notificación de prueba (como «Windows PowerShell»).
+- [x] `avisos comprobar` con plazos de prueba `[500, 30, 7]` en una configuración aparte: avisa de los 2 certificados del DNIe una vez y no lo repite en la segunda revisión; `avisos.json` sin nombre ni DNI.
+- [x] `avisos_programar`, primer intento: la persona **no vio** la ventana de confirmación y, a los 5 minutos, contó como «No» (no se creó nada). Causa sin aclarar: en los intentos siguientes Windows la daba por visible, en primer plano y encima de todo.
+- [x] `avisos_programar`, segundo intento: la ventana aparece centrada y en primer plano; con «Sí» se crea la tarea (usuario actual, sesión interactiva, sin administrador, «ejecutar en cuanto se pueda»).
+- [x] Ejecución manual de la tarea: `conhost --headless` sin ventana, resultado 0 en unos 2 segundos; guarda `avisos.json`.
+- [ ] `avisos_quitar` con su ventana (pendiente; la tarea se deja puesta).

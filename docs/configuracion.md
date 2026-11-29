@@ -42,13 +42,17 @@ node dist/index.js configuracion
 | `red.hora`               | `true`         | Comparar el reloj del equipo con un servidor de hora.                                                                                                        |
 | `red.servidor_hora`      | el del sistema | Servidor de hora que se consulta.                                                                                                                            |
 | `red.revocacion`         | `true`         | Preguntar a la autoridad de un certificado si está revocado (OCSP o lista de revocados).                                                                     |
-| `avisos.dias_antelacion` | `[90, 30, 7]`  | Con cuántos días de antelación avisar de una caducidad (llegará en una próxima versión).                                                                     |
+| `avisos.dias_antelacion` | `[90, 30, 7]`  | Con cuántos días de antelación avisar de una caducidad: colores de las herramientas y [avisos en pantalla](herramientas/avisos.md).                          |
 
 Si el archivo tiene un error, el servidor usa los valores por defecto y lo dice en el diagnóstico.
 
 ## Registro de firmas
 
 En la misma carpeta, el servidor escribe `registro-firmas.jsonl`: una línea por cada firma o intento de firma (por ahora, las firmas de prueba de `dnie_probar_firma`). Guarda la fecha, la operación, el formato, el resultado y el identificador del certificado usado, con su emisor. Nunca guarda el contenido de los documentos, el PIN, tu nombre ni tu DNI. Es un archivo de texto: puedes leerlo o borrarlo cuando quieras.
+
+## Certificados vigilados
+
+También en esa carpeta, `avisos.json` guarda los certificados que vigilan los [avisos de caducidad](herramientas/avisos.md) y el último aviso de cada uno, para no repetirlos. Si lo borras, el servidor empieza de cero y, como mucho, repite un aviso.
 
 ## Variables de entorno
 

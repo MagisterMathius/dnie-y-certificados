@@ -95,6 +95,7 @@ Cambiar una herramienta incluye, en el mismo cambio: su página en `docs/herrami
 | `npm run revisar` / `npm run arreglar` | Revisa / corrige estilo con Biome           |
 | `npm run inspector`                    | Abre el servidor compilado en MCP Inspector |
 | `node dist/index.js diagnostico`       | Diagnóstico completo sin Claude             |
+| `node dist/index.js avisos estado`     | Estado de los avisos de caducidad           |
 
 Antes de dar un cambio por bueno: `revisar`, `comprobar-tipos` y `probar` sin errores.
 Cada herramienta nueva se añade a `src/herramientas/index.ts`; la prueba `test/unitarias/servidor.test.ts` comprueba título, anotaciones y descripción de todas.

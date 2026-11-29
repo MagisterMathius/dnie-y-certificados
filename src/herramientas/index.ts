@@ -1,3 +1,5 @@
+import { avisosProbar, avisosProgramar, avisosQuitar } from './avisos/acciones.js';
+import { avisosEstado } from './avisos/avisos_estado.js';
 import { abrirGestorCertificados, eliminarCertificadoCaducado } from './certificados/acciones.js';
 import { buscarPfxOlvidados } from './certificados/buscar_pfx_olvidados.js';
 import { caducidades } from './certificados/caducidades.js';
@@ -54,4 +56,9 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   dnieGuiaRenovarCertificados,
   dnieGuiaPin,
   dnieProbarFirma,
+  // Sección 7. Avisos de caducidad (fase 1; nombres acordados, no están en la especificación)
+  avisosEstado,
+  avisosProgramar,
+  avisosQuitar,
+  avisosProbar,
 ] as unknown as readonly Herramienta[];

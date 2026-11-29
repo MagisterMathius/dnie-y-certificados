@@ -8,7 +8,7 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 ## Estado
 
-En desarrollo: **fase 1** (diagnóstico, certificados y DNIe). En Windows ya funcionan el **diagnóstico del equipo**, los **certificados** y las herramientas del **DNIe**, probadas con un DNIe real. macOS y Linux y los avisos de caducidad llegan en los próximos pasos de la fase 1. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md).
+En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Windows ya funcionan el **diagnóstico del equipo**, los **certificados**, las herramientas del **DNIe**, probadas con un DNIe real, y los **avisos de caducidad** en pantalla. macOS y Linux llegan en el último paso de la fase 1. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md).
 
 | Herramienta                      | Qué hace                                                                                  | Windows | macOS     | Linux     |
 | -------------------------------- | ----------------------------------------------------------------------------------------- | ------- | --------- | --------- |
@@ -38,14 +38,24 @@ En desarrollo: **fase 1** (diagnóstico, certificados y DNIe). En Windows ya fun
 | `dnie_guia_renovar_certificados` | Cómo renovar los certificados en un Punto de Actualización                                | ✅      | ✅        | ✅        |
 | `dnie_guia_pin`                  | Qué hacer si olvidas o bloqueas el PIN (solo información)                                 | ✅      | ✅        | ✅        |
 | `dnie_probar_firma`              | Firma de prueba de un texto de ejemplo; el PIN lo escribes tú en AutoFirma (acción)       | ✅      | pendiente | pendiente |
+| `avisos_estado`                  | Si los avisos de caducidad están programados y de qué avisarían hoy                       | ✅      | pendiente | pendiente |
+| `avisos_programar`               | Programa la revisión semanal con aviso en pantalla, con confirmación (configuración)      | ✅      | pendiente | pendiente |
+| `avisos_quitar`                  | Quita la revisión semanal, con confirmación (modificación)                                | ✅      | pendiente | pendiente |
+| `avisos_probar`                  | Muestra un aviso de prueba en pantalla (acción)                                           | ✅      | pendiente | pendiente |
 
-Todas son de **solo lectura**, salvo tres marcadas: `abrir_gestor_certificados` solo abre una ventana; `dnie_probar_firma` abre la ventana de AutoFirma para firmar un texto de ejemplo que se borra al terminar, y el PIN lo escribes tú en esa ventana; y `eliminar_certificado_caducado` pide confirmación en una ventana del sistema que el chat no puede contestar por ti.
+Todas son de **solo lectura**, salvo las marcadas:
+
+- `abrir_gestor_certificados` y `avisos_probar` solo abren una ventana o un aviso.
+- `dnie_probar_firma` abre la ventana de AutoFirma para firmar un texto de ejemplo que se borra al terminar, y el PIN lo escribes tú en esa ventana.
+- `eliminar_certificado_caducado`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
+
+Los avisos de caducidad funcionan aunque no uses Claude: una tarea programada revisa tus certificados cada semana y te avisa en pantalla 90, 30 y 7 días antes.
 
 ## Qué hace y qué no hace con tus datos
 
 - **Todo se hace en tu equipo.** El servidor solo se conecta a internet para tres cosas, y puedes desactivarlas: ver si hay una versión nueva de AutoFirma (API pública de GitHub), comprobar el reloj (un servidor de hora) y preguntar a la autoridad de un certificado si está revocado (le envía su número de serie).
 - **Lo que devuelve cada herramienta llega a Claude**, como cualquier otra parte de la conversación. Por eso tu DNI, tu nombre y los números de serie salen **enmascarados** por defecto (`***4567**`).
-- **Solo guarda un registro local de firmas**: fecha, resultado y certificado usado, sin el contenido de los documentos ni tus datos. No envía estadísticas de uso.
+- **Solo guarda dos archivos en tu equipo**: un registro de firmas (fecha, resultado y certificado usado, sin el contenido de los documentos ni tus datos) y la lista de certificados que vigilan los avisos (con los nombres enmascarados). No envía estadísticas de uso.
 - De Firefox solo lee la lista de perfiles, sus módulos de seguridad y dos preferencias. Nunca el historial ni las contraseñas.
 
 Los detalles están en la [política de privacidad](PRIVACIDAD.md).
@@ -78,8 +88,9 @@ Pregúntale a Claude con tus palabras, por ejemplo:
 - «¿Está bien la hora de mi ordenador?»
 - «¿Cuándo caducan los certificados de mi DNIe?»
 - «He olvidado el PIN del DNIe, ¿qué hago?»
+- «Avísame cuando mis certificados vayan a caducar.»
 
-La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md) y [DNIe](docs/herramientas/dnie.md).
+La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md), [DNIe](docs/herramientas/dnie.md) y [avisos](docs/herramientas/avisos.md).
 
 ## Documentación
 

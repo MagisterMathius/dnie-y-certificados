@@ -37,3 +37,12 @@ Equipo: Windows ___ · Lector: ___ · DNIe versión (3.0 / 4.0): ___ · Fecha: _
 ## Servicios
 
 - [ ] Con el servicio «Propagación de certificados» parado, `estado_drivers_dnie` avisa en ámbar.
+
+## Avisos de caducidad
+
+- [ ] `avisos_probar`: aparece una notificación de «Windows PowerShell» con el texto de prueba.
+- [ ] `avisos_programar`: aparece la ventana de confirmación en primer plano, con «No» marcado; con «No» no se crea nada.
+- [ ] Con «Sí», el Programador de tareas tiene «DNIe y Certificados - avisos de caducidad» con la próxima ejecución correcta.
+- [ ] Ejecutar la tarea a mano desde el Programador de tareas: no se abre ninguna ventana y termina con resultado 0.
+- [ ] Con plazos de aviso más largos que la caducidad (por ejemplo `[500]` en una configuración de prueba), `avisos comprobar` muestra el aviso una vez y no lo repite.
+- [ ] `avisos_quitar`: pide confirmación y la tarea desaparece.

@@ -68,6 +68,10 @@ function crearPlataformaPendiente(sistema: 'macos' | 'linux'): Plataforma {
     // Sin ventana de confirmación disponible, la respuesta es siempre «no».
     confirmar: () => Promise.resolve(false),
     eliminarCertificadoPersonal: pendiente('Quitar certificados del almacén'),
+    estadoTareaAvisos: pendiente('La consulta de la tarea de avisos'),
+    programarTareaAvisos: pendiente('Programar los avisos de caducidad'),
+    quitarTareaAvisos: pendiente('Quitar los avisos de caducidad'),
+    notificar: pendiente('Mostrar avisos en pantalla'),
   };
 }
 

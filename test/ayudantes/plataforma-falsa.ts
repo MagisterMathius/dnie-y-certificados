@@ -47,6 +47,10 @@ export function plataformaFalsa(cambios: Partial<Plataforma> = {}): Plataforma {
     abrirGestorCertificados: async () => {},
     confirmar: async () => false,
     eliminarCertificadoPersonal: async () => true,
+    estadoTareaAvisos: async () => ({ instalada: false }),
+    programarTareaAvisos: async () => {},
+    quitarTareaAvisos: async () => false,
+    notificar: async () => {},
     ...cambios,
   };
 }

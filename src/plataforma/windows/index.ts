@@ -1,5 +1,6 @@
 import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { DESCRIPCION_TAREA_AVISOS, NOMBRE_TAREA_AVISOS } from '../../avisos/tarea.js';
 import { ErrorExplicado } from '../../nucleo/errores.js';
 import { ejecutar, ejecutarPowerShell, ejecutarPowerShellJson } from '../../nucleo/procesos.js';
 import type {
@@ -8,6 +9,7 @@ import type {
   EstadoLectores,
   EstadoNavegadoresSistema,
   EstadoServicio,
+  EstadoTareaAvisos,
   EstadoTarjeta,
   InfoJava,
   Lector,
@@ -19,6 +21,7 @@ import type {
   UbicacionAutofirma,
 } from '../tipos.js';
 import {
+  DIA_POWERSHELL,
   SCRIPT_CERTIFICADOS_PERSONALES,
   SCRIPT_DRIVERS_DNIE,
   SCRIPT_HORA,
@@ -29,8 +32,30 @@ import {
   scriptAbrirGestor,
   scriptConfirmar,
   scriptEliminarCertificado,
+  scriptEstadoTarea,
+  scriptNotificar,
+  scriptProgramarTarea,
+  scriptQuitarTarea,
   scriptVersionArchivo,
 } from './scripts.js';
+
+/** Código de Windows para «la tarea aún no se ha ejecutado» (SCHED_S_TASK_HAS_NOT_RUN). */
+const TAREA_SIN_EJECUTAR = 0x41303;
+
+/** Pone comillas a un argumento si lleva espacios (las rutas de Windows no pueden llevar comillas). */
+export function citarArgumento(argumento: string): string {
+  return /\s/.test(argumento) ? `"${argumento}"` : argumento;
+}
+
+/** Rutas entre comillas o sueltas que aparecen en una línea de argumentos. */
+export function rutasEnArgumentos(argumentos: string): string[] {
+  const rutas: string[] = [];
+  for (const parte of argumentos.matchAll(/"([^"]+)"|(\S+)/g)) {
+    const valor = parte[1] ?? parte[2] ?? '';
+    if (/^[a-z]:[\\/]/i.test(valor)) rutas.push(valor);
+  }
+  return rutas;
+}
 
 async function existe(ruta: string): Promise<boolean> {
   try {
@@ -368,6 +393,80 @@ export function crearPlataformaWindows(): Plataforma {
         );
       }
       return resultado.salida.trim() === 'ELIMINADO';
+    },
+
+    async estadoTareaAvisos(): Promise<EstadoTareaAvisos> {
+      const bruto = await ejecutarPowerShellJson<{
+        instalada: boolean;
+        programa?: string;
+        argumentos?: string;
+        activa?: boolean;
+        proxima?: string | null;
+        ultima?: string | null;
+        ultimo_resultado?: number;
+      }>(scriptEstadoTarea(NOMBRE_TAREA_AVISOS));
+      if (!bruto?.instalada) return { instalada: false };
+      const programa = bruto.programa ?? '';
+      const argumentos = bruto.argumentos ?? '';
+      const rutas = [programa, ...rutasEnArgumentos(argumentos)].filter((r) => r !== '');
+      const existen = await Promise.all(rutas.map(existe));
+      return {
+        instalada: true,
+        orden: `${citarArgumento(programa)} ${argumentos}`.trim(),
+        rutas_correctas: existen.every(Boolean),
+        activa: bruto.activa ?? true,
+        proxima: bruto.proxima ?? null,
+        ultima: bruto.ultima ?? null,
+        ultimo_resultado:
+          bruto.ultima === null || bruto.ultimo_resultado === TAREA_SIN_EJECUTAR
+            ? null
+            : (bruto.ultimo_resultado ?? null),
+      };
+    },
+
+    async programarTareaAvisos(orden, dia, hora) {
+      const resultado = await ejecutarPowerShell(
+        scriptProgramarTarea({
+          nombre: NOMBRE_TAREA_AVISOS,
+          descripcion: DESCRIPCION_TAREA_AVISOS,
+          programa: orden.programa,
+          argumentos: orden.argumentos.map(citarArgumento).join(' '),
+          dia: DIA_POWERSHELL[dia],
+          hora,
+        }),
+        { tiempoLimiteMs: 60_000 },
+      );
+      if (resultado.codigo !== 0 || resultado.salida.trim() !== 'PROGRAMADA') {
+        throw new ErrorExplicado(
+          'Windows no ha permitido crear la tarea programada de avisos.',
+          'Comprueba que el Programador de tareas funciona (búscalo en el menú Inicio) y vuelve a intentarlo.',
+        );
+      }
+    },
+
+    async quitarTareaAvisos() {
+      const resultado = await ejecutarPowerShell(scriptQuitarTarea(NOMBRE_TAREA_AVISOS), {
+        tiempoLimiteMs: 60_000,
+      });
+      if (resultado.codigo !== 0) {
+        throw new ErrorExplicado(
+          'Windows no ha permitido quitar la tarea programada de avisos.',
+          `Puedes quitarla a mano: abre el Programador de tareas y borra «${NOMBRE_TAREA_AVISOS}».`,
+        );
+      }
+      return resultado.salida.trim() === 'QUITADA';
+    },
+
+    async notificar(titulo, mensaje) {
+      const resultado = await ejecutarPowerShell(scriptNotificar(titulo, mensaje), {
+        tiempoLimiteMs: 60_000,
+      });
+      if (resultado.codigo !== 0 || !resultado.salida.includes('NOTIFICADO')) {
+        throw new ErrorExplicado(
+          'Windows no ha mostrado el aviso.',
+          'Comprueba que las notificaciones están activadas en Configuración > Sistema > Notificaciones.',
+        );
+      }
     },
   };
 }

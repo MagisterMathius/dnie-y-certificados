@@ -58,8 +58,12 @@ Lo que devuelve cada herramienta pasa a formar parte de tu conversación con Cla
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------ |
 | Registro de firmas (`registro-firmas.jsonl`): una línea por cada firma o intento | Junto al [archivo de configuración](docs/configuracion.md#registro-de-firmas) | Hasta que lo borres tú         |
 | Firma de prueba: un texto de ejemplo sin datos tuyos y su firma                  | Una carpeta temporal del sistema                                              | Se borra al terminar la prueba |
+| Certificados vigilados para los avisos (`avisos.json`)                           | Junto al archivo de configuración                                             | Hasta que lo borres tú         |
+| Tarea programada de avisos, solo si la creas tú y lo confirmas en una ventana    | El programador de tareas del sistema                                          | Hasta que la quites            |
 
 El registro de firmas cumple el principio de que toda firma quede anotada. De cada operación guarda la fecha, el tipo (por ahora, «prueba»), el formato, el resultado y el identificador del certificado usado (los 16 primeros caracteres de su huella), con su emisor y si es el de firma o el de autenticación del DNIe. **Nunca** guarda el contenido de los documentos, el PIN, tu nombre ni tu DNI.
+
+Para los [avisos de caducidad](docs/herramientas/avisos.md), `avisos.json` guarda de cada certificado vigilado su identificador, su fecha de caducidad, cuándo se vio por última vez y el último aviso enviado. Como descripción guarda, del DNIe, solo «certificado de firma» o «de autenticación»; de los demás, el nombre **enmascarado** (`E. P., JUAN`) y el emisor. Los avisos se muestran en tu pantalla con esa misma descripción, así que los puede ver quien esté delante. La revisión no se conecta a internet.
 
 La configuración la escribes tú; el servidor nunca la cambia.
 

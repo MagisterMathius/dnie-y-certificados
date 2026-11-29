@@ -241,3 +241,112 @@ try {
 } finally { $almacen.Close() }
 `;
 }
+
+/** Días de la semana en el formato de PowerShell (`DayOfWeek`). */
+export const DIA_POWERSHELL = {
+  lunes: 'Monday',
+  martes: 'Tuesday',
+  miercoles: 'Wednesday',
+  jueves: 'Thursday',
+  viernes: 'Friday',
+  sabado: 'Saturday',
+  domingo: 'Sunday',
+} as const;
+
+/** Estado de una tarea programada, en JSON. */
+export function scriptEstadoTarea(nombre: string): string {
+  return `
+$tarea = Get-ScheduledTask -TaskName ${literal(nombre)} -ErrorAction SilentlyContinue
+if (-not $tarea) { [ordered]@{ instalada = $false } | ConvertTo-Json -Compress; return }
+$info = $tarea | Get-ScheduledTaskInfo
+$accion = @($tarea.Actions)[0]
+$ultima = $null
+if ($info.LastRunTime -and $info.LastRunTime.Year -ge 2000) { $ultima = $info.LastRunTime.ToString('o') }
+$proxima = $null
+if ($info.NextRunTime) { $proxima = $info.NextRunTime.ToString('o') }
+[ordered]@{
+  instalada = $true
+  programa = [string]$accion.Execute
+  argumentos = [string]$accion.Arguments
+  activa = ([string]$tarea.State -ne 'Disabled')
+  proxima = $proxima
+  ultima = $ultima
+  ultimo_resultado = [int64]$info.LastTaskResult
+} | ConvertTo-Json -Compress
+`;
+}
+
+/**
+ * Crea o sustituye una tarea semanal para el usuario actual, sin permisos de
+ * administrador y solo con la sesión iniciada (para poder mostrar avisos).
+ * Si existe, la lanza con «conhost --headless» para que no se abra ninguna ventana negra.
+ * Si el equipo estaba apagado a esa hora, se ejecuta en cuanto se pueda.
+ */
+export function scriptProgramarTarea(datos: {
+  nombre: string;
+  descripcion: string;
+  programa: string;
+  argumentos: string;
+  dia: (typeof DIA_POWERSHELL)[keyof typeof DIA_POWERSHELL];
+  hora: string;
+}): string {
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(datos.hora)) throw new Error('Hora no válida.');
+  return `
+$programa = ${literal(datos.programa)}
+$argumentos = ${literal(datos.argumentos)}
+$conhost = Join-Path (Join-Path $env:SystemRoot 'System32') 'conhost.exe'
+if (Test-Path -LiteralPath $conhost) {
+  $accion = New-ScheduledTaskAction -Execute $conhost -Argument ('--headless "' + $programa + '" ' + $argumentos)
+} else {
+  $accion = New-ScheduledTaskAction -Execute $programa -Argument $argumentos
+}
+$disparador = New-ScheduledTaskTrigger -Weekly -DaysOfWeek ${datos.dia} -At ${literal(datos.hora)}
+$ajustes = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
+$usuario = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+$principal = New-ScheduledTaskPrincipal -UserId $usuario -LogonType Interactive -RunLevel Limited
+Register-ScheduledTask -TaskName ${literal(datos.nombre)} -Description ${literal(datos.descripcion)} -Action $accion -Trigger $disparador -Settings $ajustes -Principal $principal -Force | Out-Null
+'PROGRAMADA'
+`;
+}
+
+/** Quita una tarea programada. Escribe QUITADA o NO_EXISTE. */
+export function scriptQuitarTarea(nombre: string): string {
+  return `
+$tarea = Get-ScheduledTask -TaskName ${literal(nombre)} -ErrorAction SilentlyContinue
+if ($tarea) { Unregister-ScheduledTask -TaskName ${literal(nombre)} -Confirm:$false; 'QUITADA' } else { 'NO_EXISTE' }
+`;
+}
+
+/**
+ * Notificación de Windows. Se muestra en nombre de Windows PowerShell (su
+ * identificador se toma de la lista de aplicaciones del menú Inicio). Si las
+ * notificaciones modernas no están disponibles, usa un globo en la barra de tareas.
+ */
+export function scriptNotificar(titulo: string, mensaje: string): string {
+  return `
+$titulo = ${literal(titulo)}
+$mensaje = ${literal(mensaje)}
+try {
+  $app = Get-StartApps | Where-Object { $_.AppID -like '*powershell.exe' } | Select-Object -First 1
+  if (-not $app) { throw 'Sin identificador de aplicación' }
+  [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+  [void][Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime]
+  $xml = New-Object Windows.Data.Xml.Dom.XmlDocument
+  $t = [System.Security.SecurityElement]::Escape($titulo)
+  $m = [System.Security.SecurityElement]::Escape($mensaje)
+  $xml.LoadXml("<toast><visual><binding template='ToastGeneric'><text>$t</text><text>$m</text></binding></visual></toast>")
+  [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($app.AppID).Show([Windows.UI.Notifications.ToastNotification]::new($xml))
+  'NOTIFICADO'
+} catch {
+  Add-Type -AssemblyName System.Windows.Forms
+  Add-Type -AssemblyName System.Drawing
+  $icono = New-Object System.Windows.Forms.NotifyIcon
+  $icono.Icon = [System.Drawing.SystemIcons]::Information
+  $icono.Visible = $true
+  $icono.ShowBalloonTip(10000, $titulo, $mensaje, [System.Windows.Forms.ToolTipIcon]::Info)
+  Start-Sleep -Seconds 10
+  $icono.Dispose()
+  'NOTIFICADO_GLOBO'
+}
+`;
+}

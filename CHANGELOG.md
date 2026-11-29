@@ -15,3 +15,4 @@
 - Lectura y comprobación de firmas CAdES (quién firmó y si la firma cuadra), base de la futura verificación.
 - Registro local de firmas (`registro-firmas.jsonl`), sin contenido ni datos personales.
 - `guia_renovacion` usa la nueva guía oficial del DNIe.
+- Avisos de caducidad en Windows: `avisos_estado`, `avisos_programar`, `avisos_quitar` y `avisos_probar`, y las órdenes `avisos comprobar|estado|probar|programar|quitar`. Una tarea programada semanal (sin administrador y sin ventanas) avisa en pantalla con los plazos configurados, una sola vez por plazo, y recuerda los certificados del DNIe aunque no esté en el lector.

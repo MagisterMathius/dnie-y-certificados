@@ -52,6 +52,14 @@ Solo la parte pública de sus dos certificados, que el sistema copia a su almac�
 
 No. Para saberlo habría que probar el PIN, y el servidor nunca lo hace. Si crees que está bloqueado, `dnie_guia_pin` te explica cómo cambiarlo en un Punto de Actualización del DNIe, sin cita y con tu huella.
 
+### ¿Me avisa de las caducidades aunque no use Claude?
+
+Sí, si lo programas con `avisos_programar` (o con `dnie-y-certificados avisos programar` desde una terminal). Una tarea programada del sistema revisa tus certificados una vez por semana y te avisa en pantalla 90, 30 y 7 días antes de que caduquen, sin conectarse a internet. Más detalles en [avisos](herramientas/avisos.md).
+
+### ¿Por qué el aviso dice «Windows PowerShell»?
+
+Porque es el programa de Windows que muestra la notificación. Este servidor no instala ningún programa propio en el sistema para no pedir permisos de administrador.
+
 ### ¿Qué es el registro de firmas?
 
 Un archivo de texto en tu equipo donde se anota cada firma o intento de firma: fecha, resultado y certificado usado. No guarda el contenido de los documentos ni tus datos personales. Sirve para que puedas revisar qué se ha firmado. Más detalles en la [configuración](configuracion.md#registro-de-firmas).

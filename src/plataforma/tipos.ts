@@ -1,3 +1,5 @@
+import type { DiaSemana, OrdenTarea } from '../avisos/tarea.js';
+
 /**
  * Interfaz común que implementa cada sistema operativo.
  * Las herramientas solo hablan con esta interfaz, nunca con el sistema directamente.
@@ -116,6 +118,22 @@ export interface SincronizacionHora {
   servicio: EstadoServicio;
 }
 
+export interface EstadoTareaAvisos {
+  instalada: boolean;
+  /** Programa y argumentos que ejecuta, tal como los guarda el sistema. */
+  orden?: string;
+  /** El programa y el script que ejecuta siguen existiendo. */
+  rutas_correctas?: boolean;
+  /** `false` si alguien la ha desactivado. */
+  activa?: boolean;
+  /** Próxima ejecución (ISO 8601). */
+  proxima?: string | null;
+  /** Última ejecución (ISO 8601), o `null` si aún no se ha ejecutado. */
+  ultima?: string | null;
+  /** Código del último resultado (0 = bien), o `null` si aún no se ha ejecutado. */
+  ultimo_resultado?: number | null;
+}
+
 export interface Plataforma {
   readonly sistema: Sistema;
   programasRelacionados(): Promise<ProgramaInstalado[]>;
@@ -145,4 +163,12 @@ export interface Plataforma {
    * No borra la clave privada. Devuelve `false` si ya no estaba.
    */
   eliminarCertificadoPersonal(huellaSha1: string): Promise<boolean>;
+  /** Estado de la tarea programada de avisos de caducidad. */
+  estadoTareaAvisos(): Promise<EstadoTareaAvisos>;
+  /** Crea o sustituye la tarea programada de avisos (semanal, para el usuario actual). */
+  programarTareaAvisos(orden: OrdenTarea, dia: DiaSemana, hora: string): Promise<void>;
+  /** Quita la tarea programada de avisos. Devuelve `false` si no existía. */
+  quitarTareaAvisos(): Promise<boolean>;
+  /** Muestra una notificación del sistema en la pantalla de la persona. */
+  notificar(titulo: string, mensaje: string): Promise<void>;
 }
