@@ -67,3 +67,13 @@ Versión del servidor: 0.1.0 (commit posterior a `4b3e4d3`). Software: Instalabl
 - [x] `avisos_programar`, segundo intento: la ventana aparece centrada y en primer plano; con «Sí» se crea la tarea (usuario actual, sesión interactiva, sin administrador, «ejecutar en cuanto se pueda»).
 - [x] Ejecución manual de la tarea: `conhost --headless` sin ventana, resultado 0 en unos 2 segundos; guarda `avisos.json`.
 - [ ] `avisos_quitar` con su ventana (pendiente; la tarea se deja puesta).
+
+## 29/11/2026 · Verificación de firmas (fase 2) en Windows con documentos reales
+
+- [x] PDF de una factura firmado por el representante de una empresa (certificado de representante de la FNMT, sin sello de tiempo): «válida». Firma correcta, sin cambios, certificado vigente al firmar (OCSP de la FNMT) y «AC Representación» en la lista de confianza como cualificada. Avisa de que la fecha es la del equipo del firmante.
+- [x] Dos PDF oficiales del BOE (sello electrónico de la Agencia Estatal BOE, «AC Sector Público»): «válida», con el sello de tiempo de la FNMT (TSU 2025) correcto y la fecha garantizada.
+- [x] Lista de confianza española (tsl.digital.gob.es): 442 servicios, descarga en menos de medio segundo; los certificados del DNIe salen cualificados («granted»).
+- [x] `verificar_lote` con los dos PDF del BOE y una copia con un solo bit cambiado: detecta la copia modificada.
+- [x] Los datos de los firmantes salen enmascarados; los documentos solo se leen dentro de la carpeta permitida (variable DNIE_CARPETAS_PERMITIDAS, sin tocar la configuración).
+- [ ] `informe_verificacion` con la ventana de confirmación (pendiente; probado solo en las pruebas automáticas).
+- [ ] Firmas XAdES, de Office y de LibreOffice reales (pendiente; probadas con firmas sintéticas).

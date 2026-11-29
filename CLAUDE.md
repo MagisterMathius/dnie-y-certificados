@@ -12,7 +12,7 @@ Es un proyecto **no oficial**: no tiene relación con la Policía Nacional, el G
    - Prohibido usar la opción `-password` de `AutofirmaCommandLine` y cualquier equivalente (argumentos, variables de entorno, entrada estándar, archivos temporales).
    - Si una operación necesita PIN o contraseña y no hay una ventana del sistema que lo pida, no se hace: se explica a la persona cómo hacerlo ella.
    - Nunca se abre la clave privada de un certificado de tarjeta para "comprobar" algo, porque dispara la petición de PIN. Solo se leen datos públicos.
-2. **Nada sale del equipo**, salvo las consultas de red declaradas: revocación (OCSP/CRL), versión de AutoFirma y hora (NTP). Cada una se puede desactivar en la configuración, y la herramienta dice cuándo no la ha hecho. Una consulta nueva obliga a actualizar `PRIVACIDAD.md` y el README en el mismo cambio.
+2. **Nada sale del equipo**, salvo las consultas de red declaradas: revocación (OCSP/CRL), versión de AutoFirma, hora (NTP) y descarga de la lista de confianza oficial (acordada el 29/11/2026 para `cadena_confianza`). Cada una se puede desactivar en la configuración, y la herramienta dice cuándo no la ha hecho. Una consulta nueva obliga a actualizar `PRIVACIDAD.md` y el README en el mismo cambio.
 3. **Lo que devuelve una herramienta llega a Claude.** Por eso el DNI/NIE, el número de serie y los datos del titular salen enmascarados por defecto (DNI al estilo de la AEPD: `***4567**`) y solo se muestran completos si la llamada lo pide con `mostrar_datos_completos: true`. Nunca se devuelven documentos, claves ni certificados en bruto salvo que la herramienta exista para eso.
 4. **Carpetas permitidas.** Solo se lee y escribe dentro de las carpetas que configura el usuario. Toda ruta pasa por `src/nucleo/rutas.ts`, que resuelve enlaces simbólicos y comprueba que queda dentro. Ninguna herramienta puede ampliar las carpetas permitidas ni tocar la configuración de seguridad: eso solo lo hace el usuario.
 5. **Solo lectura por defecto.** Lo que modifica algo (borrar del almacén, crear tareas programadas, firmar, renombrar) pide confirmación a la persona en una ventana del sistema, no con un parámetro `confirmar: true` que el modelo pueda rellenar solo. Si no se puede mostrar esa ventana, no se hace.
@@ -29,7 +29,7 @@ Es un proyecto **no oficial**: no tiene relación con la Policía Nacional, el G
 
 ## Herramientas MCP
 
-- Nombre en `snake_case` y en español, de 64 caracteres como máximo, el mismo que en la especificación. Si la especificación repite un nombre (`sello_tiempo` aparece en las secciones 4 y 5), se acuerda uno distinto antes de implementarla.
+- Nombre en `snake_case` y en español, de 64 caracteres como máximo, el mismo que en la especificación. Si la especificación repite un nombre, se acuerda uno distinto antes de implementarla. Acordado: `sello_tiempo` en la sección 4 y `opciones_sello_tiempo` en la sección 5.
 - Cada herramienta lleva `title` y las anotaciones de su tipo en la especificación:
 
   | Tipo en la especificación               | Anotaciones                                                             |

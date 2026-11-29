@@ -6,7 +6,7 @@ import * as x509 from '@peculiar/x509';
  * Norma del proyecto: nunca se usan certificados ni datos reales en las pruebas.
  */
 
-x509.cryptoProvider.set(webcrypto as unknown as Parameters<typeof x509.cryptoProvider.set>[0]);
+x509.cryptoProvider.set(webcrypto as unknown as Crypto);
 
 const algoritmo = { name: 'ECDSA', namedCurve: 'P-256', hash: 'SHA-256' } as const;
 /** Como las claves del DNIe: RSA con SHA-256. */
@@ -102,7 +102,7 @@ export async function crearCertificadoConClaves(
       new x509.Extension(
         '1.3.6.1.5.5.7.1.3',
         false,
-        codificarQcStatements(opciones.qc.declaraciones, opciones.qc.tipos),
+        new Uint8Array(codificarQcStatements(opciones.qc.declaraciones, opciones.qc.tipos)),
       ),
     );
   }

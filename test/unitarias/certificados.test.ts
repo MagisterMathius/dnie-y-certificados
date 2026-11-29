@@ -39,7 +39,7 @@ import { consultarOcsp, crearPeticionOcsp } from '../../src/nucleo/revocacion.js
 import type { CertificadoAlmacen } from '../../src/plataforma/tipos.js';
 import { contextoFalso } from '../ayudantes/plataforma-falsa.js';
 
-x509.cryptoProvider.set(webcrypto as unknown as Parameters<typeof x509.cryptoProvider.set>[0]);
+x509.cryptoProvider.set(webcrypto as unknown as Crypto);
 const ALGORITMO = { name: 'ECDSA', namedCurve: 'P-256', hash: 'SHA-256' } as const;
 
 interface Par {

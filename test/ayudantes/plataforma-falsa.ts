@@ -58,7 +58,12 @@ export function plataformaFalsa(cambios: Partial<Plataforma> = {}): Plataforma {
 /** Contexto con la red desactivada para que las pruebas no salgan a internet. */
 export function contextoFalso(cambios: Partial<Plataforma> = {}): Contexto {
   const configuracion = configuracionPorDefecto();
-  configuracion.red = { revocacion: false, version_autofirma: false, hora: false };
+  configuracion.red = {
+    revocacion: false,
+    version_autofirma: false,
+    hora: false,
+    lista_confianza: false,
+  };
   return {
     plataforma: plataformaFalsa(cambios),
     configuracion: { configuracion, ruta: 'configuracion.json', existe: false, avisos: [] },

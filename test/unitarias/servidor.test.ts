@@ -46,11 +46,15 @@ describe('servidor MCP', () => {
     const { tools } = await cliente.listTools();
     const deRed = tools.filter((t) => t.annotations?.openWorldHint).map((t) => t.name);
     expect(deRed.sort()).toEqual([
+      'cadena_confianza',
       'diagnostico_completo',
       'dnie_estado_ocsp',
       'estado_autofirma',
       'estado_hora',
       'estado_revocacion',
+      'informe_verificacion',
+      'validez_en_fecha',
+      'verificar_firma',
     ]);
   });
 

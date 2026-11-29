@@ -66,3 +66,22 @@ export const POLITICA_AGE = {
   sede: '2.16.724.1.3.5.1',
   sello: '2.16.724.1.3.5.2',
 } as const;
+
+/**
+ * Atributos de las firmas CAdES/CMS, comprobados en los textos oficiales el 29/11/2026:
+ * - Sello de tiempo de la firma: RFC 3161, apéndice A (id-aa-timeStampToken) y
+ *   RFC 5126, anexo A.1 (id-aa-signatureTimeStampToken), el mismo valor.
+ *   https://www.rfc-editor.org/rfc/rfc3161.txt y https://www.rfc-editor.org/rfc/rfc5126.txt
+ * - Certificado firmado: RFC 2634, sección 5.4 (v1, SHA-1) y RFC 5035 (v2, SHA-256 por defecto).
+ *   https://www.rfc-editor.org/rfc/rfc2634.txt y https://www.rfc-editor.org/rfc/rfc5035.txt
+ * - Política de firma: RFC 5126, anexo A.1 (id-aa-ets-sigPolicyId).
+ * - Contrafirma: RFC 5652, sección 11.4 (id-countersignature).
+ *   https://www.rfc-editor.org/rfc/rfc5652.txt
+ */
+export const ATRIBUTO_CADES = {
+  selloTiempo: '1.2.840.113549.1.9.16.2.14',
+  certificadoFirmado: '1.2.840.113549.1.9.16.2.12',
+  certificadoFirmadoV2: '1.2.840.113549.1.9.16.2.47',
+  politica: '1.2.840.113549.1.9.16.2.15',
+  contrafirma: '1.2.840.113549.1.9.6',
+} as const;

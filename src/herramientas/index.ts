@@ -24,6 +24,16 @@ import { dnieEstadoOcsp } from './dnie/dnie_estado_ocsp.js';
 import { dnieProbarFirma } from './dnie/dnie_probar_firma.js';
 import { dnieGuiaPin, dnieGuiaRenovarCertificados } from './dnie/guias.js';
 import type { Herramienta } from './tipos.js';
+import {
+  enlaceValide,
+  firmasMultiples,
+  integridad,
+  quienFirmo,
+  selloTiempo,
+} from './verificacion/lectura.js';
+import { informeVerificacion, verificarLote } from './verificacion/lote_informe.js';
+import { cadenaConfianza, validezEnFechaHerramienta } from './verificacion/red.js';
+import { verificarFirma } from './verificacion/verificar_firma.js';
 
 /** Todas las herramientas del servidor, en el orden de la especificación. */
 export const HERRAMIENTAS: readonly Herramienta[] = [
@@ -56,6 +66,17 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   dnieGuiaRenovarCertificados,
   dnieGuiaPin,
   dnieProbarFirma,
+  // Sección 4. Verificación de firmas
+  verificarFirma,
+  quienFirmo,
+  integridad,
+  validezEnFechaHerramienta,
+  selloTiempo,
+  cadenaConfianza,
+  firmasMultiples,
+  verificarLote,
+  informeVerificacion,
+  enlaceValide,
   // Sección 7. Avisos de caducidad (fase 1; nombres acordados, no están en la especificación)
   avisosEstado,
   avisosProgramar,

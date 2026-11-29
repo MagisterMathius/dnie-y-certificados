@@ -40,6 +40,16 @@ En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Window
 | `dnie_guia_renovar_certificados` | Cómo renovar los certificados en un Punto de Actualización                                | ✅      | ✅    | ✅    |
 | `dnie_guia_pin`                  | Qué hacer si olvidas o bloqueas el PIN (solo información)                                 | ✅      | ✅    | ✅    |
 | `dnie_probar_firma`              | Firma de prueba de un texto de ejemplo; el PIN lo escribes tú en AutoFirma (acción)       | ✅      | ❌    | 🧪    |
+| `verificar_firma`                | Si un documento firmado es válido y por qué (PDF, CAdES, XAdES, factura, Office, ODF)     | ✅      | 🧪    | 🧪    |
+| `quien_firmo`                    | Quién firmó, con qué cargo y cuándo                                                       | ✅      | 🧪    | 🧪    |
+| `integridad`                     | Si el documento ha cambiado después de firmarse                                           | ✅      | 🧪    | 🧪    |
+| `validez_en_fecha`               | Si el certificado era válido y no estaba revocado al firmar                               | ✅      | 🧪    | 🧪    |
+| `sello_tiempo`                   | Sello de tiempo de cada firma: autoridad, fecha y si es correcto                          | ✅      | 🧪    | 🧪    |
+| `cadena_confianza`               | Si la autoridad está en la lista de confianza europea                                     | ✅      | 🧪    | 🧪    |
+| `firmas_multiples`               | Orden de firmas, cofirmas y contrafirmas                                                  | ✅      | 🧪    | 🧪    |
+| `verificar_lote`                 | Resumen de todos los documentos firmados de una carpeta                                   | ✅      | 🧪    | 🧪    |
+| `informe_verificacion`           | Guarda un informe PDF o de texto, con confirmación (modificación)                         | 🧪      | 🧪    | 🧪    |
+| `enlace_valide`                  | Cómo contrastarlo en el servicio oficial VALIDe                                           | ✅      | ✅    | ✅    |
 | `avisos_estado`                  | Si los avisos de caducidad están programados y de qué avisarían hoy                       | ✅      | 🧪    | 🧪    |
 | `avisos_programar`               | Programa la revisión semanal con aviso en pantalla, con confirmación (configuración)      | ✅      | 🧪    | 🧪    |
 | `avisos_quitar`                  | Quita la revisión semanal, con confirmación (modificación)                                | ✅      | 🧪    | 🧪    |
@@ -49,15 +59,15 @@ Todas son de **solo lectura**, salvo las marcadas:
 
 - `abrir_gestor_certificados` y `avisos_probar` solo abren una ventana o un aviso.
 - `dnie_probar_firma` abre la ventana de AutoFirma para firmar un texto de ejemplo que se borra al terminar, y el PIN lo escribes tú en esa ventana.
-- `eliminar_certificado_caducado`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
+- `eliminar_certificado_caducado`, `informe_verificacion`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
 
 Los avisos de caducidad funcionan aunque no uses Claude: una tarea programada revisa tus certificados cada semana y te avisa en pantalla 90, 30 y 7 días antes.
 
 ## Qué hace y qué no hace con tus datos
 
-- **Todo se hace en tu equipo.** El servidor solo se conecta a internet para tres cosas, y puedes desactivarlas: ver si hay una versión nueva de AutoFirma (API pública de GitHub), comprobar el reloj (un servidor de hora) y preguntar a la autoridad de un certificado si está revocado (le envía su número de serie).
+- **Todo se hace en tu equipo.** El servidor solo se conecta a internet para cuatro cosas, y puedes desactivarlas: ver si hay una versión nueva de AutoFirma (API pública de GitHub), comprobar el reloj (un servidor de hora), preguntar a la autoridad de un certificado si está revocado (le envía su número de serie) y descargar la lista de confianza oficial de la UE para verificar firmas (sin enviar nada tuyo). **Los documentos que verificas nunca salen de tu equipo.**
 - **Lo que devuelve cada herramienta llega a Claude**, como cualquier otra parte de la conversación. Por eso tu DNI, tu nombre y los números de serie salen **enmascarados** por defecto (`***4567**`).
-- **Solo guarda dos archivos en tu equipo**: un registro de firmas (fecha, resultado y certificado usado, sin el contenido de los documentos ni tus datos) y la lista de certificados que vigilan los avisos (con los nombres enmascarados). No envía estadísticas de uso.
+- **Solo guarda en tu equipo**: un registro de firmas (fecha, resultado y certificado usado, sin el contenido de los documentos ni tus datos), la lista de certificados que vigilan los avisos (con los nombres enmascarados), una copia de las listas de confianza públicas y los informes de verificación que pidas. No envía estadísticas de uso.
 - De Firefox solo lee la lista de perfiles, sus módulos de seguridad y dos preferencias. Nunca el historial ni las contraseñas.
 
 Los detalles están en la [política de privacidad](PRIVACIDAD.md).
@@ -91,8 +101,9 @@ Pregúntale a Claude con tus palabras, por ejemplo:
 - «¿Cuándo caducan los certificados de mi DNIe?»
 - «He olvidado el PIN del DNIe, ¿qué hago?»
 - «Avísame cuando mis certificados vayan a caducar.»
+- «¿Está bien firmado este PDF y quién lo firmó?»
 
-La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md), [DNIe](docs/herramientas/dnie.md) y [avisos](docs/herramientas/avisos.md).
+La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md), [DNIe](docs/herramientas/dnie.md), [verificación de firmas](docs/herramientas/verificacion.md) y [avisos](docs/herramientas/avisos.md).
 
 ## Documentación
 

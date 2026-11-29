@@ -74,7 +74,7 @@ const MOTIVOS: Record<number, string> = {
   10: 'atributo comprometido',
 };
 
-async function descargar(
+export async function descargar(
   url: string,
   opciones: { cuerpo?: Uint8Array; tipo?: string; acepta?: string; maximo?: number } = {},
 ): Promise<Uint8Array> {

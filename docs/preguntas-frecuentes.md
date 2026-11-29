@@ -64,6 +64,14 @@ Sí, si lo programas con `avisos_programar` (o con `dnie-y-certificados avisos p
 
 Porque es el programa de Windows que muestra la notificación. Este servidor no instala ningún programa propio en el sistema para no pedir permisos de administrador.
 
+### ¿Mis documentos salen del equipo al verificarlos?
+
+No. Se leen y se comprueban en tu equipo, y solo si están en una [carpeta permitida](configuracion.md). Lo único que se consulta por internet es si el certificado está revocado (se envía su número de serie a su autoridad) y la lista de confianza oficial (una descarga pública). Las dos cosas se pueden desactivar.
+
+### ¿El resultado de la verificación es oficial?
+
+No. Es una comprobación hecha por este programa libre. Para un resultado oficial, contrasta el documento en [VALIDe](https://valide.redsara.es/valide/), el servicio del Gobierno de España (`enlace_valide` te explica cómo).
+
 ### ¿Qué es el registro de firmas?
 
 Un archivo de texto en tu equipo donde se anota cada firma o intento de firma: fecha, resultado y certificado usado. No guarda el contenido de los documentos ni tus datos personales. Sirve para que puedas revisar qué se ha firmado. Más detalles en la [configuración](configuracion.md#registro-de-firmas).
