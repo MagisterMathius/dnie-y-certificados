@@ -15,6 +15,7 @@
 - Lectura y comprobación de firmas CAdES (quién firmó y si la firma cuadra), base de la futura verificación.
 - Registro local de firmas (`registro-firmas.jsonl`), sin contenido ni datos personales.
 - `guia_renovacion` usa la nueva guía oficial del DNIe.
+- `exportar_calendario`: caducidades en un archivo iCalendar (.ics) con alarmas, sin red ni datos personales. `dnie_guia_movil`: el DNIe con el móvil por NFC (DNIeRemote, apps oficiales para firmar, avisos en el móvil).
 - Canales de aviso: ntfy, Telegram, Pushover, Gotify, correo (nodemailer), webhook genérico, Discord, Slack, Teams, Google Chat, Matrix, Apprise API y comando propio. Se añaden en la terminal (`canales anadir`); las claves van al almacén de claves del sistema y nunca pasan por Claude. Mensajes sin datos personales. Herramientas `avisos_canales` y `avisos_probar_canales`. Nueva dependencia: nodemailer (MIT-0).
 - Estilo «tinta» de la firma visible, ahora el de por defecto: pluma estilográfica, mancha de tinta y trazo caligráfico en naranja, mostaza y verde, sin recuadro. Dibujo propio generado al firmar.
 - Fase 4 (en curso), utilidades y registro: `huella_documento`, `comparar_huella`, `preparar_pdf`, `registro_firmas` y `exportar_registro` (CSV con confirmación, protegido contra fórmulas). Sin conexiones nuevas.

@@ -1,6 +1,6 @@
 # Propuesta: canales de aviso, calendario, Paperless y móvil (NFC)
 
-Estado: decidido el 29/11/2026 (claves en el almacén del sistema, avisos sin datos personales, calendario en .ics y correo con nodemailer). Canales hechos; calendario, Paperless y móvil, pendientes. Complementa las secciones 3 y 7 de la [especificación](../../ESPECIFICACION.md), que sigue siendo la fuente de verdad.
+Estado: decidido el 29/11/2026 (claves en el almacén del sistema, avisos sin datos personales, calendario en .ics y correo con nodemailer). Hechos: canales, calendario (.ics) y guía del móvil. Pendiente: Paperless. Complementa las secciones 3 y 7 de la [especificación](../../ESPECIFICACION.md), que sigue siendo la fuente de verdad.
 
 ## 1. Canales de aviso
 

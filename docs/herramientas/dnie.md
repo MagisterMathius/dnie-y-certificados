@@ -14,6 +14,7 @@ Los datos oficiales (validez, renovación, PIN) se han tomado del [portal oficia
 | `dnie_caducidad_documento`       | Lectura | No       | ✅      | 🧪    | 🧪    |
 | `dnie_guia_renovar_certificados` | Lectura | No       | ✅      | ✅    | ✅    |
 | `dnie_guia_pin`                  | Lectura | No       | ✅      | ✅    | ✅    |
+| `dnie_guia_movil`                | Lectura | No       | ✅      | ✅    | ✅    |
 | `dnie_probar_firma`              | Acción  | No       | ✅      | ❌    | 🧪    |
 
 ## `dnie_detectado`
@@ -132,3 +133,11 @@ El DNI 3.0 lleva una antena **NFC**. Con un móvil Android con NFC puedes usarlo
 - Vincúlalos por wifi (en la misma red) o por cable USB y acerca el DNIe a la antena del móvil.
 
 Según su manual oficial, AutoFirma solo es compatible con DNIeRemote **a través de Firefox**, porque los dos comparten su almacén de certificados. Esto todavía **no se ha probado** con este servidor.
+
+## `dnie_guia_movil`
+
+Explica el DNIe con el móvil en tres situaciones (`situacion`): como lector del ordenador (DNIeRemote, y si está instalado en el equipo), para firmar desde el propio móvil (Cliente móvil @firma en Android y Autofirma en iOS) o para recibir los avisos de caducidad. En iPhone no hay DNIeRemote oficial: la app «DNI Remoto» de la App Store funciona solo con un Mac con chip M1 o posterior y no consta quién la publica, así que se menciona como no oficial.
+
+El CAN y el PIN los escribe siempre la persona en la app o en la ventana que los pide; este servidor nunca los ve.
+
+**Ejemplo:** «No tengo lector de tarjetas, ¿puedo usar el móvil?»

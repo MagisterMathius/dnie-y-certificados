@@ -252,7 +252,7 @@ export function validarCampo(campo: CampoCanal, valor: string): string | null {
 }
 
 /** Descripción del certificado sin datos personales. */
-function certificadoSinDatos(a: Pick<Aviso, 'origen' | 'uso_dnie'>): string {
+export function certificadoSinDatos(a: Pick<Aviso, 'origen' | 'uso_dnie'>): string {
   if (a.origen === 'dnie') {
     if (a.uso_dnie === 'firma') return 'El certificado de firma del DNIe';
     if (a.uso_dnie === 'autenticacion') return 'El certificado de autenticación del DNIe';

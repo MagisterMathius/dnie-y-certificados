@@ -1,5 +1,6 @@
 import { avisosProbar, avisosProgramar, avisosQuitar } from './avisos/acciones.js';
 import { avisosEstado } from './avisos/avisos_estado.js';
+import { exportarCalendario } from './avisos/calendario.js';
 import { avisosCanales, avisosProbarCanales } from './avisos/canales.js';
 import { abrirGestorCertificados, eliminarCertificadoCaducado } from './certificados/acciones.js';
 import { buscarPfxOlvidados } from './certificados/buscar_pfx_olvidados.js';
@@ -23,6 +24,7 @@ import { dnieCertificados } from './dnie/dnie_certificados.js';
 import { dnieDetectado } from './dnie/dnie_detectado.js';
 import { dnieEstadoOcsp } from './dnie/dnie_estado_ocsp.js';
 import { dnieProbarFirma } from './dnie/dnie_probar_firma.js';
+import { dnieGuiaMovil } from './dnie/guia_movil.js';
 import { dnieGuiaPin, dnieGuiaRenovarCertificados } from './dnie/guias.js';
 import {
   opcionesCadesXades,
@@ -76,6 +78,7 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   dnieCaducidadDocumento,
   dnieGuiaRenovarCertificados,
   dnieGuiaPin,
+  dnieGuiaMovil,
   dnieProbarFirma,
   // Sección 4. Verificación de firmas
   verificarFirma,
@@ -113,4 +116,5 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   avisosProbar,
   avisosCanales,
   avisosProbarCanales,
+  exportarCalendario,
 ] as unknown as readonly Herramienta[];

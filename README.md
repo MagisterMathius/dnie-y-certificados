@@ -39,6 +39,7 @@ En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Window
 | `dnie_caducidad_documento`       | Qué caduca antes, el DNI o sus certificados, y qué hacer                                                      | ✅      | 🧪    | 🧪    |
 | `dnie_guia_renovar_certificados` | Cómo renovar los certificados en un Punto de Actualización                                                    | ✅      | ✅    | ✅    |
 | `dnie_guia_pin`                  | Qué hacer si olvidas o bloqueas el PIN (solo información)                                                     | ✅      | ✅    | ✅    |
+| `dnie_guia_movil`                | El DNIe con el móvil (NFC): como lector del ordenador, para firmar o para los avisos                          | ✅      | ✅    | ✅    |
 | `dnie_probar_firma`              | Firma de prueba de un texto de ejemplo; el PIN lo escribes tú en AutoFirma (acción)                           | ✅      | ❌    | 🧪    |
 | `verificar_firma`                | Si un documento firmado es válido y por qué (PDF, CAdES, XAdES, factura, Office, ODF)                         | ✅      | 🧪    | 🧪    |
 | `quien_firmo`                    | Quién firmó, con qué cargo y cuándo                                                                           | ✅      | 🧪    | 🧪    |
@@ -71,6 +72,7 @@ En desarrollo: **fase 1** (diagnóstico, certificados, DNIe y avisos). En Window
 | `avisos_probar`                  | Muestra un aviso de prueba en pantalla (acción)                                                               | ✅      | 🧪    | 🧪    |
 | `avisos_canales`                 | Canales de aviso configurados (ntfy, Telegram, correo, webhooks…), sin claves                                 | ✅      | ✅    | ✅    |
 | `avisos_probar_canales`          | Envía un mensaje de prueba por los canales de aviso (usa internet)                                            | ✅      | 🧪    | 🧪    |
+| `exportar_calendario`            | Caducidades en un archivo .ics para Google, Outlook o Apple, con confirmación (modificación)                  | ✅      | ✅    | ✅    |
 
 Todas son de **solo lectura**, salvo las marcadas:
 

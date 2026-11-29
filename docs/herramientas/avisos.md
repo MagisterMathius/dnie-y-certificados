@@ -18,6 +18,7 @@ Estas herramientas no estaban en la especificación inicial; se acordaron para l
 | `avisos_probar`         | Acción                | ✅      | 🧪    | 🧪    |
 | `avisos_canales`        | Lectura               | ✅      | ✅    | ✅    |
 | `avisos_probar_canales` | Acción (usa internet) | ✅      | 🧪    | 🧪    |
+| `exportar_calendario`   | Modificación          | ✅      | ✅    | ✅    |
 
 ## `avisos_estado`
 
@@ -98,6 +99,10 @@ npx dnie-y-certificados canales quitar ntfy
 ```
 
 Desde Claude, `avisos_canales` lista los canales (sin claves ni direcciones) y `avisos_probar_canales` envía un mensaje de prueba. Para no enviar nada por ningún canal, pon `"red": { "canales_aviso": false }` en la configuración.
+
+## `exportar_calendario` (modificación)
+
+Crea un archivo `caducidad-certificados.ics` en la carpeta permitida que indiques, con un evento el día que caduca cada certificado (los del equipo y los del DNIe ya vistos) y alarmas con los mismos plazos que los avisos (90, 30 y 7 días, o los que configures). Se importa en Google Calendar, Outlook o Apple Calendar; si lo vuelves a importar, los eventos se actualizan en vez de duplicarse. Los eventos no llevan nombres ni DNI. Antes aparece una ventana del sistema para confirmar; no usa internet ni necesita claves.
 
 ## Sin Claude, desde una terminal
 
