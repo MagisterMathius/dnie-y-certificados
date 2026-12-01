@@ -36,7 +36,7 @@ import {
   Time,
 } from '@peculiar/asn1-x509';
 import { ATRIBUTO_CADES } from '../datos/oids.js';
-import { hijos, hijosConBytes, leerNodo, oidATexto } from './der.js';
+import { berADer, hijos, hijosConBytes, leerNodo, oidATexto } from './der.js';
 import { ErrorExplicado } from './errores.js';
 
 /**
@@ -490,7 +490,9 @@ export function leerFirmaCms(
   let firmados: SignedData;
   let estructura: { certificados: Uint8Array[]; firmantes: Uint8Array[] };
   try {
-    const bytes = primeraEstructura(datos);
+    // Solo la primera estructura (en los PDF, el hueco de la firma se rellena con
+    // ceros detrás) y en DER aunque venga en BER, con lo que ya era DER intacto.
+    const bytes = berADer(datos);
     const info = AsnConvert.parse(bytes, ContentInfo);
     if (info.contentType !== id_signedData) throw new Error('No es SignedData.');
     firmados = AsnConvert.parse(info.content, SignedData);
@@ -545,13 +547,4 @@ export function leerFirmaCms(
     certificados: estructura.certificados,
     firmantes,
   };
-}
-
-/**
- * Bytes exactos de la primera estructura DER: en los PDF, el hueco de la firma
- * se rellena con ceros detrás de la estructura.
- */
-function primeraEstructura(datos: Uint8Array): Uint8Array {
-  const { siguiente } = leerNodo(datos);
-  return datos.subarray(0, siguiente);
 }
