@@ -64,6 +64,7 @@ export function contextoFalso(cambios: Partial<Plataforma> = {}): Contexto {
     hora: false,
     lista_confianza: false,
     canales_aviso: false,
+    paperless: false,
   };
   return {
     plataforma: plataformaFalsa(cambios),

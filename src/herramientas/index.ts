@@ -36,6 +36,7 @@ import {
 import { cofirmar, contrafirmar, firmar, firmarLote, simularFirma } from './firma/operaciones.js';
 import { exportarRegistro, registroFirmas } from './registro/registro.js';
 import type { Herramienta } from './tipos.js';
+import { archivarEnPaperless } from './utilidades/archivar_en_paperless.js';
 import { compararHuella, huellaDocumento, prepararPdf } from './utilidades/documentos.js';
 import { extraerDocumento } from './utilidades/extraer_documento.js';
 import { identificarJustificante } from './utilidades/identificar_justificante.js';
@@ -115,6 +116,8 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   // Sección 7. Registro de firmas (fase 4)
   registroFirmas,
   exportarRegistro,
+  // Sección 7. Paperless-ngx (fase 4)
+  archivarEnPaperless,
   // Sección 7. Avisos de caducidad (fase 1; nombres acordados, no están en la especificación)
   avisosEstado,
   avisosProgramar,

@@ -30,6 +30,8 @@ const esquemaConfiguracion = z.object({
       lista_confianza: z.boolean().default(true),
       /** Enviar los avisos de caducidad por los canales configurados (ntfy, Telegram, correo…). */
       canales_aviso: z.boolean().default(true),
+      /** Enviar a tu Paperless-ngx los documentos que pidas archivar (solo si lo has configurado). */
+      paperless: z.boolean().default(true),
     })
     .prefault({}),
   avisos: z

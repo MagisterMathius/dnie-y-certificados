@@ -1,17 +1,18 @@
-# Utilidades y registro de firmas
+# Utilidades, registro de firmas y Paperless
 
-Herramientas pequeñas que acompañan a la firma. Ninguna se conecta a internet, y los archivos tienen que estar en una [carpeta permitida](../configuracion.md).
+Herramientas pequeñas que acompañan a la firma. Ninguna se conecta a internet salvo `archivar_en_paperless`, que solo se conecta a tu propio Paperless, y los archivos tienen que estar en una [carpeta permitida](../configuracion.md).
 
-| Herramienta                | Tipo         | Windows | macOS | Linux |
-| -------------------------- | ------------ | ------- | ----- | ----- |
-| `huella_documento`         | Lectura      | ✅      | 🧪    | 🧪    |
-| `comparar_huella`          | Lectura      | ✅      | 🧪    | 🧪    |
-| `extraer_documento`        | Modificación | ✅      | 🧪    | 🧪    |
-| `preparar_pdf`             | Lectura      | ✅      | 🧪    | 🧪    |
-| `identificar_justificante` | Lectura      | ✅      | 🧪    | 🧪    |
-| `renombrar_justificantes`  | Modificación | ✅      | 🧪    | 🧪    |
-| `registro_firmas`          | Lectura      | ✅      | 🧪    | 🧪    |
-| `exportar_registro`        | Modificación | ✅      | 🧪    | 🧪    |
+| Herramienta                | Tipo                      | Windows | macOS | Linux |
+| -------------------------- | ------------------------- | ------- | ----- | ----- |
+| `huella_documento`         | Lectura                   | ✅      | 🧪    | 🧪    |
+| `comparar_huella`          | Lectura                   | ✅      | 🧪    | 🧪    |
+| `extraer_documento`        | Modificación              | ✅      | 🧪    | 🧪    |
+| `preparar_pdf`             | Lectura                   | ✅      | 🧪    | 🧪    |
+| `identificar_justificante` | Lectura                   | ✅      | 🧪    | 🧪    |
+| `renombrar_justificantes`  | Modificación              | ✅      | 🧪    | 🧪    |
+| `registro_firmas`          | Lectura                   | ✅      | 🧪    | 🧪    |
+| `exportar_registro`        | Modificación              | ✅      | 🧪    | 🧪    |
+| `archivar_en_paperless`    | Modificación (usa la red) | 🧪      | 🧪    | 🧪    |
 
 ## `huella_documento`
 
@@ -98,3 +99,29 @@ El historial no guarda contenidos, nombres del titular ni DNI. Está en `registr
 Guarda el historial en un archivo CSV nuevo (`registro-firmas-AAAA-MM-DD.csv`) en la carpeta permitida que indiques, listo para Excel o LibreOffice: separador `;` y codificación UTF-8. Antes aparece una ventana del sistema para confirmar. Nunca sobrescribe: si el archivo ya existe, añade un número.
 
 Los nombres de archivo que empiezan por `=`, `+`, `-` o `@` se escriben precedidos de `'`, para que la hoja de cálculo no los tome por fórmulas.
+
+## `archivar_en_paperless`
+
+Envía a tu [Paperless-ngx](https://docs.paperless-ngx.com/), el gestor documental que tengas instalado en tu equipo o en tu servidor, los justificantes y documentos firmados que elijas (hasta 20 cada vez), con:
+
+- **título**: «Justificante 2026018578 · Agencia Municipal Tributaria» en los justificantes, o el nombre del archivo en los demás;
+- **fecha** del documento (la de registro, o la de la firma);
+- **etiquetas**: el organismo, el año, «Justificante» y, si los pides, el trámite (`tramite`, por ejemplo «IBI 2026») y otras etiquetas. Las que no existen en Paperless se crean.
+
+El CSV y el asunto nunca se envían como título ni como etiqueta. Antes de enviar aparece una ventana del sistema con la lista de documentos y etiquetas; si no pulsas «Sí», no se envía nada. Paperless procesa cada documento aparte: la herramienta espera unos segundos y dice si ya está archivado, si sigue en proceso o si ya estaba (Paperless no guarda duplicados).
+
+### Configurarlo
+
+En una terminal (nunca en el chat):
+
+```
+npx dnie-y-certificados paperless configurar
+```
+
+Pide la dirección de tu Paperless y su token de la API, que se crea en Paperless, en «Mi perfil». Comprueba que funcionan antes de guardarlos: la dirección en `paperless.json`, junto a la configuración, y el token en el almacén de claves del sistema. La dirección tiene que ser HTTPS; solo se admite HTTP dentro de tu red local (`localhost`, `192.168.…`, `10.…`, `*.local`…), para que el token no viaje sin cifrar por internet.
+
+Otras órdenes: `paperless estado`, `paperless probar` (comprueba la conexión sin enviar nada) y `paperless quitar`. Para no enviar nada aunque esté configurado, pon `"red": { "paperless": false }` en la [configuración](../configuracion.md).
+
+Datos de la API tomados de la [documentación](https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/api.md) y del código oficiales de Paperless-ngx.
+
+**Ejemplo:** «Archiva en Paperless los justificantes del IBI, con la etiqueta IBI 2026.»

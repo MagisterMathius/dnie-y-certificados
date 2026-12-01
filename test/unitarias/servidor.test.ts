@@ -46,6 +46,7 @@ describe('servidor MCP', () => {
     const { tools } = await cliente.listTools();
     const deRed = tools.filter((t) => t.annotations?.openWorldHint).map((t) => t.name);
     expect(deRed.sort()).toEqual([
+      'archivar_en_paperless',
       'avisos_probar_canales',
       'cadena_confianza',
       'cofirmar',

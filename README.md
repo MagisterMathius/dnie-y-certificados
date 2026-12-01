@@ -18,13 +18,13 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 **Versión previa 0.9.0**, [publicada en npm](https://www.npmjs.com/package/dnie-y-certificados) ya compilada y disponible como plugin de Claude.
 
-| Fase | Qué incluye                                                                                      | Estado                                                          |
-| ---- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| 1    | Diagnóstico del equipo, certificados, DNIe y avisos de caducidad                                 | ✅ Hecha. Probada en Windows con un DNIe real                   |
-| 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales |
-| 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Firma de PDF probada con el DNIe                      |
-| 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | 🔶 Casi hecha. Falta `archivar_en_paperless`                    |
-| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | ⏳ Pendiente                                                    |
+| Fase | Qué incluye                                                                                      | Estado                                                            |
+| ---- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| 1    | Diagnóstico del equipo, certificados, DNIe y avisos de caducidad                                 | ✅ Hecha. Probada en Windows con un DNIe real                     |
+| 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales   |
+| 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Firma de PDF probada con el DNIe                        |
+| 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | ✅ Hecha. Probada en Windows, salvo Paperless (sin servidor real) |
+| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | ⏳ Pendiente                                                      |
 
 En **Windows** todo está probado en un equipo real salvo lo marcado. En **macOS y Linux** está escrito con fuentes oficiales y se prueba en la integración continua, pero sin DNIe ni lector: es **experimental**, y agradecemos que nos cuentes cómo te funciona. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md) y los cambios, en [CHANGELOG.md](CHANGELOG.md).
 
@@ -121,17 +121,20 @@ En Windows, `firmar` está probado con un PDF y el DNIe; los demás formatos, la
 
 ### Avisos e integraciones
 
-| Herramienta             | Qué hace                                                                                     | Windows | macOS | Linux |
-| ----------------------- | -------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
-| `avisos_estado`         | Si los avisos de caducidad están programados y de qué avisarían hoy                          | ✅      | 🧪    | 🧪    |
-| `avisos_programar`      | Programa la revisión semanal, con confirmación (configuración)                               | ✅      | 🧪    | 🧪    |
-| `avisos_quitar`         | Quita la revisión semanal, con confirmación (modificación)                                   | ✅      | 🧪    | 🧪    |
-| `avisos_probar`         | Muestra un aviso de prueba en pantalla (acción)                                              | ✅      | 🧪    | 🧪    |
-| `avisos_canales`        | Canales de aviso configurados (ntfy, Telegram, correo, webhooks…), sin claves                | ✅      | ✅    | ✅    |
-| `avisos_probar_canales` | Envía un mensaje de prueba por los canales de aviso (acción, usa internet)                   | 🧪      | 🧪    | 🧪    |
-| `exportar_calendario`   | Caducidades en un archivo .ics para Google, Outlook o Apple, con confirmación (modificación) | 🧪      | 🧪    | 🧪    |
+| Herramienta             | Qué hace                                                                                                                | Windows | macOS | Linux |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| `avisos_estado`         | Si los avisos de caducidad están programados y de qué avisarían hoy                                                     | ✅      | 🧪    | 🧪    |
+| `avisos_programar`      | Programa la revisión semanal, con confirmación (configuración)                                                          | ✅      | 🧪    | 🧪    |
+| `avisos_quitar`         | Quita la revisión semanal, con confirmación (modificación)                                                              | ✅      | 🧪    | 🧪    |
+| `avisos_probar`         | Muestra un aviso de prueba en pantalla (acción)                                                                         | ✅      | 🧪    | 🧪    |
+| `avisos_canales`        | Canales de aviso configurados (ntfy, Telegram, correo, webhooks…), sin claves                                           | ✅      | ✅    | ✅    |
+| `avisos_probar_canales` | Envía un mensaje de prueba por los canales de aviso (acción, usa internet)                                              | 🧪      | 🧪    | 🧪    |
+| `exportar_calendario`   | Caducidades en un archivo .ics para Google, Outlook o Apple, con confirmación (modificación)                            | 🧪      | 🧪    | 🧪    |
+| `archivar_en_paperless` | Envía justificantes y documentos firmados a tu Paperless-ngx con etiquetas, con confirmación (modificación, usa la red) | 🧪      | 🧪    | 🧪    |
 
 Los avisos de caducidad funcionan aunque no uses Claude: una tarea programada revisa tus certificados cada semana y te avisa 90, 30 y 7 días antes. Por defecto el aviso sale en pantalla; además, puede llegarte por **ntfy, Telegram, Pushover, Gotify, correo, un webhook (n8n, Make, Zapier, Home Assistant), Discord, Slack, Teams, Google Chat, Matrix, Apprise o un comando propio**. Los canales se añaden en la terminal (`npx dnie-y-certificados canales anadir ntfy`); sus claves van al almacén de claves del sistema y nunca pasan por Claude. Más detalles en [avisos](docs/herramientas/avisos.md).
+
+Si usas [Paperless-ngx](https://docs.paperless-ngx.com/), `archivar_en_paperless` envía allí tus justificantes con etiquetas de organismo, año y trámite. Su dirección y su token se configuran en la terminal (`npx dnie-y-certificados paperless configurar`) y el token va al almacén de claves del sistema. Más detalles en [utilidades](docs/herramientas/utilidades.md#archivar_en_paperless).
 
 ### Qué cambia algo y cómo te lo pregunta
 
@@ -141,6 +144,7 @@ Todas las herramientas son de **solo lectura**, salvo:
 - `avisos_probar_canales` envía un mensaje de prueba, sin datos personales, por tus canales.
 - `dnie_probar_firma` abre la ventana de AutoFirma para firmar un texto de ejemplo que se borra al terminar; el PIN lo escribes tú en esa ventana.
 - `firmar`, `firmar_lote`, `cofirmar` y `contrafirmar` piden confirmación en una ventana del sistema y luego AutoFirma te pide el certificado y el PIN. Nunca sobrescriben el original.
+- `archivar_en_paperless` envía a tu Paperless los documentos que elijas, después de confirmarlo en una ventana del sistema.
 - `eliminar_certificado_caducado`, `informe_verificacion`, `extraer_documento`, `renombrar_justificantes`, `exportar_registro`, `exportar_calendario`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
 
 ## Qué hace y qué no hace con tus datos
@@ -150,11 +154,12 @@ Todas las herramientas son de **solo lectura**, salvo:
   - comprobar el reloj (un servidor de hora);
   - preguntar a la autoridad de un certificado si está revocado (le envía su número de serie);
   - descargar la lista de confianza oficial para verificar firmas (sin enviar nada tuyo);
-  - enviar los avisos por los canales que tú añadas (sin tu nombre ni tu DNI).
+  - enviar los avisos por los canales que tú añadas (sin tu nombre ni tu DNI);
+  - archivar en tu propio Paperless-ngx los documentos que elijas, si lo configuras.
 
-  Si configuras un sello de tiempo, AutoFirma envía a esa autoridad la huella de la firma, no el documento. **Los documentos que verificas o firmas nunca salen de tu equipo.**
+  Si configuras un sello de tiempo, AutoFirma envía a esa autoridad la huella de la firma, no el documento. **Los documentos que verificas o firmas nunca salen de tu equipo**; solo los que tú pidas archivar en tu Paperless, y después de confirmarlo.
 - **Lo que devuelve cada herramienta llega a Claude**, como cualquier otra parte de la conversación. Por eso tu DNI, tu nombre y los números de serie salen **enmascarados** por defecto (`***4567**`).
-- **Las claves de los canales de aviso** (tokens, contraseñas de aplicación) las escribes tú en la terminal y se guardan en el almacén de claves del sistema (Windows, macOS o Linux). Nunca llegan a Claude.
+- **Las claves de los canales de aviso y el token de Paperless** (tokens, contraseñas de aplicación) las escribes tú en la terminal y se guardan en el almacén de claves del sistema (Windows, macOS o Linux). Nunca llegan a Claude.
 - **Solo guarda en tu equipo**:
   - un registro de firmas (fecha, resultado y certificado usado, sin el contenido de los documentos ni tus datos);
   - la lista de certificados que vigilan los avisos (con los nombres enmascarados);

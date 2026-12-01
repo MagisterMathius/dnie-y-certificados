@@ -36,6 +36,13 @@ Sistema: ___ · Fecha: ___
 - [ ] Con «Sí» quedan con el nombre nuevo, se abren bien y los otros PDF siguen igual.
 - [ ] En una memoria USB (FAT o exFAT, sin enlaces): también renombra sin pisar nada.
 
+## Archivar en Paperless (`archivar_en_paperless`)
+
+- [ ] `npx dnie-y-certificados paperless configurar` con un Paperless real: rechaza un token incorrecto y guarda uno correcto.
+- [ ] `archivar_en_paperless` con un justificante: la ventana enseña el servidor y las etiquetas; con «Sí» aparece en Paperless con título, fecha y etiquetas.
+- [ ] Enviar el mismo justificante otra vez: dice que ya estaba.
+- [ ] Con `"red": { "paperless": false }` no se conecta.
+
 ## Sacar el documento de una firma (`extraer_documento`)
 
 - [ ] Firma CAdES implícita de AutoFirma (`.csig` de un PDF): `verificar_firma` la reconoce como «firma CAdES», no como PDF.

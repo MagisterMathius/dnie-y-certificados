@@ -35,7 +35,7 @@ function escribir(texto: string): void {
   process.stdout.write(`${texto}\n`);
 }
 
-async function preguntar(pregunta: string, oculto = false): Promise<string> {
+export async function preguntar(pregunta: string, oculto = false): Promise<string> {
   const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
   if (oculto) {
     // No se muestra lo que se escribe (las claves): solo la pregunta.

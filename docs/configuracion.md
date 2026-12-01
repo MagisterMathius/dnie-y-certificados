@@ -44,6 +44,7 @@ node dist/index.js configuracion
 | `red.revocacion`         | `true`         | Preguntar a la autoridad de un certificado si está revocado (OCSP o lista de revocados).                                                                     |
 | `red.lista_confianza`    | `true`         | Descargar la lista de confianza oficial (España y, si hace falta, la europea) para verificar firmas. Desactivada, se usa la copia guardada si la hay.        |
 | `red.canales_aviso`      | `true`         | Enviar los avisos de caducidad por los canales que hayas añadido (ntfy, Telegram, correo…). Desactivada, los avisos solo salen en pantalla.                  |
+| `red.paperless`          | `true`         | Enviar a tu Paperless-ngx los documentos que pidas archivar. Solo funciona si lo has configurado con `paperless configurar`.                                 |
 | `avisos.dias_antelacion` | `[90, 30, 7]`  | Con cuántos días de antelación avisar de una caducidad: colores de las herramientas y [avisos en pantalla](herramientas/avisos.md).                          |
 
 Si el archivo tiene un error, el servidor usa los valores por defecto y lo dice en el diagnóstico.
