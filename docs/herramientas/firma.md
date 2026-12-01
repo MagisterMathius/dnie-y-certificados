@@ -10,7 +10,7 @@ Todo lo que permite la línea de órdenes de AutoFirma, con el PIN siempre en tu
 
 | Herramienta             | Tipo          | Windows | macOS | Linux |
 | ----------------------- | ------------- | ------- | ----- | ----- |
-| `firmar`                | Modificación  | 🧪      | 🧪    | 🧪    |
+| `firmar`                | Modificación  | ✅      | 🧪    | 🧪    |
 | `firmar_lote`           | Modificación  | 🧪      | 🧪    | 🧪    |
 | `cofirmar`              | Modificación  | 🧪      | 🧪    | 🧪    |
 | `contrafirmar`          | Modificación  | 🧪      | 🧪    | 🧪    |
@@ -20,6 +20,8 @@ Todo lo que permite la línea de órdenes de AutoFirma, con el PIN siempre en tu
 | `politica_firma`        | Configuración | ✅      | ✅    | ✅    |
 | `perfiles`              | Configuración | ✅      | ✅    | ✅    |
 | `simular_firma`         | Lectura       | ✅      | ✅    | ✅    |
+
+En **Windows**, `firmar` está probado con un PDF y el DNIe; los demás formatos, la cofirma, la contrafirma y los lotes, solo con AutoFirma simulado.
 
 En **macOS** la firma es **experimental**: todavía no se ha probado en un Mac real. AutoFirma no trae allí un programa de línea de órdenes aparte, así que el servidor arranca el Java que viene dentro de `Autofirma.app` con su archivo `autofirma.jar`, igual que hace el propio lanzador de AutoFirma según su código oficial. AutoFirma usa entonces el **Llavero** de macOS. Hace falta AutoFirma 1.9 o posterior en `/Applications`. Los detalles y lo que falta por comprobar están en la [instalación en macOS](../instalacion/macos.md#cómo-firma-en-macos).
 

@@ -8,7 +8,8 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 - vigilar la caducidad de tus certificados y avisarte (en pantalla, en el móvil, por correo o en tu calendario);
 - entender tu DNIe, también con el móvil por NFC;
 - verificar documentos firmados;
-- firmar con AutoFirma.
+- firmar con AutoFirma;
+- ordenar tus justificantes: leerlos, darles un nombre claro y archivarlos en tu Paperless-ngx.
 
 **El PIN y las contraseñas nunca pasan por la IA.** Los escribes tú, siempre, en la ventana de AutoFirma o del sistema.
 
@@ -16,7 +17,9 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 ## Estado
 
-**Versión previa 0.9.0**, [publicada en npm](https://www.npmjs.com/package/dnie-y-certificados) ya compilada y disponible como plugin de Claude.
+**Versión previa 0.9.0**, [publicada en npm](https://www.npmjs.com/package/dnie-y-certificados) ya compilada y disponible como plugin de Claude. La **1.0.0** está en camino.
+
+En este repositorio ya hay cosas que **todavía no están en npm** y llegarán con la 1.0.0: `extraer_documento`, `identificar_justificante`, `renombrar_justificantes`, `archivar_en_paperless`, la firma en macOS (experimental) y dos correcciones al leer firmas CAdES. Si lo instalas desde npm o como plugin tienes la 0.9.0; para probar lo nuevo, instálalo [desde el código](#instalación). Todos los cambios están en [CHANGELOG.md](CHANGELOG.md).
 
 | Fase | Qué incluye                                                                                      | Estado                                                            |
 | ---- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
@@ -24,9 +27,22 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 | 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales   |
 | 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Firma de PDF probada con el DNIe                        |
 | 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | ✅ Hecha. Probada en Windows, salvo Paperless (sin servidor real) |
-| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | ⏳ Pendiente                                                      |
+| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | 🔄 En curso. La 0.9.0 ya está en npm y GitHub                     |
 
 En **Windows** todo está probado en un equipo real salvo lo marcado. En **macOS y Linux** está escrito con fuentes oficiales y se prueba en la integración continua, pero sin DNIe ni lector: es **experimental**, y agradecemos que nos cuentes cómo te funciona. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md) y los cambios, en [CHANGELOG.md](CHANGELOG.md).
+
+### Qué falta para la 1.0.0
+
+Todas las herramientas de la especificación ya están escritas. Falta sobre todo **probarlas en equipos reales**:
+
+- **macOS y Linux** con un DNIe y un lector de verdad, incluida la firma.
+- **En Windows, con el DNIe:** firmas CAdES y XAdES, documentos de Word y LibreOffice, factura electrónica, cofirma, contrafirma, lotes y cancelar a mitad.
+- **Las ventanas de confirmación** que aún no ha contestado nadie de verdad: quitar un certificado caducado, guardar el informe de verificación, sacar el documento de una firma, renombrar justificantes, exportar el calendario y quitar los avisos.
+- **Un certificado de la FNMT en archivo** y documentos firmados con Acrobat, Word y LibreOffice.
+- **Integraciones:** `archivar_en_paperless` con un Paperless-ngx real y un canal de aviso que llegue al móvil.
+- **El plugin instalado** en Claude Code y Claude Desktop, también en Windows.
+
+Después: publicar la 1.0.0 en npm y GitHub y enviarla al directorio de Anthropic. Las listas de comprobación están en [test/manual](test/manual); si pruebas algo, cuéntanos cómo te ha ido en una [incidencia](https://github.com/MagisterMathius/dnie-y-certificados/issues).
 
 ## Herramientas
 
@@ -202,7 +218,7 @@ Los pasos detallados para cada sistema están en:
 - [macOS](docs/instalacion/macos.md)
 - [Linux](docs/instalacion/linux.md)
 
-**Desde el código**, si quieres modificarlo:
+**Desde el código**, si quieres modificarlo o probar lo que aún no está en npm:
 
 ```powershell
 git clone https://github.com/MagisterMathius/dnie-y-certificados.git dnie-y-certificados
@@ -226,6 +242,8 @@ Pregúntale a Claude con tus palabras, por ejemplo:
 - «¿Este archivo es el que presenté? El justificante dice que su huella es 3f7a…»
 - «Firma el contrato.pdf con mi DNIe, con firma visible en la última página.»
 - «¿Qué he firmado este mes?»
+- «Pon un nombre claro a los justificantes de mi carpeta de descargas.»
+- «Saca el PDF que va dentro de esta firma .csig.»
 
 La guía de cada herramienta, con ejemplos: [diagnóstico](docs/herramientas/diagnostico.md), [certificados](docs/herramientas/certificados.md), [DNIe](docs/herramientas/dnie.md), [verificación de firmas](docs/herramientas/verificacion.md), [firma](docs/herramientas/firma.md), [utilidades y registro](docs/herramientas/utilidades.md) y [avisos](docs/herramientas/avisos.md).
 

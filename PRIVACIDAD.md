@@ -1,13 +1,13 @@
 # Política de privacidad
 
-Última actualización: 29/11/2026 · Versión 0.1.0 (sección del DNIe)
+Última actualización: 01/12/2026
 
 DNIe y Certificados es un programa que se ejecuta **en tu equipo**. No tiene servidores propios, no tiene cuentas de usuario y sus autores no reciben ningún dato tuyo.
 
 ## Lo que nunca hace
 
 - **No pide, recibe, guarda ni registra tu PIN ni tus contraseñas.** Los escribes tú en la ventana de AutoFirma, del sistema o del lector.
-- No abre las claves privadas de tus certificados para comprobar nada. Solo se usan cuando pides una firma de prueba, y entonces el PIN lo escribes tú en la ventana de AutoFirma o del sistema.
+- No abre las claves privadas de tus certificados para comprobar nada. Solo se usan cuando pides firmar (también cofirmar, contrafirmar o la firma de prueba), y entonces es AutoFirma quien las usa y el PIN lo escribes tú en su ventana o en la del sistema.
 - No lee los datos personales que guarda el chip del DNIe (para eso hace falta el PIN).
 - No envía estadísticas de uso, informes de errores ni datos de ningún tipo a sus autores.
 - No lee el historial, las contraseñas ni otros datos de navegación de tus navegadores.
