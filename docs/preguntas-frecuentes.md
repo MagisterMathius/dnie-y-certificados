@@ -36,7 +36,7 @@ En Windows, muchas raíces se descargan automáticamente la primera vez que hace
 
 ### ¿Funciona en macOS y Linux?
 
-De forma **experimental**. Todas las herramientas están escritas para macOS y Linux con fuentes oficiales (Apple, AutoFirma, el portal del DNIe, OpenSC y systemd), pero solo se han probado en la integración continua, sin DNIe ni lector. Faltan quitar certificados caducados en los dos sistemas y la firma de prueba en macOS. Los detalles están en la instalación para [macOS](instalacion/macos.md) y [Linux](instalacion/linux.md). Si lo pruebas, cuéntanos cómo te ha ido.
+De forma **experimental**. Todas las herramientas están escritas para macOS y Linux con fuentes oficiales (Apple, AutoFirma, el portal del DNIe, OpenSC y systemd), pero solo se han probado en la integración continua, sin DNIe ni lector. Falta quitar certificados caducados en los dos sistemas. La firma en macOS es la parte menos probada: usa el Java que trae AutoFirma, como su propio lanzador. Los detalles están en la instalación para [macOS](instalacion/macos.md) y [Linux](instalacion/linux.md). Si lo pruebas, cuéntanos cómo te ha ido.
 
 ### ¿Qué controlador del DNIe es mejor en macOS y Linux?
 

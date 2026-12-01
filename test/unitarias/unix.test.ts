@@ -1,13 +1,23 @@
 import { createHash } from 'node:crypto';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { reconocerDnie } from '../../src/datos/dnie.js';
+import { argumentosFirmaCades, ejecutarAutofirmaConVentanas } from '../../src/nucleo/autofirma.js';
 import { crearPlataforma } from '../../src/plataforma/index.js';
+import {
+  jarDeAutofirma,
+  lineaComandosMacos,
+  ubicacionAutofirmaMacos,
+} from '../../src/plataforma/macos/index.js';
 import {
   aRaiz,
   argumentosDePlist,
   argumentosDeServicio,
   calendarioDePlist,
   certificadosPem,
+  esAyudaDeAutofirma,
   fechaSystemd,
   leerFindCertificate,
   leerFindIdentity,
@@ -195,6 +205,134 @@ describe('tareas programadas de macOS y Linux', () => {
       new Date(2026, 10, 30, 10, 0, 0).toISOString(),
     );
     expect(fechaSystemd(p.LastTriggerUSec)).toBeNull();
+  });
+});
+
+describe('AutoFirma en macOS', () => {
+  let carpeta: string;
+
+  /**
+   * Crea una Autofirma.app simulada con la estructura del instalador oficial
+   * (Info.plist del lanzador, Java en Contents/Resources/Home y los JAR en Contents/Resources/JAR).
+   */
+  async function app(nombre: string, archivos: { java: boolean; jars: string[] }) {
+    const raiz = join(carpeta, nombre);
+    const recursos = join(raiz, 'Contents', 'Resources');
+    await mkdir(join(recursos, 'Home', 'bin'), { recursive: true });
+    await mkdir(join(recursos, 'JAR'), { recursive: true });
+    await writeFile(
+      join(raiz, 'Contents', 'Info.plist'),
+      '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n' +
+        '\t<key>CFBundleIdentifier</key>\n\t<string>es.gob.afirma.simpleafirma.osx</string>\n' +
+        '\t<key>CFBundleShortVersionString</key>\n\t<string>1.9</string>\n</dict>\n</plist>\n',
+    );
+    if (archivos.java) await writeFile(join(recursos, 'Home', 'bin', 'java'), '');
+    for (const jar of [...archivos.jars, 'libJavaHelpHook.jnilib', 'icon.icns'])
+      await writeFile(join(recursos, 'JAR', jar), '');
+    return raiz;
+  }
+
+  beforeAll(async () => {
+    carpeta = await mkdtemp(join(tmpdir(), 'dnie-macos-'));
+  });
+
+  afterAll(async () => {
+    await rm(carpeta, { recursive: true, force: true });
+  });
+
+  it('elige el JAR de AutoFirma y no el del configurador, sin distinguir mayúsculas', () => {
+    expect(jarDeAutofirma(['autofirmaConfigurador.jar', 'autofirma.jar', 'icon.icns'])).toBe(
+      'autofirma.jar',
+    );
+    // Nombre del manual oficial del instalador de macOS.
+    expect(jarDeAutofirma(['AutoFirmaConfigurador.jar', 'AutoFirma.jar'])).toBe('AutoFirma.jar');
+    expect(jarDeAutofirma(['autofirmaConfigurador.jar', 'libJavaHelpHook.jnilib'])).toBeNull();
+  });
+
+  it('arranca el Java del paquete con las opciones del lanzador oficial y «-jar»', () => {
+    const raiz = join('Applications', 'Autofirma.app');
+    const jar = join(raiz, 'Contents', 'Resources', 'JAR');
+    expect(lineaComandosMacos(raiz, 'autofirma.jar')).toEqual({
+      programa: join(raiz, 'Contents', 'Resources', 'Home', 'bin', 'java'),
+      argumentos: [
+        '-Xms1024M',
+        '-Xmx2048M',
+        '-Djdk.tls.maxHandshakeMessageSize=65536',
+        '--add-exports',
+        'java.desktop/com.apple.eawt=ALL-UNNAMED',
+        '-Dcom.apple.macos.useScreenMenuBar=true',
+        '-Xdock:name=Autofirma',
+        `-Xdock:icon=${join(jar, 'icon.icns')}`,
+        `-Djava.library.path=${jar}`,
+        '-jar',
+        join(jar, 'autofirma.jar'),
+      ],
+    });
+  });
+
+  it('encuentra la línea de órdenes dentro de Autofirma.app', async () => {
+    const raiz = await app('Autofirma.app', {
+      java: true,
+      jars: ['autofirma.jar', 'autofirmaConfigurador.jar'],
+    });
+    const ubicacion = await ubicacionAutofirmaMacos(raiz);
+    expect(ubicacion).toEqual({
+      carpeta: raiz,
+      linea_comandos: lineaComandosMacos(raiz, 'autofirma.jar'),
+      version: '1.9',
+      java_incluido: join(raiz, 'Contents', 'Resources', 'Home'),
+      certificado_raiz_local: null,
+    });
+  });
+
+  it('acepta el nombre antiguo «AutoFirma.jar»', async () => {
+    // Otro nombre de carpeta: Windows y macOS no distinguen «AutoFirma.app» de «Autofirma.app».
+    const raiz = await app('Antigua.app', { java: true, jars: ['AutoFirma.jar'] });
+    const ubicacion = await ubicacionAutofirmaMacos(raiz);
+    expect(ubicacion.linea_comandos?.argumentos.at(-1)).toBe(
+      join(raiz, 'Contents', 'Resources', 'JAR', 'AutoFirma.jar'),
+    );
+  });
+
+  it('sin el Java del paquete o sin el JAR no hay línea de órdenes', async () => {
+    const sinJava = await app('SinJava.app', { java: false, jars: ['autofirma.jar'] });
+    expect((await ubicacionAutofirmaMacos(sinJava)).linea_comandos).toBeNull();
+    const sinJar = await app('SinJar.app', { java: true, jars: ['autofirmaConfigurador.jar'] });
+    expect((await ubicacionAutofirmaMacos(sinJar)).linea_comandos).toBeNull();
+    const vacia = join(carpeta, 'Vacia.app');
+    await mkdir(vacia);
+    expect(await ubicacionAutofirmaMacos(vacia)).toMatchObject({
+      linea_comandos: null,
+      version: null,
+      java_incluido: null,
+    });
+  });
+
+  it('reconoce la ayuda de «listaliases -help» y no los errores de Java', () => {
+    // Formato de CommandLineParameters con los textos de commandlinemessages_es_ES.properties.
+    expect(esAyudaDeAutofirma('Sintaxis: Autofirma listaliases [opciones...]\n\nOpciones:\n')).toBe(
+      true,
+    );
+    expect(
+      esAyudaDeAutofirma(
+        'Error: Unable to access jarfile /Applications/Autofirma.app/Contents/Resources/JAR/autofirma.jar',
+      ),
+    ).toBe(false);
+    expect(
+      esAyudaDeAutofirma(
+        'Unrecognized option: --add-exports\nError: Could not create the Java Virtual Machine.',
+      ),
+    ).toBe(false);
+  });
+
+  it('nunca pasa una contraseña, tampoco entre los argumentos previos', () => {
+    const argumentos = argumentosFirmaCades('entrada.txt', 'salida.csig');
+    expect(() =>
+      ejecutarAutofirmaConVentanas(
+        { programa: 'java', argumentos: ['-password', 'x'] },
+        argumentos,
+      ),
+    ).toThrow(/contraseñas/);
   });
 });
 

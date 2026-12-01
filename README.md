@@ -72,7 +72,7 @@ En **Windows** todo está probado en un equipo real salvo lo marcado. En **macOS
 | `dnie_guia_renovar_certificados` | Cómo renovar los certificados en un Punto de Actualización                           | ✅      | ✅    | ✅    |
 | `dnie_guia_pin`                  | Qué hacer si olvidas o bloqueas el PIN (solo información)                            | ✅      | ✅    | ✅    |
 | `dnie_guia_movil`                | El DNIe con el móvil (NFC): como lector del ordenador, para firmar o para los avisos | ✅      | ✅    | ✅    |
-| `dnie_probar_firma`              | Firma de prueba de un texto de ejemplo; el PIN lo escribes tú en AutoFirma (acción)  | ✅      | ❌    | 🧪    |
+| `dnie_probar_firma`              | Firma de prueba de un texto de ejemplo; el PIN lo escribes tú en AutoFirma (acción)  | ✅      | 🧪    | 🧪    |
 
 ### Verificación de firmas
 
@@ -93,10 +93,10 @@ En **Windows** todo está probado en un equipo real salvo lo marcado. En **macOS
 
 | Herramienta             | Qué hace                                                                                                        | Windows | macOS | Linux |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
-| `firmar`                | Firma un documento con AutoFirma (PAdES, CAdES, XAdES, factura, Office, ODF), con confirmación (modificación)   | ✅      | ❌    | 🧪    |
-| `firmar_lote`           | Firma los documentos de una carpeta, con una sola confirmación (modificación)                                   | 🧪      | ❌    | 🧪    |
-| `cofirmar`              | Añade otra firma al mismo nivel (modificación)                                                                  | 🧪      | ❌    | 🧪    |
-| `contrafirmar`          | Firma sobre una firma existente, como un visto bueno (modificación)                                             | 🧪      | ❌    | 🧪    |
+| `firmar`                | Firma un documento con AutoFirma (PAdES, CAdES, XAdES, factura, Office, ODF), con confirmación (modificación)   | ✅      | 🧪    | 🧪    |
+| `firmar_lote`           | Firma los documentos de una carpeta, con una sola confirmación (modificación)                                   | 🧪      | 🧪    | 🧪    |
+| `cofirmar`              | Añade otra firma al mismo nivel (modificación)                                                                  | 🧪      | 🧪    | 🧪    |
+| `contrafirmar`          | Firma sobre una firma existente, como un visto bueno (modificación)                                             | 🧪      | 🧪    | 🧪    |
 | `opciones_pdf`          | Firma visible o invisible, estilo (tinta, moderno o sencillo), página, posición, texto, rúbrica, motivo y lugar | ✅      | ✅    | ✅    |
 | `opciones_cades_xades`  | CAdES implícita o explícita, XAdES envuelta, envolvente o separada, algoritmo (configuración)                   | ✅      | ✅    | ✅    |
 | `opciones_sello_tiempo` | Sello de tiempo de una autoridad que configures (configuración)                                                 | ✅      | ✅    | ✅    |

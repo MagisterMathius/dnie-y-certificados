@@ -2,7 +2,6 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { URL_DESCARGA_AUTOFIRMA } from '../../guias/reparacion.js';
 import {
   argumentosFirmaCades,
   ejecutarAutofirmaConVentanas,
@@ -10,10 +9,11 @@ import {
 } from '../../nucleo/autofirma.js';
 import { leerCertificado } from '../../nucleo/certificado.js';
 import { leerFirmaCms } from '../../nucleo/cms.js';
-import { ErrorExplicado, textoDeError } from '../../nucleo/errores.js';
+import { textoDeError } from '../../nucleo/errores.js';
 import type { CertificadoInventario } from '../../nucleo/inventario.js';
 import { anotarFirma, rutaRegistroFirmas } from '../../nucleo/registro-firmas.js';
 import { esquemaResumen, fecha, nombreCorto, resumir } from '../certificados/comun.js';
+import { lineaComandos } from '../firma/comun.js';
 import { definirHerramienta } from '../tipos.js';
 
 /** Texto de ejemplo: sin datos de la persona y sin ningún valor. */
@@ -47,25 +47,7 @@ export const dnieProbarFirma = definirHerramienta({
     anotada_en_registro: z.boolean(),
   },
   async ejecutar(_argumentos, contexto) {
-    const ubicacion = await contexto.plataforma.localizarAutofirma();
-    if (!ubicacion) {
-      throw new ErrorExplicado(
-        'No encuentro AutoFirma instalado, y la firma de prueba se hace con AutoFirma.',
-        `Puedes instalarlo desde ${URL_DESCARGA_AUTOFIRMA}.`,
-      );
-    }
-    if (!ubicacion.linea_comandos && contexto.plataforma.sistema === 'macos') {
-      throw new ErrorExplicado(
-        'En macOS, AutoFirma no tiene un modo de línea de órdenes documentado, así que la firma de prueba no está disponible.',
-        'Puedes comprobar que firmar funciona abriendo AutoFirma y firmando cualquier documento de prueba.',
-      );
-    }
-    if (!ubicacion.linea_comandos) {
-      throw new ErrorExplicado(
-        `AutoFirma está en «${ubicacion.carpeta}», pero no encuentro su programa de línea de órdenes.`,
-        `Reinstala AutoFirma desde ${URL_DESCARGA_AUTOFIRMA}.`,
-      );
-    }
+    const linea = await lineaComandos(contexto);
 
     const carpeta = await mkdtemp(join(tmpdir(), 'dnie-y-certificados-prueba-'));
     const entrada = join(carpeta, 'texto-de-prueba.txt');
@@ -79,7 +61,7 @@ export const dnieProbarFirma = definirHerramienta({
     try {
       await writeFile(entrada, contenido);
       const resultado = await ejecutarAutofirmaConVentanas(
-        ubicacion.linea_comandos,
+        linea,
         argumentosFirmaCades(entrada, salida),
       );
       const firma = await readFile(salida).catch(() => null);

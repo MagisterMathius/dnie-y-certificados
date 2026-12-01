@@ -192,7 +192,7 @@ export function crearPlataformaWindows(): Plataforma {
         const raiz = join(carpeta, 'Autofirma_ROOT.cer');
         return {
           carpeta,
-          linea_comandos: hayLinea ? lineaComandos : null,
+          linea_comandos: hayLinea ? { programa: lineaComandos, argumentos: [] } : null,
           version,
           java_incluido: (await existe(join(jre, 'bin', 'java.exe'))) ? jre : null,
           certificado_raiz_local: (await existe(raiz)) ? raiz : null,
@@ -212,7 +212,8 @@ export function crearPlataformaWindows(): Plataforma {
     async probarLineaComandosAutofirma(ubicacion) {
       if (!ubicacion.linea_comandos) return false;
       // «listaliases -help» solo muestra la ayuda: no abre almacenes ni pide PIN.
-      const resultado = await ejecutar(ubicacion.linea_comandos, ['listaliases', '-help'], {
+      const { programa, argumentos } = ubicacion.linea_comandos;
+      const resultado = await ejecutar(programa, [...argumentos, 'listaliases', '-help'], {
         tiempoLimiteMs: 45_000,
       });
       return !resultado.agotado && /Sintaxis|listaliases/i.test(resultado.salida);

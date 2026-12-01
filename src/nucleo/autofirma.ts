@@ -8,6 +8,16 @@ import { ejecutar, type ResultadoProceso } from './procesos.js';
  * sistema o el controlador del DNIe en su propia ventana.
  */
 
+/**
+ * Cómo se arranca la línea de órdenes de AutoFirma en cada sistema: el programa y los
+ * argumentos que van antes de la orden («sign», «listaliases»…). En Windows y Linux es
+ * un ejecutable sin argumentos previos; en macOS, el Java del paquete con «-jar».
+ */
+export interface LineaComandosAutofirma {
+  programa: string;
+  argumentos: readonly string[];
+}
+
 /** Tiempo para que la persona elija el certificado y escriba el PIN. */
 export const TIEMPO_FIRMA_MS = 5 * 60_000;
 
@@ -138,11 +148,12 @@ export function comprobarSinContrasena(argumentos: readonly string[]): void {
  * si hace falta, escribe el PIN en la ventana que corresponda.
  */
 export function ejecutarAutofirmaConVentanas(
-  lineaComandos: string,
+  lineaComandos: LineaComandosAutofirma,
   argumentos: readonly string[],
 ): Promise<ResultadoProceso> {
-  comprobarSinContrasena(argumentos);
-  return ejecutar(lineaComandos, argumentos, {
+  const todos = [...lineaComandos.argumentos, ...argumentos];
+  comprobarSinContrasena(todos);
+  return ejecutar(lineaComandos.programa, todos, {
     tiempoLimiteMs: TIEMPO_FIRMA_MS,
     ventanasVisibles: true,
   });

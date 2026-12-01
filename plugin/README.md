@@ -19,7 +19,7 @@ Arranca en tu equipo el paquete de npm `dnie-y-certificados` en una versión fij
 Para su trabajo llama a programas de tu propio sistema, siempre sin intérprete de órdenes y con tiempo límite:
 
 - PowerShell en Windows; `security`, `certutil` de NSS y `pkcs11-tool` en macOS y Linux.
-- AutoFirma, cuando pides firmar.
+- AutoFirma, cuando pides firmar (en macOS, con el Java que trae la propia AutoFirma).
 - La tarea programada de avisos, si la creas.
 
 ## Qué lee en tu equipo

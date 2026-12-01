@@ -23,6 +23,7 @@ import { esquemaOpcionesFirma, opcionesPorDefecto } from '../../src/nucleo/firma
 import { planificar, textoPagina } from '../../src/nucleo/firma/plan.js';
 import type { ResultadoProceso } from '../../src/nucleo/procesos.js';
 import { leerRegistroFirmas, rutaRegistroFirmas } from '../../src/nucleo/registro-firmas.js';
+import { lineaComandosMacos } from '../../src/plataforma/macos/index.js';
 import type { Plataforma } from '../../src/plataforma/tipos.js';
 import { crearCertificadoConClaves } from '../ayudantes/certificados.js';
 import { crearFirmaCms } from '../ayudantes/cms.js';
@@ -31,6 +32,8 @@ import { contextoFalso } from '../ayudantes/plataforma-falsa.js';
 /** AutoFirma simulado: firma en CAdES lo que recibe con «-i» y lo escribe en «-o». */
 const simulacion = vi.hoisted(() => ({
   llamadas: [] as string[][],
+  /** Cómo se ha arrancado AutoFirma en cada llamada. */
+  lineas: [] as unknown[],
   firmar: null as null | ((entrada: Uint8Array) => Uint8Array),
   /** Cabecera del fondo de la firma visible, leída mientras «AutoFirma» firmaba. */
   fondo: null as null | string,
@@ -40,10 +43,11 @@ vi.mock('../../src/nucleo/autofirma.js', async (original) => {
   return {
     ...real,
     ejecutarAutofirmaConVentanas: async (
-      _programa: string,
+      linea: unknown,
       argumentos: readonly string[],
     ): Promise<ResultadoProceso> => {
       simulacion.llamadas.push([...argumentos]);
+      simulacion.lineas.push(linea);
       const config = argumentos[argumentos.indexOf('-config') + 1] ?? '';
       const imagen = config
         .split('\\n')
@@ -422,6 +426,53 @@ describe('firmar con AutoFirma simulado', () => {
     expect((await leerRegistroFirmas(rutaRegistroFirmas(c.configuracion))).at(-1)?.resultado).toBe(
       'no_completada',
     );
+  });
+
+  it('en macOS firma con el Java de Autofirma.app', async () => {
+    const ruta = await documento('macos', 'carta.txt', 'Carta de prueba');
+    const app = join('Applications', 'Autofirma.app');
+    const linea = lineaComandosMacos(app, 'autofirma.jar');
+    simulacion.firmar = firmarCades;
+    simulacion.lineas = [];
+    const { datos } = await firmar.ejecutar(
+      { archivo: ruta, formato: 'auto' },
+      contexto('macos', {
+        sistema: 'macos',
+        confirmar: async () => true,
+        localizarAutofirma: async () => ({
+          carpeta: app,
+          linea_comandos: linea,
+          version: '1.9',
+          java_incluido: join(app, 'Contents', 'Resources', 'Home'),
+          certificado_raiz_local: null,
+        }),
+      }),
+    );
+    expect(datos).toMatchObject({ hecho: true, firma_correcta: true });
+    expect(simulacion.lineas).toEqual([linea]);
+    expect(simulacion.llamadas.at(-1)).toContain('-certgui');
+  });
+
+  it('en macOS explica qué falta si Autofirma.app no trae su Java o su JAR', async () => {
+    const ruta = await documento('macos', 'otra.txt', 'Otra carta');
+    simulacion.llamadas = [];
+    await expect(
+      firmar.ejecutar(
+        { archivo: ruta, formato: 'auto' },
+        contexto('macos', {
+          sistema: 'macos',
+          confirmar: async () => true,
+          localizarAutofirma: async () => ({
+            carpeta: '/Applications/Autofirma.app',
+            linea_comandos: null,
+            version: '1.6',
+            java_incluido: null,
+            certificado_raiz_local: null,
+          }),
+        }),
+      ),
+    ).rejects.toThrow(/autofirma\.jar/);
+    expect(simulacion.llamadas).toEqual([]);
   });
 
   it('no firma documentos fuera de las carpetas permitidas', async () => {

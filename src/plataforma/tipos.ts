@@ -1,4 +1,5 @@
 import type { DiaSemana, OrdenTarea } from '../avisos/tarea.js';
+import type { LineaComandosAutofirma } from '../nucleo/autofirma.js';
 
 /**
  * Interfaz común que implementa cada sistema operativo.
@@ -21,8 +22,8 @@ export interface ProgramaInstalado {
 
 export interface UbicacionAutofirma {
   carpeta: string;
-  /** Programa de línea de órdenes, si existe. */
-  linea_comandos: string | null;
+  /** Cómo se arranca su línea de órdenes, si existe. */
+  linea_comandos: LineaComandosAutofirma | null;
   /** Versión instalada, si se conoce. */
   version: string | null;
   /** Carpeta del Java que trae AutoFirma, si lo trae. */

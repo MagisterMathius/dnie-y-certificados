@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
+import type { LineaComandosAutofirma } from '../../nucleo/autofirma.js';
 import { ErrorExplicado, NoDisponibleEnSistema } from '../../nucleo/errores.js';
 import { ejecutar } from '../../nucleo/procesos.js';
 import type {
@@ -19,6 +20,7 @@ import {
   lectoresConOpensc,
   modulosPresentes,
   primeraQueExiste,
+  probarAyudaAutofirma,
 } from '../unix/comun.js';
 import {
   aRaiz,
@@ -38,11 +40,80 @@ import {
  * - AutoFirma: repositorio oficial ctt-gob-es/clienteafirma, instalador de macOS
  *   (afirma-simple-installer/macos): «Autofirma.app» en /Applications y su Java en
  *   Contents/Resources/Home. https://github.com/ctt-gob-es/clienteafirma
+ *   Su línea de órdenes: ver más abajo, junto a lineaComandosMacos.
  * - Módulo PKCS#11 del DNIe: «Manual de Instalación de Multicard PKCS11 DNIe v2» del
  *   portal oficial (https://www.dnielectronico.es/PDFs/manuales_instalacion_unix/Manual_de_Instalacion_de_MulticardPKCS11_DNIE_v2.pdf),
  *   que nombra la carpeta «Libpkcs11-dnie» y también «Libpkcs11-fnmtdnie»: se prueban las dos.
  * - `security`, launchd: código y manuales de Apple (ver unix/interpretar.ts).
  */
+
+/*
+ * Línea de órdenes de AutoFirma en macOS (EXPERIMENTAL), según el código oficial
+ * (ctt-gob-es/clienteafirma, rama master):
+ * - El lanzador de Autofirma.app ejecuta «<app>/Contents/Resources/Home/bin/java» con las
+ *   opciones de opcionesJavaAutofirma y «-jar <app>/Contents/Resources/JAR/autofirma.jar»:
+ *   https://github.com/ctt-gob-es/clienteafirma/blob/master/afirma-simple-installer/macos/Lanzador/Autofirma%20para%20macOS/AppDelegate.m
+ *   El instalador arranca así también el configurador («-jar …/JAR/autofirmaConfigurador.jar»):
+ *   https://github.com/ctt-gob-es/clienteafirma/blob/master/afirma-simple-installer/macos/Autofirma_Packages_x64/scripts/postinstall
+ * - Si el primer argumento no es una dirección «afirma://», SimpleAfirma.main pasa a la línea
+ *   de órdenes (CommandLineLauncher) antes de la parte propia de macOS:
+ *   https://github.com/ctt-gob-es/clienteafirma/blob/master/afirma-simple/src/main/java/es/gob/afirma/standalone/SimpleAfirma.java
+ * - El manual oficial del instalador de macOS llamaba al archivo «AutoFirma.jar», así que se
+ *   busca sin distinguir mayúsculas:
+ *   https://github.com/ctt-gob-es/clienteafirma-docs/blob/master/AF_Instalador%20Mac%20OS%20X.docx
+ * - Con «-store auto», AutoFirma usa en macOS el Llavero (AOKeyStore.APPLE), igual que con
+ *   «-store mac» (CommandLineLauncher.getKsm):
+ *   https://github.com/ctt-gob-es/clienteafirma/blob/master/afirma-simple/src/main/java/es/gob/afirma/standalone/CommandLineLauncher.java
+ * La ayuda de AutoFirma para macOS cita además un script «Contents/MacOS/AutofirmaCommandLine»
+ * (AfirmaHelp/pgs/LineaComandos.html), pero su contenido no está en el repositorio oficial:
+ * no se usa porque no se puede comprobar cómo trata los argumentos con espacios.
+ */
+
+/** Opciones de Java del lanzador oficial (AppDelegate.m), sin la dirección «afirma://». */
+function opcionesJavaAutofirma(carpetaJar: string): string[] {
+  return [
+    '-Xms1024M',
+    '-Xmx2048M',
+    '-Djdk.tls.maxHandshakeMessageSize=65536',
+    '--add-exports',
+    'java.desktop/com.apple.eawt=ALL-UNNAMED',
+    '-Dcom.apple.macos.useScreenMenuBar=true',
+    '-Xdock:name=Autofirma',
+    `-Xdock:icon=${join(carpetaJar, 'icon.icns')}`,
+    `-Djava.library.path=${carpetaJar}`,
+  ];
+}
+
+/** El archivo de AutoFirma entre los de «Contents/Resources/JAR», sin distinguir mayúsculas. */
+export function jarDeAutofirma(archivos: readonly string[]): string | null {
+  return archivos.find((a) => a.toLowerCase() === 'autofirma.jar') ?? null;
+}
+
+/** Cómo arranca la línea de órdenes de una Autofirma.app: su Java con «-jar». */
+export function lineaComandosMacos(app: string, jar: string): LineaComandosAutofirma {
+  const carpetaJar = join(app, 'Contents', 'Resources', 'JAR');
+  return {
+    programa: join(app, 'Contents', 'Resources', 'Home', 'bin', 'java'),
+    argumentos: [...opcionesJavaAutofirma(carpetaJar), '-jar', join(carpetaJar, jar)],
+  };
+}
+
+/** Lee lo que hay dentro de una Autofirma.app: versión, Java y línea de órdenes. */
+export async function ubicacionAutofirmaMacos(app: string): Promise<UbicacionAutofirma> {
+  const home = join(app, 'Contents', 'Resources', 'Home');
+  const hayJava = await existe(join(home, 'bin', 'java'));
+  const archivos = await readdir(join(app, 'Contents', 'Resources', 'JAR')).catch(
+    () => [] as string[],
+  );
+  const jar = jarDeAutofirma(archivos);
+  return {
+    carpeta: app,
+    linea_comandos: hayJava && jar ? lineaComandosMacos(app, jar) : null,
+    version: await versionDePlist(app),
+    java_incluido: (await existe(home)) ? home : null,
+    certificado_raiz_local: null,
+  };
+}
 
 const SECURITY = '/usr/bin/security';
 const OSASCRIPT = '/usr/bin/osascript';
@@ -102,16 +173,7 @@ export function crearPlataformaMacos(): Plataforma {
       '/Applications/Autofirma.app',
       '/Applications/AutoFirma.app',
     ]);
-    if (!carpeta) return null;
-    const java = join(carpeta, 'Contents', 'Resources', 'Home');
-    return {
-      carpeta,
-      // El modo de línea de órdenes en macOS no está documentado en el repositorio oficial.
-      linea_comandos: null,
-      version: await versionDePlist(carpeta),
-      java_incluido: (await existe(java)) ? java : null,
-      certificado_raiz_local: null,
-    };
+    return carpeta ? ubicacionAutofirmaMacos(carpeta) : null;
   };
 
   const programasRelacionados = async (): Promise<ProgramaInstalado[]> => {
@@ -152,8 +214,7 @@ export function crearPlataformaMacos(): Plataforma {
     sistema: 'macos',
     programasRelacionados,
     localizarAutofirma,
-    // Sin línea de órdenes documentada en macOS no hay nada que probar.
-    probarLineaComandosAutofirma: async () => false,
+    probarLineaComandosAutofirma: probarAyudaAutofirma,
 
     async javaDeAutofirma(ubicacion) {
       if (!ubicacion?.java_incluido) return null;

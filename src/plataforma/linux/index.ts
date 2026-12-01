@@ -20,6 +20,7 @@ import {
   lectoresConOpensc,
   modulosPresentes,
   primeraQueExiste,
+  probarAyudaAutofirma,
 } from '../unix/comun.js';
 import {
   aRaiz,
@@ -129,7 +130,7 @@ export function crearPlataformaLinux(): Plataforma {
     const raiz = carpeta ? join(carpeta, 'Autofirma_ROOT.cer') : null;
     return {
       carpeta: carpeta ?? '/usr/bin',
-      linea_comandos: lanzador,
+      linea_comandos: lanzador ? { programa: lanzador, argumentos: [] } : null,
       version: paquete?.version ?? null,
       java_incluido: null,
       certificado_raiz_local: raiz && (await existe(raiz)) ? raiz : null,
@@ -141,14 +142,7 @@ export function crearPlataformaLinux(): Plataforma {
     programasRelacionados,
     localizarAutofirma,
 
-    async probarLineaComandosAutofirma(ubicacion) {
-      if (!ubicacion.linea_comandos) return false;
-      // «listaliases -help» solo muestra la ayuda: no abre almacenes ni pide PIN.
-      const r = await ejecutar(ubicacion.linea_comandos, ['listaliases', '-help'], {
-        tiempoLimiteMs: 45_000,
-      });
-      return !r.agotado && /Sintaxis|listaliases/i.test(`${r.salida}\n${r.errores}`);
-    },
+    probarLineaComandosAutofirma: probarAyudaAutofirma,
 
     async javaDeAutofirma() {
       const java = await buscarPrograma('java', CARPETAS_EXTRA);

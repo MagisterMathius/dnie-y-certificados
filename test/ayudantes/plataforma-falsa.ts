@@ -9,7 +9,10 @@ export function plataformaFalsa(cambios: Partial<Plataforma> = {}): Plataforma {
     programasRelacionados: async () => [],
     localizarAutofirma: async () => ({
       carpeta: 'C:\\Program Files\\AutoFirma\\AutoFirma',
-      linea_comandos: 'C:\\Program Files\\AutoFirma\\AutoFirma\\AutofirmaCommandLine.exe',
+      linea_comandos: {
+        programa: 'C:\\Program Files\\AutoFirma\\AutoFirma\\AutofirmaCommandLine.exe',
+        argumentos: [],
+      },
       version: '1.9',
       java_incluido: 'C:\\Program Files\\AutoFirma\\AutoFirma\\jre',
       certificado_raiz_local: null,

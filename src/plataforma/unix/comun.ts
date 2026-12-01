@@ -3,8 +3,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { certificadosFirefox } from '../../nucleo/firefox-certificados.js';
 import { buscarPrograma, ejecutar } from '../../nucleo/procesos.js';
-import type { CertificadoAlmacen, ComponenteDnie, EstadoLectores, InfoJava } from '../tipos.js';
-import { leerIdsCertificadosPkcs11, leerLectoresOpensc, leerVersionJava } from './interpretar.js';
+import type {
+  CertificadoAlmacen,
+  ComponenteDnie,
+  EstadoLectores,
+  InfoJava,
+  UbicacionAutofirma,
+} from '../tipos.js';
+import {
+  esAyudaDeAutofirma,
+  leerIdsCertificadosPkcs11,
+  leerLectoresOpensc,
+  leerVersionJava,
+} from './interpretar.js';
 
 /** Partes comunes de macOS y Linux. Todo es experimental: sin probar en equipos reales. */
 
@@ -127,6 +138,19 @@ export async function certificadosNss(
   return certificados
     .filter((c) => c.tiene_clave_privada)
     .map((c) => ({ der: c.der, almacen, tiene_clave_privada: true, en_tarjeta: false }));
+}
+
+/**
+ * Comprueba que la línea de órdenes de AutoFirma responde con «listaliases -help», que solo
+ * muestra la ayuda: no abre almacenes ni pide PIN.
+ */
+export async function probarAyudaAutofirma(ubicacion: UbicacionAutofirma): Promise<boolean> {
+  if (!ubicacion.linea_comandos) return false;
+  const { programa, argumentos } = ubicacion.linea_comandos;
+  const r = await ejecutar(programa, [...argumentos, 'listaliases', '-help'], {
+    tiempoLimiteMs: 45_000,
+  });
+  return !r.agotado && esAyudaDeAutofirma(`${r.salida}\n${r.errores}`);
 }
 
 /** Versión de un Java concreto con `java -version`. */

@@ -10,10 +10,10 @@ Todo lo que permite la línea de órdenes de AutoFirma, con el PIN siempre en tu
 
 | Herramienta             | Tipo          | Windows | macOS | Linux |
 | ----------------------- | ------------- | ------- | ----- | ----- |
-| `firmar`                | Modificación  | 🧪      | ❌    | 🧪    |
-| `firmar_lote`           | Modificación  | 🧪      | ❌    | 🧪    |
-| `cofirmar`              | Modificación  | 🧪      | ❌    | 🧪    |
-| `contrafirmar`          | Modificación  | 🧪      | ❌    | 🧪    |
+| `firmar`                | Modificación  | 🧪      | 🧪    | 🧪    |
+| `firmar_lote`           | Modificación  | 🧪      | 🧪    | 🧪    |
+| `cofirmar`              | Modificación  | 🧪      | 🧪    | 🧪    |
+| `contrafirmar`          | Modificación  | 🧪      | 🧪    | 🧪    |
 | `opciones_pdf`          | Configuración | ✅      | ✅    | ✅    |
 | `opciones_cades_xades`  | Configuración | ✅      | ✅    | ✅    |
 | `opciones_sello_tiempo` | Configuración | ✅      | ✅    | ✅    |
@@ -21,7 +21,7 @@ Todo lo que permite la línea de órdenes de AutoFirma, con el PIN siempre en tu
 | `perfiles`              | Configuración | ✅      | ✅    | ✅    |
 | `simular_firma`         | Lectura       | ✅      | ✅    | ✅    |
 
-En macOS, el repositorio oficial de AutoFirma no documenta su modo de línea de órdenes: firma desde la propia AutoFirma y después usa `verificar_firma`.
+En **macOS** la firma es **experimental**: todavía no se ha probado en un Mac real. AutoFirma no trae allí un programa de línea de órdenes aparte, así que el servidor arranca el Java que viene dentro de `Autofirma.app` con su archivo `autofirma.jar`, igual que hace el propio lanzador de AutoFirma según su código oficial. AutoFirma usa entonces el **Llavero** de macOS. Hace falta AutoFirma 1.9 o posterior en `/Applications`. Los detalles y lo que falta por comprobar están en la [instalación en macOS](../instalacion/macos.md#cómo-firma-en-macos).
 
 `opciones_sello_tiempo` se llama así (y no `sello_tiempo`, como en la especificación) para no repetir el nombre de la herramienta de verificación.
 

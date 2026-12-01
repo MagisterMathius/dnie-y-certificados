@@ -10,6 +10,7 @@
 
 - `extraer_documento`: saca el documento original de una firma CAdES implícita o XAdES (envolvente, separada en el mismo archivo o envuelta) y lo guarda como un archivo nuevo junto a la firma, con confirmación en una ventana. Dice si el documento sigue igual que al firmar y da su huella SHA-256. Sigue la lógica de AutoFirma, tomada de su código oficial. Sin conexiones nuevas.
 - Corregido: `verificar_firma` y las demás herramientas de verificación tomaban una firma CAdES implícita de un PDF por un PDF sin firmas, porque el PDF va al principio de la firma.
+- Firma en macOS (experimental, sin probar en un Mac real): `firmar`, `firmar_lote`, `cofirmar`, `contrafirmar` y `dnie_probar_firma` arrancan el Java que trae `Autofirma.app` con su `autofirma.jar` y las mismas opciones que su lanzador oficial, y AutoFirma elige el certificado en el Llavero. `estado_autofirma` ya comprueba en macOS que su línea de órdenes responde. Datos tomados del código oficial de AutoFirma. Sin conexiones nuevas.
 - Corregido: las firmas CAdES guardadas en BER (longitudes indefinidas y documento partido en trozos, como las que hace OpenSSL con `cms -stream`) daban «no es una firma CAdES/CMS». Ahora se pasan a DER antes de leerlas, sin tocar las partes firmadas, y se pueden verificar y extraer.
 
 ## 0.9.0 (29/11/2026) · versión previa, publicada en npm

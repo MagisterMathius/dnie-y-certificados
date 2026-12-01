@@ -15,7 +15,7 @@ Los datos oficiales (validez, renovación, PIN) se han tomado del [portal oficia
 | `dnie_guia_renovar_certificados` | Lectura | No       | ✅      | ✅    | ✅    |
 | `dnie_guia_pin`                  | Lectura | No       | ✅      | ✅    | ✅    |
 | `dnie_guia_movil`                | Lectura | No       | ✅      | ✅    | ✅    |
-| `dnie_probar_firma`              | Acción  | No       | ✅      | ❌    | 🧪    |
+| `dnie_probar_firma`              | Acción  | No       | ✅      | 🧪    | 🧪    |
 
 ## `dnie_detectado`
 

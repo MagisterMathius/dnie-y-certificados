@@ -7,6 +7,7 @@ import { URL_DESCARGA_AUTOFIRMA } from '../../guias/reparacion.js';
 import {
   argumentosOperacion,
   ejecutarAutofirmaConVentanas,
+  type LineaComandosAutofirma,
   TIEMPO_FIRMA_MS,
 } from '../../nucleo/autofirma.js';
 import { leerCertificado } from '../../nucleo/certificado.js';
@@ -70,7 +71,7 @@ export async function imagenRubrica(
 }
 
 /** Línea de órdenes de AutoFirma, con una explicación si no está disponible. */
-export async function lineaComandos(contexto: Contexto): Promise<string> {
+export async function lineaComandos(contexto: Contexto): Promise<LineaComandosAutofirma> {
   const ubicacion = await contexto.plataforma.localizarAutofirma();
   if (!ubicacion) {
     throw new ErrorExplicado(
@@ -81,8 +82,8 @@ export async function lineaComandos(contexto: Contexto): Promise<string> {
   if (!ubicacion.linea_comandos) {
     if (contexto.plataforma.sistema === 'macos') {
       throw new ErrorExplicado(
-        'En macOS, AutoFirma no tiene un modo de línea de órdenes documentado, así que no puedo firmar por ti.',
-        'Firma el documento abriendo AutoFirma; después puedo verificar el resultado con verificar_firma.',
+        `En macOS firmo con el Java y el archivo autofirma.jar que trae AutoFirma, y no los encuentro dentro de «${ubicacion.carpeta}» (en Contents/Resources). Puede que sea una versión antigua.`,
+        `Instala la versión más reciente de AutoFirma desde ${URL_DESCARGA_AUTOFIRMA}. Mientras, puedes firmar abriendo AutoFirma y después verificar el resultado con verificar_firma.`,
       );
     }
     throw new ErrorExplicado(
@@ -128,7 +129,7 @@ export async function ejecutarPlan(
   plan: PlanFirma,
   opciones: OpcionesFirma,
   contexto: Contexto,
-  programa: string,
+  programa: LineaComandosAutofirma,
 ): Promise<ResultadoOperacion & { cancelado: boolean }> {
   // Salida temporal en la misma carpeta; luego se copia sin sobrescribir.
   const identificador = randomUUID().slice(0, 8);

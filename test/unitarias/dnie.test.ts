@@ -25,10 +25,7 @@ import { contextoFalso } from '../ayudantes/plataforma-falsa.js';
 
 /** AutoFirma simulado: cada prueba decide qué hace la «ventana». */
 const simulacion = vi.hoisted(() => ({
-  ejecutar: async (
-    _programa: string,
-    _argumentos: readonly string[],
-  ): Promise<ResultadoProceso> => ({
+  ejecutar: async (_linea: unknown, _argumentos: readonly string[]): Promise<ResultadoProceso> => ({
     codigo: 1,
     salida: '',
     errores: '',
@@ -39,8 +36,8 @@ vi.mock('../../src/nucleo/autofirma.js', async (original) => {
   const real = await original<typeof import('../../src/nucleo/autofirma.js')>();
   return {
     ...real,
-    ejecutarAutofirmaConVentanas: (programa: string, argumentos: readonly string[]) =>
-      simulacion.ejecutar(programa, argumentos),
+    ejecutarAutofirmaConVentanas: (linea: unknown, argumentos: readonly string[]) =>
+      simulacion.ejecutar(linea, argumentos),
   };
 });
 
@@ -319,7 +316,7 @@ describe('dnie_caducidad_documento', () => {
 describe('dnie_probar_firma', () => {
   it('firma un texto temporal, identifica el certificado y lo anota sin datos personales', async () => {
     let carpetaTemporal = '';
-    simulacion.ejecutar = async (_programa, argumentos) => {
+    simulacion.ejecutar = async (_linea, argumentos) => {
       const entrada = argumentos[argumentos.indexOf('-i') + 1] ?? '';
       const salida = argumentos[argumentos.indexOf('-o') + 1] ?? '';
       carpetaTemporal = join(entrada, '..');

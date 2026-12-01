@@ -139,6 +139,15 @@ export function leerVersionJava(texto: string): {
   return { version, proveedor };
 }
 
+/**
+ * `true` si el texto es la ayuda de «listaliases -help» de AutoFirma: «Sintaxis» y el nombre
+ * de la orden (CommandLineParameters y commandlinemessages_es_ES.properties del código oficial,
+ * https://github.com/ctt-gob-es/clienteafirma/tree/master/afirma-simple/src/main).
+ */
+export function esAyudaDeAutofirma(texto: string): boolean {
+  return /Sintaxis|listaliases/i.test(texto);
+}
+
 /** Texto para una cadena de AppleScript entre comillas dobles. */
 export function textoAppleScript(texto: string): string {
   return `"${texto.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
