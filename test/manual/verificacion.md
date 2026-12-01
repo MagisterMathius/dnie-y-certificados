@@ -21,6 +21,15 @@ Sistema: ___ · Fecha: ___
 - [ ] `validez_en_fecha` usa la fecha del sello cuando lo hay.
 - [ ] `sello_tiempo` muestra la autoridad de sellado y la fecha.
 
+## Sacar el documento de una firma (`extraer_documento`)
+
+- [ ] Firma CAdES implícita de AutoFirma (`.csig` de un PDF): `verificar_firma` la reconoce como «firma CAdES», no como PDF.
+- [ ] `extraer_documento` con esa firma: pide confirmación; con «Sí» crea `nombre_extraido.pdf`, que se abre bien y tiene la misma huella que el original (`comparar_huella`).
+- [ ] Firmas XAdES de AutoFirma «Detached» y «Enveloping» de un PDF (`.xsig`): igual que la anterior.
+- [ ] XAdES envuelta de un XML y factura electrónica firmada: sale el XML sin la firma.
+- [ ] Firma CAdES explícita: explica que el documento va aparte y no crea nada.
+- [ ] «No» en la ventana: no se crea nada.
+
 ## Informe y lote
 
 - [ ] `informe_verificacion` pide confirmación en una ventana; con «Sí» crea `nombre.verificacion.pdf` y se abre bien en un lector de PDF.

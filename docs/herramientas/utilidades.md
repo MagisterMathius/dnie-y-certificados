@@ -6,6 +6,7 @@ Herramientas pequeñas que acompañan a la firma. Ninguna se conecta a internet,
 | ------------------- | ------------ | ------- | ----- | ----- |
 | `huella_documento`  | Lectura      | ✅      | ✅    | ✅    |
 | `comparar_huella`   | Lectura      | ✅      | ✅    | ✅    |
+| `extraer_documento` | Modificación | ✅      | ✅    | ✅    |
 | `preparar_pdf`      | Lectura      | ✅      | ✅    | ✅    |
 | `registro_firmas`   | Lectura      | ✅      | ✅    | ✅    |
 | `exportar_registro` | Modificación | ✅      | ✅    | ✅    |
@@ -21,6 +22,26 @@ Calcula la huella (hash) de un archivo: SHA-256 por defecto, o SHA-384, SHA-512,
 Comprueba si un archivo es exactamente el que indica una huella, por ejemplo la de un justificante de registro. Acepta la huella en hexadecimal (con o sin espacios, dos puntos o guiones) o en Base64, y reconoce el algoritmo por su longitud.
 
 **Ejemplo:** «¿Este PDF es el que presenté? El justificante dice que su huella es 3f7a…»
+
+## `extraer_documento`
+
+Saca el documento original que va dentro de una firma y lo guarda como un archivo nuevo junto a ella: de `factura.pdf.csig` sale `factura_extraido.pdf`. Antes aparece una ventana del sistema para confirmar. La firma no se toca y nunca se sobrescribe nada: si el archivo ya existe, se añade un número.
+
+Sirve para:
+
+- firmas CAdES implícitas (`.csig`, `.p7s`, `.p7m`), las que llevan el documento dentro;
+- firmas XAdES de AutoFirma (`.xsig`) «envolventes» (enveloping) y «separadas» en el mismo archivo (detached, con el documento en un elemento `CONTENT`);
+- firmas XAdES «envueltas» (enveloped) y facturas electrónicas: sale el XML sin las firmas.
+
+No sirve para las firmas separadas que solo guardan la huella del documento (CAdES explícita o XAdES que apunta a otro archivo): ahí el documento es otro archivo, que suele estar junto a la firma. En un PDF, un Word o un documento de LibreOffice la firma va dentro del propio documento, así que no hay nada que sacar.
+
+Además dice si el documento sigue igual que cuando se firmó y da su huella SHA-256, para compararla con la de un justificante. No comprueba quién firmó ni si su certificado era válido: eso lo hace [`verificar_firma`](verificacion.md).
+
+Si el documento es XML, se escribe de nuevo a partir de la firma: el contenido es el mismo, pero los espacios o la primera línea pueden no ser idénticos al archivo original, y entonces su huella no coincide con la de ese archivo.
+
+Si dos elementos de la firma tienen el mismo identificador, no saca nada: no se podría saber cuál es el que se firmó, y es una señal típica de manipulación.
+
+**Ejemplo:** «Saca el PDF que hay dentro de contrato.pdf.csig.»
 
 ## `preparar_pdf`
 

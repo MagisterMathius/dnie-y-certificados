@@ -1,5 +1,10 @@
 # Cambios
 
+## Sin publicar
+
+- `extraer_documento`: saca el documento original de una firma CAdES implícita o XAdES (envolvente, separada en el mismo archivo o envuelta) y lo guarda como un archivo nuevo junto a la firma, con confirmación en una ventana. Dice si el documento sigue igual que al firmar y da su huella SHA-256. Sigue la lógica de AutoFirma, tomada de su código oficial. Sin conexiones nuevas.
+- Corregido: `verificar_firma` y las demás herramientas de verificación tomaban una firma CAdES implícita de un PDF por un PDF sin firmas, porque el PDF va al principio de la firma.
+
 ## 0.9.0 (29/11/2026) · versión previa, publicada en npm
 
 Primera publicación, con las fases 1 a 4 (falta `extraer_documento`, `identificar_justificante`, `renombrar_justificantes` y `archivar_en_paperless`, que llegarán en la 1.0.0).

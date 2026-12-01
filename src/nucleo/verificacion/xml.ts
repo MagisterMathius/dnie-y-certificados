@@ -24,9 +24,9 @@ import type { FirmaVerificada, TipoFirma } from './tipos.js';
  * puede hacer que el servidor lea archivos ni se conecte a ningún sitio.
  */
 
-const NS_DSIG = 'http://www.w3.org/2000/09/xmldsig#';
+export const NS_DSIG = 'http://www.w3.org/2000/09/xmldsig#';
 /** Espacios de nombres de XAdES 1.3.2 y 1.4.1 (ETSI EN 319 132). */
-const NS_XADES = ['http://uri.etsi.org/01903/v1.3.2#', 'http://uri.etsi.org/01903/v1.4.1#'];
+export const NS_XADES = ['http://uri.etsi.org/01903/v1.3.2#', 'http://uri.etsi.org/01903/v1.4.1#'];
 
 export const HUELLA_XML: Record<string, string> = {
   [SHA1_NAMESPACE]: 'sha1',
@@ -64,7 +64,7 @@ export function esXml(datos: Uint8Array): boolean {
 
 type Elemento = Element;
 
-function hijosElemento(el: Elemento): Elemento[] {
+export function hijosElemento(el: Elemento): Elemento[] {
   const lista: Elemento[] = [];
   for (let i = 0; i < el.childNodes.length; i++) {
     const n = el.childNodes[i];

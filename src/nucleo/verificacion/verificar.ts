@@ -10,7 +10,7 @@ import { esZip, Zip } from './zip.js';
 export const TAMANO_MAXIMO_DOCUMENTO = 50 * 1024 * 1024;
 
 /** Si es PEM («-----BEGIN PKCS7-----»), lo pasa a DER. */
-function derDeCms(datos: Uint8Array): Uint8Array | null {
+export function derDeCms(datos: Uint8Array): Uint8Array | null {
   if (datos[0] === 0x30) return datos;
   const texto = Buffer.from(datos.subarray(0, Math.min(datos.length, 64))).toString('latin1');
   if (!/-----BEGIN (PKCS7|CMS)-----/.test(texto)) return null;
@@ -35,6 +35,23 @@ export async function verificarDocumento(
       'El documento es demasiado grande para verificarlo aquí (más de 50 MB).',
       'Puedes verificarlo en el servicio oficial VALIDe: https://valide.redsara.es/valide/',
     );
+  }
+  // Antes que el PDF: una firma CAdES de un PDF lleva «%PDF-» en sus primeros bytes.
+  const der = derDeCms(datos);
+  if (der) {
+    const cms = leerFirmaCms(der, original);
+    const avisos: string[] = [];
+    if (!cms.contenido_incluido && !original) {
+      avisos.push(
+        'Esta firma no lleva el documento dentro. Para comprobar que no ha cambiado, indica también el documento original.',
+      );
+    }
+    return {
+      tipo: 'firma CAdES',
+      firmas: firmasDeCms(cms.firmantes, 'CAdES', false, 1, cms.certificados),
+      contenido_incluido: cms.contenido_incluido,
+      avisos,
+    };
   }
   if (esPdf(datos)) {
     const r = verificarPdf(datos);
@@ -65,22 +82,6 @@ export async function verificarDocumento(
         avisos: r.avisos,
       };
     }
-  }
-  const der = derDeCms(datos);
-  if (der) {
-    const cms = leerFirmaCms(der, original);
-    const avisos: string[] = [];
-    if (!cms.contenido_incluido && !original) {
-      avisos.push(
-        'Esta firma no lleva el documento dentro. Para comprobar que no ha cambiado, indica también el documento original.',
-      );
-    }
-    return {
-      tipo: 'firma CAdES',
-      firmas: firmasDeCms(cms.firmantes, 'CAdES', false, 1, cms.certificados),
-      contenido_incluido: cms.contenido_incluido,
-      avisos,
-    };
   }
   if (esXml(datos)) {
     const r = await verificarXml(datos, () => original ?? null);

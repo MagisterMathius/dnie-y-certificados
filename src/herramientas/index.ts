@@ -37,6 +37,7 @@ import { cofirmar, contrafirmar, firmar, firmarLote, simularFirma } from './firm
 import { exportarRegistro, registroFirmas } from './registro/registro.js';
 import type { Herramienta } from './tipos.js';
 import { compararHuella, huellaDocumento, prepararPdf } from './utilidades/documentos.js';
+import { extraerDocumento } from './utilidades/extraer_documento.js';
 import {
   enlaceValide,
   firmasMultiples,
@@ -105,6 +106,7 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   // Sección 6. Utilidades de documentos (fase 4)
   huellaDocumento,
   compararHuella,
+  extraerDocumento,
   prepararPdf,
   // Sección 7. Registro de firmas (fase 4)
   registroFirmas,

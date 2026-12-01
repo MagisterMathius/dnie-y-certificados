@@ -331,6 +331,16 @@ describe('XML y ODF', () => {
     expect(cambiado.firmas[0]?.integridad).toBe('modificado');
   });
 
+  it('no confunde una firma CAdES de un PDF con un PDF', async () => {
+    // La firma lleva el PDF al principio, así que «%PDF-» aparece en sus primeros bytes.
+    const pdf = new TextEncoder().encode('%PDF-1.7\n1 0 obj<<>>endobj\n%%EOF\n');
+    const d = await verificarDocumento(
+      crearFirmaCms(pdf, firmante.der, firmante.claves.privateKey, { rsa: true }),
+    );
+    expect(d.tipo).toBe('firma CAdES');
+    expect(d.firmas[0]).toMatchObject({ integridad: 'intacto', firma_correcta: true });
+  });
+
   it('rechaza formatos desconocidos con una explicación', async () => {
     await expect(verificarDocumento(new TextEncoder().encode('hola'))).rejects.toMatchObject({
       solucion: expect.stringMatching(/Formatos admitidos/),
