@@ -18,13 +18,13 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 **Versión previa 0.9.0**, [publicada en npm](https://www.npmjs.com/package/dnie-y-certificados) ya compilada y disponible como plugin de Claude.
 
-| Fase | Qué incluye                                                                                      | Estado                                                                    |
-| ---- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| 1    | Diagnóstico del equipo, certificados, DNIe y avisos de caducidad                                 | ✅ Hecha. Probada en Windows con un DNIe real                             |
-| 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales           |
-| 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Firma de PDF probada con el DNIe                                |
-| 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | 🔶 Casi hecha. Faltan `renombrar_justificantes` y `archivar_en_paperless` |
-| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | ⏳ Pendiente                                                              |
+| Fase | Qué incluye                                                                                      | Estado                                                          |
+| ---- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| 1    | Diagnóstico del equipo, certificados, DNIe y avisos de caducidad                                 | ✅ Hecha. Probada en Windows con un DNIe real                   |
+| 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales |
+| 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Firma de PDF probada con el DNIe                      |
+| 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | 🔶 Casi hecha. Falta `archivar_en_paperless`                    |
+| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | ⏳ Pendiente                                                    |
 
 En **Windows** todo está probado en un equipo real salvo lo marcado. En **macOS y Linux** está escrito con fuentes oficiales y se prueba en la integración continua, pero sin DNIe ni lector: es **experimental**, y agradecemos que nos cuentes cómo te funciona. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md) y los cambios, en [CHANGELOG.md](CHANGELOG.md).
 
@@ -108,15 +108,16 @@ En Windows, `firmar` está probado con un PDF y el DNIe; los demás formatos, la
 
 ### Utilidades de documentos
 
-| Herramienta                | Qué hace                                                                      | Windows | macOS | Linux |
-| -------------------------- | ----------------------------------------------------------------------------- | ------- | ----- | ----- |
-| `huella_documento`         | Huella (SHA-256 u otra) de un archivo, en hexadecimal y Base64                | ✅      | ✅    | ✅    |
-| `comparar_huella`          | Comprueba si un archivo coincide con la huella de un justificante             | ✅      | ✅    | ✅    |
-| `extraer_documento`        | Saca el documento de dentro de una firma .csig o .xsig (modificación)         | ✅      | ✅    | ✅    |
-| `preparar_pdf`             | Comprueba si un PDF se puede firmar (contraseña, certificación, PDF/A)        | ✅      | ✅    | ✅    |
-| `identificar_justificante` | Lee de un justificante el organismo, el número de registro, la fecha y el CSV | ✅      | ✅    | ✅    |
-| `registro_firmas`          | Historial local de firmas, sin contenidos ni datos del titular                | ✅      | ✅    | ✅    |
-| `exportar_registro`        | Exporta el historial a CSV, con confirmación (modificación)                   | ✅      | ✅    | ✅    |
+| Herramienta                | Qué hace                                                                                                          | Windows | macOS | Linux |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| `huella_documento`         | Huella (SHA-256 u otra) de un archivo, en hexadecimal y Base64                                                    | ✅      | 🧪    | 🧪    |
+| `comparar_huella`          | Comprueba si un archivo coincide con la huella de un justificante                                                 | ✅      | 🧪    | 🧪    |
+| `extraer_documento`        | Saca el documento de dentro de una firma .csig o .xsig (modificación)                                             | ✅      | 🧪    | 🧪    |
+| `preparar_pdf`             | Comprueba si un PDF se puede firmar (contraseña, certificación, PDF/A)                                            | ✅      | 🧪    | 🧪    |
+| `identificar_justificante` | Lee de un justificante el organismo, el número de registro, la fecha y el CSV                                     | ✅      | 🧪    | 🧪    |
+| `registro_firmas`          | Historial local de firmas, sin contenidos ni datos del titular                                                    | ✅      | 🧪    | 🧪    |
+| `exportar_registro`        | Exporta el historial a CSV, con confirmación (modificación)                                                       | ✅      | 🧪    | 🧪    |
+| `renombrar_justificantes`  | Da a los justificantes de una carpeta un nombre claro (fecha, organismo, número), con confirmación (modificación) | ✅      | 🧪    | 🧪    |
 
 ### Avisos e integraciones
 
@@ -140,7 +141,7 @@ Todas las herramientas son de **solo lectura**, salvo:
 - `avisos_probar_canales` envía un mensaje de prueba, sin datos personales, por tus canales.
 - `dnie_probar_firma` abre la ventana de AutoFirma para firmar un texto de ejemplo que se borra al terminar; el PIN lo escribes tú en esa ventana.
 - `firmar`, `firmar_lote`, `cofirmar` y `contrafirmar` piden confirmación en una ventana del sistema y luego AutoFirma te pide el certificado y el PIN. Nunca sobrescriben el original.
-- `eliminar_certificado_caducado`, `informe_verificacion`, `extraer_documento`, `exportar_registro`, `exportar_calendario`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
+- `eliminar_certificado_caducado`, `informe_verificacion`, `extraer_documento`, `renombrar_justificantes`, `exportar_registro`, `exportar_calendario`, `avisos_programar` y `avisos_quitar` piden confirmación en una ventana del sistema que el chat no puede contestar por ti.
 
 ## Qué hace y qué no hace con tus datos
 

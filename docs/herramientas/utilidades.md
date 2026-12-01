@@ -4,13 +4,14 @@ Herramientas pequeñas que acompañan a la firma. Ninguna se conecta a internet,
 
 | Herramienta                | Tipo         | Windows | macOS | Linux |
 | -------------------------- | ------------ | ------- | ----- | ----- |
-| `huella_documento`         | Lectura      | ✅      | ✅    | ✅    |
-| `comparar_huella`          | Lectura      | ✅      | ✅    | ✅    |
-| `extraer_documento`        | Modificación | ✅      | ✅    | ✅    |
-| `preparar_pdf`             | Lectura      | ✅      | ✅    | ✅    |
-| `identificar_justificante` | Lectura      | ✅      | ✅    | ✅    |
-| `registro_firmas`          | Lectura      | ✅      | ✅    | ✅    |
-| `exportar_registro`        | Modificación | ✅      | ✅    | ✅    |
+| `huella_documento`         | Lectura      | ✅      | 🧪    | 🧪    |
+| `comparar_huella`          | Lectura      | ✅      | 🧪    | 🧪    |
+| `extraer_documento`        | Modificación | ✅      | 🧪    | 🧪    |
+| `preparar_pdf`             | Lectura      | ✅      | 🧪    | 🧪    |
+| `identificar_justificante` | Lectura      | ✅      | 🧪    | 🧪    |
+| `renombrar_justificantes`  | Modificación | ✅      | 🧪    | 🧪    |
+| `registro_firmas`          | Lectura      | ✅      | 🧪    | 🧪    |
+| `exportar_registro`        | Modificación | ✅      | 🧪    | 🧪    |
 
 ## `huella_documento`
 
@@ -73,6 +74,18 @@ Cada sede escribe sus justificantes a su manera: la herramienta busca etiquetas 
 El texto del PDF se lee en tu equipo con pdf.js, el lector de PDF de Mozilla (a través del paquete unpdf), sin conectarse a internet.
 
 **Ejemplo:** «¿De qué organismo es este justificante y qué número de registro tiene?»
+
+## `renombrar_justificantes`
+
+Da un nombre claro a los justificantes en PDF de una carpeta permitida, con los datos que saca `identificar_justificante`. Por defecto, `{fecha} - {organismo} - {numero}`: por ejemplo, `descarga (3).pdf` pasa a `2026-07-15 - Agencia Municipal Tributaria - 2026018578.pdf`.
+
+- Solo cambia los PDF que son justificantes de registro y tienen todos los datos del patrón; los demás los deja como están y dice por qué. Tampoco toca los que han cambiado después de firmarse.
+- Antes de renombrar, enseña la lista de cambios en una ventana del sistema; si no pulsas «Sí», no cambia nada.
+- No cambia el contenido de los archivos, no mira subcarpetas y nunca pisa otro archivo: si el nombre ya existe, añade un número (`… (2).pdf`).
+- Se puede pedir otro patrón con `{fecha}` (AAAA-MM-DD), `{organismo}`, `{numero}` y `{tramite}` (las primeras palabras del asunto). `{tramite}` puede llevar datos personales, así que no se usa salvo que lo pidas. El patrón tiene que llevar `{fecha}` o `{numero}`.
+- Los nombres se limpian para que valgan en Windows, macOS y Linux (sin `\ / : * ? " < > |`).
+
+**Ejemplo:** «Pon nombres claros a los justificantes de la carpeta Trámites.»
 
 ## `registro_firmas`
 

@@ -30,6 +30,12 @@ Sistema: ___ · Fecha: ___
 - [ ] Un PDF escaneado (sin texto): lo explica.
 - [ ] Un recibo bancario: dice que no parece un justificante de registro.
 
+## Renombrar justificantes (`renombrar_justificantes`)
+
+- [ ] Carpeta con justificantes reales y otros PDF: la ventana enseña solo los cambios de los justificantes; con «No» no cambia nada.
+- [ ] Con «Sí» quedan con el nombre nuevo, se abren bien y los otros PDF siguen igual.
+- [ ] En una memoria USB (FAT o exFAT, sin enlaces): también renombra sin pisar nada.
+
 ## Sacar el documento de una firma (`extraer_documento`)
 
 - [ ] Firma CAdES implícita de AutoFirma (`.csig` de un PDF): `verificar_firma` la reconoce como «firma CAdES», no como PDF.

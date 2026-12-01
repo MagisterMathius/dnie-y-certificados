@@ -39,6 +39,7 @@ import type { Herramienta } from './tipos.js';
 import { compararHuella, huellaDocumento, prepararPdf } from './utilidades/documentos.js';
 import { extraerDocumento } from './utilidades/extraer_documento.js';
 import { identificarJustificante } from './utilidades/identificar_justificante.js';
+import { renombrarJustificantes } from './utilidades/renombrar_justificantes.js';
 import {
   enlaceValide,
   firmasMultiples,
@@ -110,6 +111,7 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
   extraerDocumento,
   prepararPdf,
   identificarJustificante,
+  renombrarJustificantes,
   // Sección 7. Registro de firmas (fase 4)
   registroFirmas,
   exportarRegistro,
