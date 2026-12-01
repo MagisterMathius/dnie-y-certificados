@@ -2,14 +2,15 @@
 
 Herramientas pequeñas que acompañan a la firma. Ninguna se conecta a internet, y los archivos tienen que estar en una [carpeta permitida](../configuracion.md).
 
-| Herramienta         | Tipo         | Windows | macOS | Linux |
-| ------------------- | ------------ | ------- | ----- | ----- |
-| `huella_documento`  | Lectura      | ✅      | ✅    | ✅    |
-| `comparar_huella`   | Lectura      | ✅      | ✅    | ✅    |
-| `extraer_documento` | Modificación | ✅      | ✅    | ✅    |
-| `preparar_pdf`      | Lectura      | ✅      | ✅    | ✅    |
-| `registro_firmas`   | Lectura      | ✅      | ✅    | ✅    |
-| `exportar_registro` | Modificación | ✅      | ✅    | ✅    |
+| Herramienta                | Tipo         | Windows | macOS | Linux |
+| -------------------------- | ------------ | ------- | ----- | ----- |
+| `huella_documento`         | Lectura      | ✅      | ✅    | ✅    |
+| `comparar_huella`          | Lectura      | ✅      | ✅    | ✅    |
+| `extraer_documento`        | Modificación | ✅      | ✅    | ✅    |
+| `preparar_pdf`             | Lectura      | ✅      | ✅    | ✅    |
+| `identificar_justificante` | Lectura      | ✅      | ✅    | ✅    |
+| `registro_firmas`          | Lectura      | ✅      | ✅    | ✅    |
+| `exportar_registro`        | Modificación | ✅      | ✅    | ✅    |
 
 ## `huella_documento`
 
@@ -53,6 +54,25 @@ Comprueba si un PDF se puede firmar con AutoFirma antes de intentarlo:
 - si ya tiene firmas o declara ser PDF/A (formato de archivo a largo plazo). No comprueba si cumple esa norma.
 
 Solo lee la estructura del PDF: no lo abre con contraseña ni lo cambia.
+
+## `identificar_justificante`
+
+Lee un justificante de registro en PDF (el que da una sede o un registro electrónico al presentar algo) y saca:
+
+- el **organismo**: del texto («Organismo destinatario:», «Destino:», «Órgano:»…); si no aparece, del sello electrónico que firma el justificante; y si tampoco, de la cabecera («AGENCIA …», «Ayuntamiento de …»);
+- el **número de registro** («Número de Registro:», «Nº de entrada:», «Ref:» en los registros de entrada…);
+- la **fecha** de presentación o de registro; si el texto no la dice, la del sello de tiempo de la firma;
+- el **código seguro de verificación (CSV)**.
+
+Dice también si el PDF está firmado y si ha cambiado desde que se firmó, sin comprobar la revocación ni la confianza (eso lo hace [`verificar_firma`](verificacion.md)).
+
+Por defecto, el CSV sale enmascarado, porque con él cualquiera puede descargar el documento completo de la sede, y el asunto no se muestra, porque suele llevar datos personales (direcciones, motivos de salud…). Los dos se muestran si pides los datos completos.
+
+Cada sede escribe sus justificantes a su manera: la herramienta busca etiquetas habituales en español y dice qué dato no encuentra. Se ha probado con justificantes reales de una agencia tributaria municipal y de la Comunidad de Madrid. No lee PDF escaneados, que son imágenes sin texto.
+
+El texto del PDF se lee en tu equipo con pdf.js, el lector de PDF de Mozilla (a través del paquete unpdf), sin conectarse a internet.
+
+**Ejemplo:** «¿De qué organismo es este justificante y qué número de registro tiene?»
 
 ## `registro_firmas`
 

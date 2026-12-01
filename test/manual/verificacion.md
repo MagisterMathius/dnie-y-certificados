@@ -21,6 +21,15 @@ Sistema: ___ · Fecha: ___
 - [ ] `validez_en_fecha` usa la fecha del sello cuando lo hay.
 - [ ] `sello_tiempo` muestra la autoridad de sellado y la fecha.
 
+## Leer un justificante (`identificar_justificante`)
+
+- [ ] Justificante del Registro Electrónico General (REGAGE) con sello: número de registro, fecha, organismo y CSV enmascarado; firma «intacto».
+- [ ] Justificantes de la Agencia Tributaria, la Seguridad Social y un ayuntamiento: anota qué datos encuentra y cuáles no.
+- [ ] Justificante de un registro autonómico sin firma electrónica: datos del texto y «sin firma».
+- [ ] Con «mostrar_datos_completos»: aparecen el CSV completo y el asunto.
+- [ ] Un PDF escaneado (sin texto): lo explica.
+- [ ] Un recibo bancario: dice que no parece un justificante de registro.
+
 ## Sacar el documento de una firma (`extraer_documento`)
 
 - [ ] Firma CAdES implícita de AutoFirma (`.csig` de un PDF): `verificar_firma` la reconoce como «firma CAdES», no como PDF.

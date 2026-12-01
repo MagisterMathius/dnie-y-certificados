@@ -16,19 +16,20 @@ DNIe y Certificados es un programa que se ejecuta **en tu equipo**. No tiene ser
 
 Solo lo necesario para cada comprobación, y siempre sin cambiar nada:
 
-| Qué                                                                                                                                                                | Para qué                                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Programas instalados relacionados con AutoFirma, el DNIe y las tarjetas (nombre, versión y fabricante)                                                             | Saber si están instalados                                 |
-| La carpeta de instalación de AutoFirma y su Java                                                                                                                   | Ver la versión y si funciona                              |
-| El estado de los lectores de tarjetas (nombre, si hay tarjeta y su ATR, que identifica el tipo de tarjeta)                                                         | Saber si hay un DNIe dentro, sin leer sus datos           |
-| Los controladores de tarjeta registrados en el sistema                                                                                                             | Saber si el DNIe está bien instalado                      |
-| La parte pública de tus certificados personales y de los certificados raíz                                                                                         | Saber cuáles tienes, cuándo caducan y si son de confianza |
-| De Firefox: su almacén de certificados (`cert9.db`) y, de `key4.db`, solo si existe una clave para cada certificado (nunca la clave)                               | Incluir los certificados de Firefox en la lista           |
-| Archivos `.pfx` y `.p12` dentro de las carpetas que tú permitas (nunca fuera de ellas): tamaño, fecha, huella y los certificados que se puedan leer sin contraseña | Encontrar copias olvidadas o caducadas                    |
-| De Firefox: la lista de perfiles (`profiles.ini`), sus módulos de seguridad (`pkcs11.txt`) y dos preferencias (`prefs.js`, `user.js`)                              | Saber si Firefox está preparado para el DNIe              |
-| La configuración de hora del sistema                                                                                                                               | Saber si se pone en hora solo                             |
-| Los documentos firmados que pidas verificar, solo dentro de las carpetas permitidas. Nunca salen del equipo                                                        | Comprobar sus firmas                                      |
-| Su propio archivo de configuración                                                                                                                                 | Aplicar tus preferencias                                  |
+| Qué                                                                                                                                                                | Para qué                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Programas instalados relacionados con AutoFirma, el DNIe y las tarjetas (nombre, versión y fabricante)                                                             | Saber si están instalados                                    |
+| La carpeta de instalación de AutoFirma y su Java                                                                                                                   | Ver la versión y si funciona                                 |
+| El estado de los lectores de tarjetas (nombre, si hay tarjeta y su ATR, que identifica el tipo de tarjeta)                                                         | Saber si hay un DNIe dentro, sin leer sus datos              |
+| Los controladores de tarjeta registrados en el sistema                                                                                                             | Saber si el DNIe está bien instalado                         |
+| La parte pública de tus certificados personales y de los certificados raíz                                                                                         | Saber cuáles tienes, cuándo caducan y si son de confianza    |
+| De Firefox: su almacén de certificados (`cert9.db`) y, de `key4.db`, solo si existe una clave para cada certificado (nunca la clave)                               | Incluir los certificados de Firefox en la lista              |
+| Archivos `.pfx` y `.p12` dentro de las carpetas que tú permitas (nunca fuera de ellas): tamaño, fecha, huella y los certificados que se puedan leer sin contraseña | Encontrar copias olvidadas o caducadas                       |
+| De Firefox: la lista de perfiles (`profiles.ini`), sus módulos de seguridad (`pkcs11.txt`) y dos preferencias (`prefs.js`, `user.js`)                              | Saber si Firefox está preparado para el DNIe                 |
+| La configuración de hora del sistema                                                                                                                               | Saber si se pone en hora solo                                |
+| Los documentos firmados que pidas verificar, solo dentro de las carpetas permitidas. Nunca salen del equipo                                                        | Comprobar sus firmas                                         |
+| El texto y las firmas de los justificantes en PDF que pidas leer, solo dentro de las carpetas permitidas. Nunca salen del equipo                                   | Sacar el organismo, el número de registro, la fecha y el CSV |
+| Su propio archivo de configuración                                                                                                                                 | Aplicar tus preferencias                                     |
 
 En **macOS y Linux** (experimental) las mismas comprobaciones usan las herramientas de cada sistema, también solo para leer:
 
@@ -64,6 +65,7 @@ Lo que devuelve cada herramienta pasa a formar parte de tu conversación con Cla
 
 - El DNI o NIE, los números de serie y los datos del titular salen **enmascarados** por defecto: del DNI solo se ven las cifras 4.ª a 7.ª (`***4567**`) y de los apellidos, las iniciales.
 - Solo se muestran completos si lo pides expresamente.
+- De los justificantes, el código seguro de verificación (CSV) sale enmascarado, porque con él se puede descargar el documento completo de la sede, y el asunto no se muestra, porque suele llevar datos personales. Los dos se muestran solo si lo pides.
 
 ## Qué escribe en tu equipo
 
