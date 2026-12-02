@@ -26,7 +26,7 @@ Dice si hay un DNIe en algún lector y si el sistema ve sus certificados. Recono
 ```text
 🟢 Hay un DNIe en el lector y el sistema ve sus certificados.
 - Lector «Lector de tarjetas integrado»: DNIe.
-- Certificados del DNIe que ve el sistema: autenticación [B0E2DB9DC88AC478], firma [4365802BE6EF8081].
+- Certificados del DNIe que ve el sistema: autenticación [8796A5B4C3D2E1F0], firma [0F1E2D3C4B5A6978].
 ```
 
 Si no hay lector y tienes instalado [DNIeRemote](#y-si-no-tengo-lector), lo menciona.
@@ -44,8 +44,8 @@ Los certificados del DNIe con su caducidad y un color según los plazos de aviso
 ```text
 Certificados del DNIe (2):
 
-🟢 [B0E2DB9DC88AC478] autenticación · E. P., JUAN (AUTENTICACIÓN) · ***4567** · caduca en 444 días (16/02/2028) · Windows · Personal (usuario)
-🟢 [4365802BE6EF8081] firma · E. P., JUAN (FIRMA) · ***4567** · caduca en 444 días (16/02/2028) · Windows · Personal (usuario)
+🟢 [8796A5B4C3D2E1F0] autenticación · E. P., JUAN (AUTENTICACIÓN) · ***4567** · caduca en 520 días (10/05/2028) · Windows · Personal (usuario)
+🟢 [0F1E2D3C4B5A6978] firma · E. P., JUAN (FIRMA) · ***4567** · caduca en 520 días (10/05/2028) · Windows · Personal (usuario)
 ```
 
 ## `dnie_estado_ocsp`
@@ -72,7 +72,7 @@ La fecha del documento no se puede leer del chip sin PIN, así que la das tú (l
 **Ejemplo:** «Mi DNI caduca el 28/11/2031, ¿tengo que hacer algo antes?»
 
 ```text
-Tus certificados caducan el 16/02/2028 (faltan 444 días), antes que el DNI (28/11/2031).
+Tus certificados caducan el 10/05/2028 (faltan 520 días), antes que el DNI (28/11/2031).
 No hace falta renovar el DNI: basta con renovar los certificados, en persona, gratis y sin cita, en un Punto de Actualización del DNIe.
 ```
 
@@ -120,7 +120,7 @@ Si cancelas la ventana o pasan 5 minutos sin terminar, no se firma nada.
 ```text
 🟢 Firma de prueba hecha con E. P., JUAN (FIRMA) · DNIe firma.
 - La firma es correcta: cuadra con el texto y con el certificado.
-- Certificado: [4365802BE6EF8081] Persona física (ciudadano), emitido por AC DNIE 004.
+- Certificado: [0F1E2D3C4B5A6978] Persona física (ciudadano), emitido por AC DNIE 004.
 - El texto de prueba y su firma ya se han borrado.
 ```
 

@@ -51,7 +51,7 @@ Si el archivo tiene un error, el servidor usa los valores por defecto y lo dice 
 
 ## Registro de firmas
 
-En la misma carpeta, el servidor escribe `registro-firmas.jsonl`: una línea por cada firma o intento de firma (por ahora, las firmas de prueba de `dnie_probar_firma`). Guarda la fecha, la operación, el formato, el resultado y el identificador del certificado usado, con su emisor. Nunca guarda el contenido de los documentos, el PIN, tu nombre ni tu DNI. Es un archivo de texto: puedes leerlo o borrarlo cuando quieras.
+En la misma carpeta, el servidor escribe `registro-firmas.jsonl`: una línea por cada firma o intento de firma (`firmar`, `firmar_lote`, `cofirmar`, `contrafirmar` y la firma de prueba de `dnie_probar_firma`). Guarda la fecha, la operación, el formato, el resultado y el identificador del certificado usado, con su emisor. Nunca guarda el contenido de los documentos, el PIN, tu nombre ni tu DNI. Es un archivo de texto: puedes leerlo o borrarlo cuando quieras.
 
 ## Opciones de firma
 

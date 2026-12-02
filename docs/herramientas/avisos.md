@@ -35,8 +35,8 @@ Si la tarea apunta a archivos que ya no existen (por ejemplo, después de mover 
 - Plazos de aviso: 90, 30, 7 días antes de caducar (se cambian en la configuración).
 
 Certificados vigilados (2):
-- Certificado de firma del DNIe: caduca en 444 días (16/02/2028)
-- Certificado de autenticación del DNIe: caduca en 444 días (16/02/2028)
+- Certificado de firma del DNIe: caduca en 520 días (10/05/2028)
+- Certificado de autenticación del DNIe: caduca en 520 días (10/05/2028)
 
 Si la revisión fuera ahora, no avisaría de nada.
 ```

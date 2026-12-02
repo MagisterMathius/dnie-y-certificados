@@ -30,7 +30,7 @@ Sistema: ___ · Versión de AutoFirma: ___ · Fecha: ___
 
 - [ ] `cofirmar` una firma CAdES: `firmas_multiples` muestra dos firmas al mismo nivel.
 - [ ] `contrafirmar` con `alcance` «ultimas» y «todas».
-- [ ] `firmar_lote` con tres documentos y uno ya firmado: una sola ventana de confirmación, se salta el ya firmado y AutoFirma pide el certificado en cada uno.
+- [ ] `firmar_lote` con tres documentos y uno llamado `…_firmado.pdf`: una sola ventana de confirmación, se salta el `_firmado` y AutoFirma pide el certificado en cada uno. (Un PDF con firmas pero con otro nombre se firma otra vez: el lote salta por el nombre.)
 - [ ] Cancelar a mitad de lote: se para y dice cuáles quedaron firmados.
 
 ## Registro

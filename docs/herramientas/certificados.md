@@ -12,7 +12,7 @@ Herramientas para saber qué certificados tienes, cuándo caducan, si siguen vig
 
 Los archivos `.pfx`/`.p12` suelen estar cifrados con contraseña, también el certificado. Como el servidor nunca pide ni prueba contraseñas, de esos archivos solo puede decir que existen.
 
-Cada certificado tiene un **identificador** de 16 caracteres (por ejemplo `4365802BE6EF8081`) que sirve para pedir su detalle o comprobar su revocación.
+Cada certificado tiene un **identificador** de 16 caracteres (por ejemplo `0F1E2D3C4B5A6978`) que sirve para pedir su detalle o comprobar su revocación.
 
 Los datos personales salen **enmascarados**: del DNI solo se ven las cifras 4.ª a 7.ª (`***4567**`) y de los apellidos, la inicial. Para verlos completos hay que pedirlo expresamente (`mostrar_datos_completos`).
 
@@ -25,8 +25,8 @@ Todos tus certificados con clave privada, del que caduca antes al que caduca des
 ```text
 Certificados encontrados (2):
 
-- [4365802BE6EF8081] E. P., JUAN (FIRMA) · DNIe firma — Persona física (ciudadano) · caduca en 444 días (16/02/2028) · Windows · Personal (usuario)
-- [B0E2DB9DC88AC478] E. P., JUAN (AUTENTICACIÓN) · DNIe autenticación — Persona física (ciudadano) · caduca en 444 días (16/02/2028) · Windows · Personal (usuario)
+- [0F1E2D3C4B5A6978] E. P., JUAN (FIRMA) · DNIe firma — Persona física (ciudadano) · caduca en 520 días (10/05/2028) · Windows · Personal (usuario)
+- [8796A5B4C3D2E1F0] E. P., JUAN (AUTENTICACIÓN) · DNIe autenticación — Persona física (ciudadano) · caduca en 520 días (10/05/2028) · Windows · Personal (usuario)
 
 Además hay 4 certificados técnicos de aplicaciones o del sistema que no sirven para trámites.
 ```

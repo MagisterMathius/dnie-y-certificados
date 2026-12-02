@@ -11,17 +11,19 @@ Todo lo que permite la línea de órdenes de AutoFirma, con el PIN siempre en tu
 | Herramienta             | Tipo          | Windows | macOS | Linux |
 | ----------------------- | ------------- | ------- | ----- | ----- |
 | `firmar`                | Modificación  | ✅      | 🧪    | 🧪    |
-| `firmar_lote`           | Modificación  | 🧪      | 🧪    | 🧪    |
-| `cofirmar`              | Modificación  | 🧪      | 🧪    | 🧪    |
-| `contrafirmar`          | Modificación  | 🧪      | 🧪    | 🧪    |
+| `firmar_lote`           | Modificación  | ✅      | 🧪    | 🧪    |
+| `cofirmar`              | Modificación  | ✅      | 🧪    | 🧪    |
+| `contrafirmar`          | Modificación  | ✅      | 🧪    | 🧪    |
 | `opciones_pdf`          | Configuración | ✅      | ✅    | ✅    |
 | `opciones_cades_xades`  | Configuración | ✅      | ✅    | ✅    |
 | `opciones_sello_tiempo` | Configuración | ✅      | ✅    | ✅    |
-| `politica_firma`        | Configuración | ✅      | ✅    | ✅    |
+| `politica_firma`        | Configuración | ❌      | ❌    | ❌    |
 | `perfiles`              | Configuración | ✅      | ✅    | ✅    |
 | `simular_firma`         | Lectura       | ✅      | ✅    | ✅    |
 
-En **Windows**, `firmar` está probado con un PDF y el DNIe; los demás formatos, la cofirma, la contrafirma y los lotes, solo con AutoFirma simulado.
+En **Windows**, todo está probado con el DNIe (02/12/2026): PAdES, CAdES implícita y explícita, XAdES envuelta y envolvente, Word, LibreOffice, factura electrónica, cofirma, contrafirma, lotes y cancelaciones. Falta el sello de tiempo.
+
+**Error conocido:** `politica_firma` guarda la opción, pero **la firma sale sin la política**. AutoFirma solo convierte `FirmaAGE` en los datos de la política en sus propias ventanas, no en la línea de órdenes que usa este servidor. Se corregirá pasando esos datos directamente; mientras, si un trámite pide la política, firma desde AutoFirma.
 
 En **macOS** la firma es **experimental**: todavía no se ha probado en un Mac real. AutoFirma no trae allí un programa de línea de órdenes aparte, así que el servidor arranca el Java que viene dentro de `Autofirma.app` con su archivo `autofirma.jar`, igual que hace el propio lanzador de AutoFirma según su código oficial. AutoFirma usa entonces el **Llavero** de macOS. Hace falta AutoFirma 1.9 o posterior en `/Applications`. Los detalles y lo que falta por comprobar están en la [instalación en macOS](../instalacion/macos.md#cómo-firma-en-macos).
 
@@ -50,7 +52,7 @@ Firma un documento. El formato se elige solo según el archivo, o lo indicas tú
 
 ## `firmar_lote`
 
-Firma todos los documentos de una carpeta (sin subcarpetas, hasta 50) con las mismas opciones. Muestra la lista en una sola ventana de confirmación. No vuelve a firmar los que ya son resultado de una firma (`_firmado`, `.csig`, `.xsig`…).
+Firma todos los documentos de una carpeta (sin subcarpetas, hasta 50) con las mismas opciones. Muestra la lista en una sola ventana de confirmación. No vuelve a firmar los que ya son resultado de una firma por su **nombre** (`_firmado`, `.csig`, `.xsig`…): un PDF que ya trae firmas pero con otro nombre se firma otra vez y queda con una firma más.
 
 AutoFirma te pedirá el certificado (y el PIN, si es de tarjeta) **en cada documento**, porque su firma por lotes necesita servidores externos. Si cancelas uno, el lote se para.
 
@@ -92,6 +94,8 @@ Añade un sello de tiempo de la autoridad que configures (dirección y política
 ## `politica_firma`
 
 Aplica la política de firma de la Administración General del Estado (`FirmaAGE` en AutoFirma), que piden algunos trámites. Vale para PAdES, CAdES y XAdES; en XAdES, AutoFirma usa entonces la firma separada o envuelta.
+
+**Ahora mismo no funciona** desde este servidor: la opción se guarda, pero la firma sale sin la política (ver el error conocido al principio de esta página).
 
 ## `perfiles`
 

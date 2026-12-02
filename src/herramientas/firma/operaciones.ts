@@ -97,7 +97,13 @@ export const firmar = definirHerramienta({
     `Nunca sobrescribe el original: el resultado es un archivo nuevo en la misma carpeta. Comprueba la firma resultante y la anota en el registro local. El documento tiene que estar en una carpeta permitida. ${NADA_SALE}`,
   tipo: 'modificacion',
   usa_red: true,
-  entrada: { archivo: argumentoArchivo, formato: argumentoFormato, perfil: argumentoPerfil },
+  entrada: {
+    archivo: argumentoArchivo.describe(
+      'Ruta del documento que se va a firmar. Tiene que estar dentro de una carpeta permitida.',
+    ),
+    formato: argumentoFormato,
+    perfil: argumentoPerfil,
+  },
   salida: esquemaResultado.shape,
   async ejecutar({ archivo, formato, perfil }, contexto) {
     return operar(archivo, 'firma', contexto, { formato, perfil });
@@ -293,7 +299,11 @@ export const simularFirma = definirHerramienta({
   tipo: 'lectura',
   usa_red: false,
   entrada: {
-    archivo: argumentoArchivo.optional(),
+    archivo: argumentoArchivo
+      .describe(
+        'Ruta del documento que se firmaría, o de la firma que se cofirmaría o contrafirmaría. Tiene que estar dentro de una carpeta permitida.',
+      )
+      .optional(),
     carpeta: z
       .string()
       .min(1)
