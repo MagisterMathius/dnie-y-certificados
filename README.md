@@ -75,7 +75,7 @@ Después: publicar la 1.0.0 en npm y GitHub y enviarla al directorio de Anthropi
 | `guia_renovacion`               | Cuándo y cómo renovar cada certificado                                        | ✅      | ✅    | ✅    |
 | `guia_exportar`                 | Cómo hacer una copia, con la contraseña puesta por ti                         | ✅      | ✅    | ✅    |
 | `abrir_gestor_certificados`     | Abre el gestor de certificados en tu pantalla (acción)                        | ✅      | 🧪    | 🧪    |
-| `eliminar_certificado_caducado` | Quita un certificado caducado, con confirmación en una ventana (modificación) | ✅      | ❌    | ❌    |
+| `eliminar_certificado_caducado` | Quita un certificado caducado, con confirmación en una ventana (modificación) | 🧪      | ❌    | ❌    |
 
 ### DNIe
 
@@ -128,12 +128,12 @@ En Windows, `firmar` está probado con un PDF y el DNIe; los demás formatos, la
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
 | `huella_documento`         | Huella (SHA-256 u otra) de un archivo, en hexadecimal y Base64                                                    | ✅      | 🧪    | 🧪    |
 | `comparar_huella`          | Comprueba si un archivo coincide con la huella de un justificante                                                 | ✅      | 🧪    | 🧪    |
-| `extraer_documento`        | Saca el documento de dentro de una firma .csig o .xsig (modificación)                                             | ✅      | 🧪    | 🧪    |
+| `extraer_documento`        | Saca el documento de dentro de una firma .csig o .xsig (modificación)                                             | 🧪      | 🧪    | 🧪    |
 | `preparar_pdf`             | Comprueba si un PDF se puede firmar (contraseña, certificación, PDF/A)                                            | ✅      | 🧪    | 🧪    |
 | `identificar_justificante` | Lee de un justificante el organismo, el número de registro, la fecha y el CSV                                     | ✅      | 🧪    | 🧪    |
 | `registro_firmas`          | Historial local de firmas, sin contenidos ni datos del titular                                                    | ✅      | 🧪    | 🧪    |
 | `exportar_registro`        | Exporta el historial a CSV, con confirmación (modificación)                                                       | ✅      | 🧪    | 🧪    |
-| `renombrar_justificantes`  | Da a los justificantes de una carpeta un nombre claro (fecha, organismo, número), con confirmación (modificación) | ✅      | 🧪    | 🧪    |
+| `renombrar_justificantes`  | Da a los justificantes de una carpeta un nombre claro (fecha, organismo, número), con confirmación (modificación) | 🧪      | 🧪    | 🧪    |
 
 ### Avisos e integraciones
 
@@ -141,7 +141,7 @@ En Windows, `firmar` está probado con un PDF y el DNIe; los demás formatos, la
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
 | `avisos_estado`         | Si los avisos de caducidad están programados y de qué avisarían hoy                                                     | ✅      | 🧪    | 🧪    |
 | `avisos_programar`      | Programa la revisión semanal, con confirmación (configuración)                                                          | ✅      | 🧪    | 🧪    |
-| `avisos_quitar`         | Quita la revisión semanal, con confirmación (modificación)                                                              | ✅      | 🧪    | 🧪    |
+| `avisos_quitar`         | Quita la revisión semanal, con confirmación (modificación)                                                              | 🧪      | 🧪    | 🧪    |
 | `avisos_probar`         | Muestra un aviso de prueba en pantalla (acción)                                                                         | ✅      | 🧪    | 🧪    |
 | `avisos_canales`        | Canales de aviso configurados (ntfy, Telegram, correo, webhooks…), sin claves                                           | ✅      | ✅    | ✅    |
 | `avisos_probar_canales` | Envía un mensaje de prueba por los canales de aviso (acción, usa internet)                                              | 🧪      | 🧪    | 🧪    |

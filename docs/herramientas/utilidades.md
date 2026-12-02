@@ -6,10 +6,10 @@ Herramientas pequeñas que acompañan a la firma. Ninguna se conecta a internet 
 | -------------------------- | ------------------------- | ------- | ----- | ----- |
 | `huella_documento`         | Lectura                   | ✅      | 🧪    | 🧪    |
 | `comparar_huella`          | Lectura                   | ✅      | 🧪    | 🧪    |
-| `extraer_documento`        | Modificación              | ✅      | 🧪    | 🧪    |
+| `extraer_documento`        | Modificación              | 🧪      | 🧪    | 🧪    |
 | `preparar_pdf`             | Lectura                   | ✅      | 🧪    | 🧪    |
 | `identificar_justificante` | Lectura                   | ✅      | 🧪    | 🧪    |
-| `renombrar_justificantes`  | Modificación              | ✅      | 🧪    | 🧪    |
+| `renombrar_justificantes`  | Modificación              | 🧪      | 🧪    | 🧪    |
 | `registro_firmas`          | Lectura                   | ✅      | 🧪    | 🧪    |
 | `exportar_registro`        | Modificación              | ✅      | 🧪    | 🧪    |
 | `archivar_en_paperless`    | Modificación (usa la red) | 🧪      | 🧪    | 🧪    |

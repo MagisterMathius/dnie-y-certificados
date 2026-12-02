@@ -14,7 +14,7 @@ Estas herramientas no estaban en la especificación inicial: las cuatro primeras
 | ----------------------- | --------------------- | ------- | ----- | ----- |
 | `avisos_estado`         | Lectura               | ✅      | 🧪    | 🧪    |
 | `avisos_programar`      | Configuración         | ✅      | 🧪    | 🧪    |
-| `avisos_quitar`         | Modificación          | ✅      | 🧪    | 🧪    |
+| `avisos_quitar`         | Modificación          | 🧪      | 🧪    | 🧪    |
 | `avisos_probar`         | Acción                | ✅      | 🧪    | 🧪    |
 | `avisos_canales`        | Lectura               | ✅      | ✅    | ✅    |
 | `avisos_probar_canales` | Acción (usa internet) | ✅      | 🧪    | 🧪    |
