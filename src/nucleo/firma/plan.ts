@@ -121,6 +121,29 @@ export function textoPagina(pagina: string): string {
   return /^\d+$/.test(pagina) ? `la página ${pagina}` : `las páginas ${pagina}`;
 }
 
+/**
+ * Política de firma de la Administración General del Estado (versión 1.9): los datos que
+ * AutoFirma pone cuando, desde sus ventanas, se pide «expPolicy=FirmaAGE». Su línea de
+ * órdenes no hace esa sustitución (CommandLineLauncher pasa las opciones tal cual al
+ * firmador, sin llamar a ExtraParamsProcessor), así que se le pasan directamente.
+ *
+ * Valores de la sección «FirmaAGE» de policy.properties, iguales para PAdES, CAdES y XAdES:
+ * https://github.com/ctt-gob-es/clienteafirma/blob/master/afirma-core/src/main/resources/policy.properties
+ * Reglas que AutoFirma añade con la política (ExtraParamsProcessor.java): en PAdES, el
+ * subfiltro «ETSI.CAdES.detached»; en XAdES, solo firma separada o envuelta; en CAdES y
+ * XAdES, el perfil «advanced», que ya es el de por defecto (AOSignConstants.DEFAULT_SIGN_PROFILE).
+ * https://github.com/ctt-gob-es/clienteafirma/blob/master/afirma-core/src/main/java/es/gob/afirma/core/signers/ExtraParamsProcessor.java
+ * Leídos el 03/12/2026.
+ */
+export const OID_POLITICA_AGE = '2.16.724.1.3.1.1.2.1.9';
+
+export const POLITICA_AGE = {
+  policyIdentifier: `urn:oid:${OID_POLITICA_AGE}`,
+  policyIdentifierHash: 'G7roucf600+f03r/o0bAOQ6WAs0=',
+  policyIdentifierHashAlgorithm: 'http://www.w3.org/2000/09/xmldsig#sha1',
+  policyQualifier: 'https://sede.administracion.gob.es/politica_de_firma_anexo_1.pdf',
+} as const;
+
 const XADES: Record<Exclude<OpcionesFirma['xades_modo'], 'automatico'>, string> = {
   envuelta: 'XAdES Enveloped',
   envolvente: 'XAdES Enveloping',
@@ -251,7 +274,7 @@ export async function planificar(
   }
   if (opciones.politica_age) {
     if (formato === 'pades' || formato === 'cades' || formato === 'xades') {
-      config.expPolicy = 'FirmaAGE';
+      Object.assign(config, POLITICA_AGE);
       if (formato === 'pades') config.signatureSubFilter = 'ETSI.CAdES.detached';
       resumen.push('Con la política de firma de la Administración General del Estado.');
     } else {

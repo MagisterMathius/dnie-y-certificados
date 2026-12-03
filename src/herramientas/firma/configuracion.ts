@@ -250,7 +250,7 @@ export const politicaFirma = definirHerramienta({
   nombre: 'politica_firma',
   titulo: 'Política de firma de la Administración',
   descripcion:
-    'Activa o desactiva la política de firma de la Administración General del Estado (la que AutoFirma llama «FirmaAGE»), que algunos trámites exigen. Se aplica a las firmas PAdES, CAdES y XAdES; en XAdES, AutoFirma usa entonces la firma separada o envuelta. ' +
+    'Activa o desactiva la política de firma de la Administración General del Estado (la que AutoFirma llama «FirmaAGE», versión 1.9), que algunos trámites exigen. Se aplica a las firmas PAdES, CAdES y XAdES; en XAdES, AutoFirma usa entonces la firma separada o envuelta. Al firmar, se comprueba que la firma la lleva. ' +
     GUARDA,
   tipo: 'configuracion',
   usa_red: false,

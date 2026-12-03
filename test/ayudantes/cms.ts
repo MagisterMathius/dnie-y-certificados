@@ -159,6 +159,8 @@ export function crearFirmaCms(
     contrafirma?: Firmante;
     /** Añade el atributo «certificado firmado v2» con la huella de este certificado. */
     certificadoFirmado?: Uint8Array;
+    /** Añade el atributo de política de firma con este identificador (OID). */
+    politica?: string;
   } = {},
 ): Uint8Array {
   const f: Firmante = {
@@ -166,17 +168,24 @@ export function crearFirmaCms(
     claves: { privateKey: clavePrivada } as webcrypto.CryptoKeyPair,
     rsa: opciones.rsa,
   };
-  const extra = opciones.certificadoFirmado
-    ? [
-        new Attribute({
-          attrType: ATRIBUTO_CADES.certificadoFirmadoV2,
-          attrValues: [
-            secuencia(secuencia(secuencia(tlv(0x04, sha256(opciones.certificadoFirmado))))).slice()
-              .buffer,
-          ],
-        }),
-      ]
-    : [];
+  const extra: Attribute[] = [];
+  if (opciones.certificadoFirmado)
+    extra.push(
+      new Attribute({
+        attrType: ATRIBUTO_CADES.certificadoFirmadoV2,
+        attrValues: [
+          secuencia(secuencia(secuencia(tlv(0x04, sha256(opciones.certificadoFirmado))))).slice()
+            .buffer,
+        ],
+      }),
+    );
+  if (opciones.politica)
+    extra.push(
+      new Attribute({
+        attrType: ATRIBUTO_CADES.politica,
+        attrValues: [secuencia(codificarOid(opciones.politica)).slice().buffer],
+      }),
+    );
   const firmante = crearSignerInfo(f, contenido, id_data, extra);
   const valor = new Uint8Array(firmante.signature.buffer);
   const sinFirmar: Attribute[] = [];

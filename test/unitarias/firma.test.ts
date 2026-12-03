@@ -11,7 +11,12 @@ import {
 } from '../../src/herramientas/firma/configuracion.js';
 import { firmar, firmarLote, simularFirma } from '../../src/herramientas/firma/operaciones.js';
 import type { Contexto } from '../../src/herramientas/tipos.js';
-import { argumentosOperacion, textoConfig } from '../../src/nucleo/autofirma.js';
+import {
+  argumentosOperacion,
+  mensajeErrorAutofirma,
+  motivoDeAutofirma,
+  textoConfig,
+} from '../../src/nucleo/autofirma.js';
 import {
   centrarTextoFirma,
   fondoFirmaPng,
@@ -37,6 +42,8 @@ const simulacion = vi.hoisted(() => ({
   firmar: null as null | ((entrada: Uint8Array) => Uint8Array),
   /** Cabecera del fondo de la firma visible, leída mientras «AutoFirma» firmaba. */
   fondo: null as null | string,
+  /** Lo que devuelve «AutoFirma» cuando no firma (por defecto, nada y código 1). */
+  respuesta: null as null | ResultadoProceso,
 }));
 vi.mock('../../src/nucleo/autofirma.js', async (original) => {
   const real = await original<typeof import('../../src/nucleo/autofirma.js')>();
@@ -64,7 +71,7 @@ vi.mock('../../src/nucleo/autofirma.js', async (original) => {
         await escribir(salida, simulacion.firmar(new Uint8Array(await leer(entrada))));
         return { codigo: 0, salida: '', errores: '', agotado: false };
       }
-      return { codigo: 1, salida: '', errores: '', agotado: false };
+      return simulacion.respuesta ?? { codigo: 1, salida: '', errores: '', agotado: false };
     },
   };
 });
@@ -142,6 +149,58 @@ describe('opciones para AutoFirma', () => {
   });
 });
 
+describe('mensajes de AutoFirma cuando no firma', () => {
+  const r = (salida: string, codigo: number | null = 0) => ({
+    codigo,
+    salida,
+    errores: '',
+    agotado: false,
+  });
+
+  it('toma el motivo de «Error en la operacion de firma» aunque termine con código 0', () => {
+    const salida =
+      'Lector (Lector de prueba 0)\r\nError en la operacion de firma: Los datos introducidos no se corresponden con un documento OOXML\r\n';
+    expect(mensajeErrorAutofirma(r(salida))).toBe(
+      'Los datos introducidos no se corresponden con un documento OOXML',
+    );
+    expect(motivoDeAutofirma(r(salida))).toMatch(
+      /^AutoFirma no ha podido firmar\. Su mensaje: «Los datos introducidos no se corresponden con un documento OOXML»\./,
+    );
+    expect(mensajeErrorAutofirma(r('Error en la operacion de firma'))).toBe(
+      'Error en la operación de firma',
+    );
+  });
+
+  it('en versiones nuevas, sin ese texto, toma la última línea si el código no es 0', () => {
+    expect(mensajeErrorAutofirma(r('Algo\nNo se pudo leer el PDF\n', -1))).toBe(
+      'No se pudo leer el PDF',
+    );
+    expect(mensajeErrorAutofirma(r('La operacion ha terminado correctamente\n', 0))).toBeNull();
+    expect(mensajeErrorAutofirma(r('', 1))).toBeNull();
+    expect(
+      mensajeErrorAutofirma({ ...r('Error en la operacion de firma: x'), agotado: true }),
+    ).toBeNull();
+  });
+
+  it('distingue una cancelación y trata el mensaje como dato', () => {
+    expect(
+      motivoDeAutofirma(r('Error en la operacion de firma: El usuario canceló la operación.')),
+    ).toMatch(/^Se ha cancelado en AutoFirma/);
+    // Lo que dice AutoFirma 1.9 al cerrar su ventana de certificados (código distinto de 0).
+    const sinCertificado = r('Error no reconocido: No se ha seleccionado certificado\r\n', -1);
+    expect(mensajeErrorAutofirma(sinCertificado)).toBe(
+      'Error no reconocido: No se ha seleccionado certificado',
+    );
+    expect(motivoDeAutofirma(sinCertificado)).toMatch(/^No se ha elegido ningún certificado/);
+    const largo = mensajeErrorAutofirma(
+      r(`Error en la operacion de firma: titular 12345678Z\t${'x'.repeat(400)}`),
+    );
+    expect(largo).not.toMatch(/12345678Z|\t/);
+    expect(largo).toMatch(/^titular \*\*\*4567\*\* x+…$/);
+    expect(largo?.length).toBe(300);
+  });
+});
+
 describe('plan de firma', () => {
   it('PDF: PAdES estándar, salida «_firmado» y firma visible con la ruta de la imagen en barras normales', async () => {
     const pdf = await documento('plan', 'contrato.pdf', '%PDF-1.7\n%%EOF\n');
@@ -187,13 +246,35 @@ describe('plan de firma', () => {
     o.politica_age = true;
     o.sello = { activo: true, url: 'https://sello.ejemplo.invalid/tsa', politica: '1.2.3.4' };
     const cades = await planificar(txt, 'firma', o);
+    // Los datos de la política van directamente: la línea de órdenes de AutoFirma no
+    // sustituye «expPolicy=FirmaAGE» por ellos.
     expect(cades.config).toMatchObject({
-      expPolicy: 'FirmaAGE',
+      policyIdentifier: 'urn:oid:2.16.724.1.3.1.1.2.1.9',
+      policyIdentifierHash: 'G7roucf600+f03r/o0bAOQ6WAs0=',
+      policyIdentifierHashAlgorithm: 'http://www.w3.org/2000/09/xmldsig#sha1',
+      policyQualifier: 'https://sede.administracion.gob.es/politica_de_firma_anexo_1.pdf',
       tsaURL: 'https://sello.ejemplo.invalid/tsa',
       tsaPolicy: '1.2.3.4',
     });
+    expect(cades.config.expPolicy).toBeUndefined();
+    expect(textoConfig(cades.config)).toContain(
+      'policyIdentifier=urn:oid:2.16.724.1.3.1.1.2.1.9\\npolicyIdentifierHash=G7roucf600+f03r/o0bAOQ6WAs0=',
+    );
+    expect(() => textoConfig({ expPolicy: 'FirmaAGE' })).toThrow(/no permitida/);
+    const pdf = await documento('plan', 'oficio.pdf', '%PDF-1.7\n%%EOF\n');
+    o.pdf.pades_estandar = false;
+    const pades = await planificar(pdf, 'firma', o);
+    expect(pades.config.signatureSubFilter).toBe('ETSI.CAdES.detached');
+    expect(pades.config.policyIdentifier).toBe('urn:oid:2.16.724.1.3.1.1.2.1.9');
     const xades = await planificar(txt, 'firma', o, { formato: 'xades' });
     expect(xades.config.format).toBe('XAdES Detached');
+    expect(xades.config.policyQualifier).toBe(
+      'https://sede.administracion.gob.es/politica_de_firma_anexo_1.pdf',
+    );
+    const factura = await documento('plan', 'factura-age.xml', '<Facturae></Facturae>');
+    const planFactura = await planificar(factura, 'firma', o);
+    expect(planFactura.config.policyIdentifier).toBeUndefined();
+    expect(planFactura.avisos.join(' ')).toMatch(/no se aplica a este formato/);
     expect(xades.config.tsaURL).toBeUndefined();
     expect(xades.avisos.join(' ')).toMatch(/solo añade sello de tiempo en PAdES y CAdES/);
   });
@@ -426,6 +507,50 @@ describe('firmar con AutoFirma simulado', () => {
     expect((await leerRegistroFirmas(rutaRegistroFirmas(c.configuracion))).at(-1)?.resultado).toBe(
       'no_completada',
     );
+  });
+
+  it('si AutoFirma no puede firmar, da su motivo', async () => {
+    const ruta = await documento('error', 'carta.docx', 'No es un Office de verdad');
+    simulacion.firmar = null;
+    simulacion.respuesta = {
+      codigo: 0,
+      salida:
+        'Error en la operacion de firma: Los datos introducidos no se corresponden con un documento OOXML\n',
+      errores: '',
+      agotado: false,
+    };
+    try {
+      const { datos, texto } = await firmar.ejecutar(
+        { archivo: ruta, formato: 'auto' },
+        contexto('error', { confirmar: async () => true }),
+      );
+      expect(datos.hecho).toBe(false);
+      expect(datos.motivo).toMatch(/no se corresponden con un documento OOXML/);
+      expect(texto).not.toMatch(/puede que se cancelara/);
+    } finally {
+      simulacion.respuesta = null;
+    }
+  });
+
+  it('con la política de la Administración, avisa si la firma no la lleva', async () => {
+    const ruta = await documento('politica', 'oficio.txt', 'Oficio');
+    const c = contexto('politica', { confirmar: async () => true });
+    await politicaFirma.ejecutar({ activar: true }, c);
+    simulacion.firmar = firmarCades;
+    const sin = await firmar.ejecutar({ archivo: ruta, formato: 'auto' }, c);
+    expect(sin.datos.hecho).toBe(true);
+    expect(sin.datos.avisos.join(' ')).toMatch(/la nueva firma no la lleva/);
+    expect(simulacion.llamadas.at(-1)?.join(' ')).toMatch(
+      /policyIdentifier=urn:oid:2\.16\.724\.1\.3\.1\.1\.2\.1\.9/,
+    );
+    simulacion.firmar = (e) =>
+      crearFirmaCms(e, firmante.der, firmante.claves.privateKey, {
+        rsa: true,
+        politica: '2.16.724.1.3.1.1.2.1.9',
+      });
+    const con = await firmar.ejecutar({ archivo: ruta, formato: 'auto' }, c);
+    expect(con.datos).toMatchObject({ hecho: true, firma_correcta: true });
+    expect(con.datos.avisos.join(' ')).not.toMatch(/no la lleva/);
   });
 
   it('en macOS firma con el Java de Autofirma.app', async () => {

@@ -21,22 +21,20 @@ Servidor MCP **local, libre y gratuito** para que Claude te ayude con la firma e
 
 En este repositorio ya hay cosas que **todavía no están en npm** y llegarán con la 1.0.0: `extraer_documento`, `identificar_justificante`, `renombrar_justificantes`, `archivar_en_paperless`, la firma en macOS (experimental) y dos correcciones al leer firmas CAdES. Si lo instalas desde npm o como plugin tienes la 0.9.0; para probar lo nuevo, instálalo [desde el código](#instalación). Todos los cambios están en [CHANGELOG.md](CHANGELOG.md).
 
-| Fase | Qué incluye                                                                                      | Estado                                                                           |
-| ---- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| 1    | Diagnóstico del equipo, certificados, DNIe y avisos de caducidad                                 | ✅ Hecha. Probada en Windows con un DNIe real                                    |
-| 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales                  |
-| 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Probada con el DNIe en todos los formatos; la política de la AGE falla |
-| 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | ✅ Hecha. Probada en Windows, salvo Paperless (sin servidor real)                |
-| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | 🔄 En curso. La 0.9.0 ya está en npm y GitHub                                    |
+| Fase | Qué incluye                                                                                      | Estado                                                                          |
+| ---- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| 1    | Diagnóstico del equipo, certificados, DNIe y avisos de caducidad                                 | ✅ Hecha. Probada en Windows con un DNIe real                                   |
+| 2    | Verificación de firmas (PDF, CAdES, XAdES, factura, Office, ODF), lista de confianza e informes  | ✅ Hecha. Probada con justificantes y documentos del BOE reales                 |
+| 3    | Firma con AutoFirma: firma, lotes, cofirma, contrafirma, firma visible, perfiles y simulación    | ✅ Hecha. Probada con el DNIe en todos los formatos y con la política de la AGE |
+| 4    | Utilidades de documentos e integraciones: huellas, registro, canales de aviso, calendario, móvil | ✅ Hecha. Probada en Windows, salvo Paperless (sin servidor real)               |
+| 5    | Publicación: npm, pruebas en más equipos y directorio de Anthropic                               | 🔄 En curso. La 0.9.0 ya está en npm y GitHub                                   |
 
 En **Windows** todo está probado en un equipo real salvo lo marcado. En **macOS y Linux** está escrito con fuentes oficiales y se prueba en la integración continua, pero sin DNIe ni lector: es **experimental**, y agradecemos que nos cuentes cómo te funciona. El plan completo está en [ESPECIFICACION.md](ESPECIFICACION.md) y los cambios, en [CHANGELOG.md](CHANGELOG.md).
 
 ### Qué falta para la 1.0.0
 
-Todas las herramientas de la especificación ya están escritas. Falta arreglar dos fallos que salieron al probar con el DNIe y, sobre todo, **probar en equipos reales** lo que queda:
+Todas las herramientas de la especificación ya están escritas. Falta, sobre todo, **probar en equipos reales** lo que queda:
 
-- **Arreglar `politica_firma`:** la firma sale sin la política de la AGE, porque AutoFirma no la aplica desde la línea de órdenes.
-- **Explicar por qué AutoFirma no firma un archivo:** ahora se dice «puede que se cancelara» aunque AutoFirma dé el motivo (por ejemplo, que el documento de Word no es válido).
 - **macOS y Linux** con un DNIe y un lector de verdad, incluida la firma.
 - **En Windows, con el DNIe:** el sello de tiempo, y que un lote se pare al cancelar un documento del medio.
 - **Las ventanas de confirmación** que aún no ha contestado nadie de verdad: quitar un certificado caducado, guardar el informe de verificación, sacar el documento de una firma, renombrar justificantes, exportar el calendario y quitar los avisos.
@@ -118,11 +116,11 @@ Después: publicar la 1.0.0 en npm y GitHub y enviarla al directorio de Anthropi
 | `opciones_pdf`          | Firma visible o invisible, estilo (tinta, moderno o sencillo), página, posición, texto, rúbrica, motivo y lugar | ✅      | ✅    | ✅    |
 | `opciones_cades_xades`  | CAdES implícita o explícita, XAdES envuelta, envolvente o separada, algoritmo (configuración)                   | ✅      | ✅    | ✅    |
 | `opciones_sello_tiempo` | Sello de tiempo de una autoridad que configures (configuración)                                                 | ✅      | ✅    | ✅    |
-| `politica_firma`        | Política de firma de la Administración General del Estado (configuración)                                       | ❌      | ❌    | ❌    |
+| `politica_firma`        | Política de firma de la Administración General del Estado (configuración)                                       | ✅      | 🧪    | 🧪    |
 | `perfiles`              | Guarda combinaciones de opciones con nombre (configuración)                                                     | ✅      | ✅    | ✅    |
 | `simular_firma`         | Qué se haría al firmar y dónde quedaría cada archivo, sin firmar nada                                           | ✅      | ✅    | ✅    |
 
-En Windows, con el DNIe, están probados todos los formatos (PAdES, CAdES, XAdES, Word, LibreOffice y factura electrónica), la cofirma, la contrafirma y los lotes; falta el sello de tiempo. **Error conocido:** `politica_firma` guarda la opción, pero la firma sale sin la política de la AGE ([detalles](docs/herramientas/firma.md)). La firma visible en PDF lleva por defecto el estilo «tinta»: una pluma, una mancha de tinta y un trazo de colores, sin recuadro.
+En Windows, con el DNIe, están probados todos los formatos (PAdES, CAdES, XAdES, Word, LibreOffice y factura electrónica), la cofirma, la contrafirma, los lotes y la política de firma de la AGE; falta el sello de tiempo. Si AutoFirma no firma, se te da su mensaje. La firma visible en PDF lleva por defecto el estilo «tinta»: una pluma, una mancha de tinta y un trazo de colores, sin recuadro.
 
 ### Utilidades de documentos
 

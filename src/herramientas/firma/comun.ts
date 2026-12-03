@@ -8,6 +8,7 @@ import {
   argumentosOperacion,
   ejecutarAutofirmaConVentanas,
   type LineaComandosAutofirma,
+  motivoDeAutofirma,
   TIEMPO_FIRMA_MS,
 } from '../../nucleo/autofirma.js';
 import { leerCertificado } from '../../nucleo/certificado.js';
@@ -15,7 +16,12 @@ import { ErrorExplicado, textoDeError } from '../../nucleo/errores.js';
 import { fondoFirmaPng, RUTA_IMAGEN_MAXIMA } from '../../nucleo/firma/apariencia.js';
 import { fondoTintaPng } from '../../nucleo/firma/fondo-tinta.js';
 import { FORMATOS, type OpcionesFirma } from '../../nucleo/firma/opciones.js';
-import { type Operacion, type PlanFirma, rutaLibre } from '../../nucleo/firma/plan.js';
+import {
+  OID_POLITICA_AGE,
+  type Operacion,
+  type PlanFirma,
+  rutaLibre,
+} from '../../nucleo/firma/plan.js';
 import { anotarFirma, rutaRegistroFirmas } from '../../nucleo/registro-firmas.js';
 import { comprobarRutaPermitida } from '../../nucleo/rutas.js';
 import { verificarDocumento } from '../../nucleo/verificacion/verificar.js';
@@ -170,7 +176,8 @@ export async function ejecutarPlan(
     if (!datos || datos.length === 0) {
       const motivo = r.agotado
         ? `Han pasado ${TIEMPO_FIRMA_MS / 60_000} minutos sin terminar, así que la he cancelado.`
-        : 'No se ha completado: puede que se cancelara la ventana de AutoFirma o la del PIN, o que AutoFirma no pudiera firmar este archivo.';
+        : (motivoDeAutofirma(r) ??
+          'No se ha completado: puede que se cancelara la ventana de AutoFirma o la del PIN, o que AutoFirma no pudiera firmar este archivo.');
       await anotar(plan, contexto, null, null);
       return {
         hecho: false,
@@ -209,6 +216,14 @@ export async function ejecutarPlan(
     correcta = nueva ? nueva.firma_correcta === true && nueva.integridad === 'intacto' : null;
     if (correcta === false)
       avisos.push('Atención: al comprobar el resultado, la nueva firma no sale correcta.');
+    if (
+      nueva &&
+      plan.config.policyIdentifier &&
+      !nueva.detalles.politica?.includes(OID_POLITICA_AGE)
+    )
+      avisos.push(
+        'Atención: se pidió la política de firma de la Administración, pero la nueva firma no la lleva. Si el trámite la exige, firma desde AutoFirma.',
+      );
   } catch (error) {
     avisos.push(`No he podido comprobar el resultado: ${textoDeError(error)}`);
   }

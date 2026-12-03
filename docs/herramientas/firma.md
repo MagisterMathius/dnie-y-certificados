@@ -17,13 +17,13 @@ Todo lo que permite la línea de órdenes de AutoFirma, con el PIN siempre en tu
 | `opciones_pdf`          | Configuración | ✅      | ✅    | ✅    |
 | `opciones_cades_xades`  | Configuración | ✅      | ✅    | ✅    |
 | `opciones_sello_tiempo` | Configuración | ✅      | ✅    | ✅    |
-| `politica_firma`        | Configuración | ❌      | ❌    | ❌    |
+| `politica_firma`        | Configuración | ✅      | 🧪    | 🧪    |
 | `perfiles`              | Configuración | ✅      | ✅    | ✅    |
 | `simular_firma`         | Lectura       | ✅      | ✅    | ✅    |
 
-En **Windows**, todo está probado con el DNIe (02/12/2026): PAdES, CAdES implícita y explícita, XAdES envuelta y envolvente, Word, LibreOffice, factura electrónica, cofirma, contrafirma, lotes y cancelaciones. Falta el sello de tiempo.
+En **Windows**, todo está probado con el DNIe: PAdES, CAdES implícita y explícita, XAdES envuelta y envolvente, Word, LibreOffice, factura electrónica, cofirma, contrafirma, lotes y cancelaciones (02/12/2026), y la política de firma de la Administración (03/12/2026). Falta el sello de tiempo.
 
-**Error conocido:** `politica_firma` guarda la opción, pero **la firma sale sin la política**. AutoFirma solo convierte `FirmaAGE` en los datos de la política en sus propias ventanas, no en la línea de órdenes que usa este servidor. Se corregirá pasando esos datos directamente; mientras, si un trámite pide la política, firma desde AutoFirma.
+Si AutoFirma no firma, la herramienta te da **su mensaje** tal cual, como dato (por ejemplo, que el documento de Word no es válido o que no se eligió ningún certificado), con los DNI/NIE enmascarados.
 
 En **macOS** la firma es **experimental**: todavía no se ha probado en un Mac real. AutoFirma no trae allí un programa de línea de órdenes aparte, así que el servidor arranca el Java que viene dentro de `Autofirma.app` con su archivo `autofirma.jar`, igual que hace el propio lanzador de AutoFirma según su código oficial. AutoFirma usa entonces el **Llavero** de macOS. Hace falta AutoFirma 1.9 o posterior en `/Applications`. Los detalles y lo que falta por comprobar están en la [instalación en macOS](../instalacion/macos.md#cómo-firma-en-macos).
 
@@ -54,7 +54,7 @@ Firma un documento. El formato se elige solo según el archivo, o lo indicas tú
 
 Firma todos los documentos de una carpeta (sin subcarpetas, hasta 50) con las mismas opciones. Muestra la lista en una sola ventana de confirmación. No vuelve a firmar los que ya son resultado de una firma por su **nombre** (`_firmado`, `.csig`, `.xsig`…): un PDF que ya trae firmas pero con otro nombre se firma otra vez y queda con una firma más.
 
-AutoFirma te pedirá el certificado (y el PIN, si es de tarjeta) **en cada documento**, porque su firma por lotes necesita servidores externos. Si cancelas uno, el lote se para.
+AutoFirma te pedirá el certificado (y el PIN, si es de tarjeta) **en cada documento**, porque su firma por lotes necesita servidores externos. Si cancelas uno, o AutoFirma no puede firmarlo, el lote se para.
 
 ## `cofirmar` y `contrafirmar`
 
@@ -93,9 +93,9 @@ Añade un sello de tiempo de la autoridad que configures (dirección y política
 
 ## `politica_firma`
 
-Aplica la política de firma de la Administración General del Estado (`FirmaAGE` en AutoFirma), que piden algunos trámites. Vale para PAdES, CAdES y XAdES; en XAdES, AutoFirma usa entonces la firma separada o envuelta.
+Aplica la política de firma de la Administración General del Estado (`FirmaAGE` en AutoFirma, versión 1.9), que piden algunos trámites. Vale para PAdES, CAdES y XAdES; en PAdES se usa el formato estándar (`ETSI.CAdES.detached`) y en XAdES, la firma separada o envuelta.
 
-**Ahora mismo no funciona** desde este servidor: la opción se guarda, pero la firma sale sin la política (ver el error conocido al principio de esta página).
+La línea de órdenes de AutoFirma no convierte `FirmaAGE` en los datos de la política (solo lo hacen sus ventanas), así que el servidor le pasa directamente los oficiales, tomados del código de AutoFirma: el identificador `2.16.724.1.3.1.1.2.1.9`, la huella del documento de la política y su dirección en la sede de la Administración. Al terminar, **comprueba que la firma lleva la política** y avisa si no.
 
 ## `perfiles`
 

@@ -120,8 +120,8 @@ Mismo equipo, AutoFirma 1.9, servidor compilado de `main` (8a357b3). Documentos 
 - [x] XAdES envuelta de un XML (`datos_firmado.xml`) y envolvente de un `.txt` (`nota.txt.xsig`): válidas.
 - [x] Documento de Word (`carta_firmado.docx`, XAdES) y de LibreOffice (`carta_firmado.odt`, XMLDSig «sin fecha»): válidos.
 - [x] Factura electrónica: `factura_firmada.xsig`, reconocida como «factura electrónica» y válida.
-- [x] PAdES con `politica_firma` activada: la firma es válida, **pero no lleva la política** (ni el identificador `2.16.724.1.3.1.1.2.1.9` ni el atributo de política). Causa, en el código oficial de AutoFirma: `expPolicy=FirmaAGE` solo lo expande `ExtraParamsProcessor`, al que no llama la línea de órdenes (`CommandLineLauncher` pasa las opciones tal cual al firmador). **Pendiente de corregir** pasando los datos de la política directamente.
-- [x] Un `.docx` y un `.odt` mínimos fallaron: AutoFirma exige `docProps/app.xml` y `docProps/core.xml` en Office, y `meta.xml` y `settings.xml` en ODF (`OfficeAnalizer`). AutoFirma decía «Los datos introducidos no se corresponden con un documento OOXML», pero la herramienta solo dijo «puede que se cancelara…». **Pendiente:** pasar el mensaje de AutoFirma.
+- [x] PAdES con `politica_firma` activada: la firma es válida, **pero no lleva la política** (ni el identificador `2.16.724.1.3.1.1.2.1.9` ni el atributo de política). Causa, en el código oficial de AutoFirma: `expPolicy=FirmaAGE` solo lo expande `ExtraParamsProcessor`, al que no llama la línea de órdenes (`CommandLineLauncher` pasa las opciones tal cual al firmador). Corregido el 03/12/2026 (ver más abajo).
+- [x] Un `.docx` y un `.odt` mínimos fallaron: AutoFirma exige `docProps/app.xml` y `docProps/core.xml` en Office, y `meta.xml` y `settings.xml` en ODF (`OfficeAnalizer`). AutoFirma decía «Los datos introducidos no se corresponden con un documento OOXML», pero la herramienta solo dijo «puede que se cancelara…». Corregido el 03/12/2026: ahora se da el mensaje de AutoFirma.
 
 ### Cofirma, contrafirma y lotes
 
@@ -142,3 +142,14 @@ Mismo equipo, AutoFirma 1.9, servidor compilado de `main` (8a357b3). Documentos 
 
 - Los avisos vigilan los certificados del DNIe vistos el 29/11/2026, no los de la tarjeta usada hoy: la revisión semanal solo añade los que están en el lector cuando se ejecuta.
 - La documentación usaba como ejemplo los identificadores reales de los certificados del DNIe del 29/11/2026: cambiados por unos inventados.
+
+## 03/12/2026 · Política de firma de la AGE y mensajes de AutoFirma, con el DNIe
+
+Mismo equipo, AutoFirma 1.9, servidor compilado con el arreglo (sobre `3b21fb4`). Documento inventado y configuración aparte, como el 02/12.
+
+- [x] `simular_firma` con `politica_firma` activada: «Con la política de firma de la Administración General del Estado».
+- [x] `firmar` el PDF con la política: firma hecha en unos 25 segundos con el certificado de firma del DNIe, sin aviso de política ausente.
+- [x] Dentro de la firma (`/Contents`) están el identificador de la política (`2.16.724.1.3.1.1.2.1.9`, `060A60855401030101020109` en hexadecimal), la huella oficial y la dirección de la política; subfiltro `ETSI.CAdES.detached`.
+- [x] `verificar_firma`: «válida», firma correcta, sin cambios, certificado no revocado y emisor cualificado en la lista de confianza.
+- [x] Primer intento: AutoFirma terminó a los 19 segundos sin firmar y escribió «Error no reconocido: No se ha seleccionado certificado» (su ventana de certificados se cerró sin elegir ninguno). La herramienta ya dio ese mensaje, pero lo explicaba como un fallo del documento; corregido para decir que no se eligió ningún certificado.
+- [ ] Que `verificar_firma` muestre la política de firma en su respuesta (pendiente: la lee, pero no la enseña).

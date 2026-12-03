@@ -5,6 +5,7 @@ import { z } from 'zod';
 import {
   argumentosFirmaCades,
   ejecutarAutofirmaConVentanas,
+  motivoDeAutofirma,
   TIEMPO_FIRMA_MS,
 } from '../../nucleo/autofirma.js';
 import { leerCertificado } from '../../nucleo/certificado.js';
@@ -87,6 +88,7 @@ export const dnieProbarFirma = definirHerramienta({
         motivo = `Han pasado ${MINUTOS} minutos sin terminar la firma, así que la he cancelado.`;
       } else {
         motivo =
+          motivoDeAutofirma(resultado) ??
           'No se ha completado la firma: puede que se cancelara la ventana de AutoFirma o la del PIN, o que AutoFirma no encontrara ningún certificado.';
       }
     } catch (error) {

@@ -198,7 +198,7 @@ export const firmarLote = definirHerramienta({
   titulo: 'Firmar los documentos de una carpeta',
   descripcion:
     `Firma todos los documentos de una carpeta (sin subcarpetas, hasta ${MAXIMO_LOTE}, sin volver a firmar los que ya son resultados de una firma) con las mismas opciones o perfil. ` +
-    'Antes muestra la lista en una ventana del sistema y solo sigue si la persona pulsa «Sí». AutoFirma pide el certificado y, si es de tarjeta, el PIN en cada documento; si se cancela uno, se para el lote. ' +
+    'Antes muestra la lista en una ventana del sistema y solo sigue si la persona pulsa «Sí». AutoFirma pide el certificado y, si es de tarjeta, el PIN en cada documento; si se cancela uno o AutoFirma no puede firmarlo, se para el lote. ' +
     `Nunca sobrescribe originales. La carpeta tiene que ser una carpeta permitida. ${NADA_SALE}`,
   tipo: 'modificacion',
   usa_red: true,
@@ -285,7 +285,7 @@ export const firmarLote = definirHerramienta({
       ),
     ];
     if (resultados.length < planes.length)
-      lineas.push('', 'Se ha parado el lote porque se canceló una firma.');
+      lineas.push('', 'Se ha parado el lote porque una firma no se ha completado.');
     return { texto: lineas.join('\n'), datos: { carpeta: basename(real), firmados, resultados } };
   },
 });
